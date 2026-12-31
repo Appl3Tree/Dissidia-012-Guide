@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { CycleId, EditionMode, GuideMode } from '../../types/guide';
 import { CYCLE_META } from '../../data/guideMeta';
 import { REPORTS_DATA, WALKTHROUGH_STOPS } from '../../data/walkthroughData';
+import { formatSpoilerText } from '../../lib/spoilerText';
 import { SpoilerText } from '../ui/SpoilerText';
 
 interface WalkthroughViewProps {
@@ -54,7 +55,7 @@ export function WalkthroughView({
     if (focusTarget && stop.id === focusTarget.id) return true;
     if (cycleFilter !== 'all' && cycleFilter !== 'reports' && stop.cycleId !== cycleFilter) return false;
     if (guideMode === 'story' && !stop.storyModeEssential) return false;
-    if (showOnlyCutoffs && !stop.cutoffWarning) return false;
+    if (showOnlyCutoffs && !stop.cutoffWarning && !stop.retroAchievementsWarning) return false;
     return true;
   });
 
@@ -174,6 +175,13 @@ export function WalkthroughView({
                   </div>
                 )}
 
+                {stop.retroAchievementsWarning && (
+                  <aside className="rounded-xl d012-callout-gold p-3.5 text-xs leading-relaxed text-[var(--ink-primary)]">
+                    <strong className="mr-1.5 text-[var(--accent-gold)]">RetroAchievements only:</strong>
+                    <SpoilerText text={stop.retroAchievementsWarning} spoilerSafe={spoilerSafe} />
+                  </aside>
+                )}
+
                 {stop.editionDelta && (
                   <div className="rounded-xl d012-callout-cosmos p-3 text-xs text-[var(--ink-secondary)]">
                     <span className="font-mono font-semibold text-[var(--accent-cosmos)] mr-1.5">
@@ -194,6 +202,26 @@ export function WalkthroughView({
                     </li>
                   ))}
                 </ol>
+
+                <div className="space-y-2">
+                  <h4 className="font-mono text-[11px] font-semibold uppercase text-[var(--accent-cosmos)]">
+                    {stop.cycleId === 'labyrinth' ? 'Labyrinth route' : 'Gateway route'}
+                  </h4>
+                  {stop.route.map((section) => (
+                    <details key={section.title} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)]">
+                      <summary className="cursor-pointer rounded-xl px-3.5 py-3 text-sm font-semibold text-[var(--ink-primary)] hover:text-[var(--accent-cosmos)]">
+                        {formatSpoilerText(section.title, spoilerSafe)}
+                      </summary>
+                      <ol className="list-decimal space-y-2 border-t border-[var(--border-subtle)] py-3 pl-8 pr-3.5 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
+                        {section.steps.map((step) => (
+                          <li key={step}>
+                            <SpoilerText text={step} spoilerSafe={spoilerSafe} />
+                          </li>
+                        ))}
+                      </ol>
+                    </details>
+                  ))}
+                </div>
 
                 {stop.pickups.length > 0 && (
                   <div className="rounded-xl bg-[var(--surface-elevated)] p-3.5 space-y-2">
@@ -319,7 +347,7 @@ export function WalkthroughView({
                     </p>
                     {rep.secretUnlock && (
                       <p className="inline-block rounded px-2 py-0.5 font-mono text-[10px] font-bold d012-badge-chaos">
-                        {rep.secretUnlock}
+                        <SpoilerText text={rep.secretUnlock} spoilerSafe={spoilerSafe} />
                       </p>
                     )}
                   </div>

@@ -8,25 +8,27 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     cycleLabel: 'Scenario 012 · Prologue',
     leadCharacter: 'Lightning',
     title: 'New Game Setup & Prologue — Path to Sanctuary',
-    cutoffWarning:
-      'MISSABLE RA #299945 ("The Confident One"): At New Game, claim to be a Dissidia expert and survive 30 seconds against the tutorial [[SPOILER:Crimson God|Feral Chaos]]! Also DO NOT import a 2008 Dissidia save if hunting RA #3515 (#300143 disables most achievements); Prologus import IS safe.',
+    retroAchievementsWarning:
+      'RA #299945 (The Confident One): At New Game, choose the Dissidia expert answer and survive 30 seconds against the tutorial [[SPOILER:Crimson God|Feral Chaos]]; you do not need to win. For set #3515, use a fresh save or a Prologus-only transfer. Importing the original 2008 Dissidia save blocks most of the set (#300143). Neither condition is required on PSP.',
     editionDelta: {
-      pspGlobal: 'Fresh PSP save keeps all 195 RetroAchievements #3515 active. Install 814/815 MB Data Install for fast loading & FFVI Magitek intro.',
-      prologusImport: 'Import Dissidia Duodecim Prologus save (safe for RA #3515!) to unlock Assist-only Aerith + Midgar Flower & Chocobo Cologne.',
+      pspGlobal: 'Data Install is optional. The North American PSP manual lists 492, 574 and 815 MB (the largest option is also listed as 814 MB in references). Check the sizes offered by your copy rather than assuming the largest install is required.',
+      prologusImport: 'A compatible Prologus transfer unlocks Aerith as an Assist and transfers earned rewards such as Midgar Flower and Chocobo Cologne. Import the original Dissidia save, if desired, before using Data Install.',
     },
-    summary:
-      'Set your PSP Calendar Bonus Day (grants +3 AP, +30 PP, 2× EXP, 2× Gil & Shop discounts), clear the tutorial gauntlet, and begin Scenario 012: Treachery of the Gods (Prologue + Chapters 1–7 + Epilogue).',
+    summary: 'Learn Bravery, HP attacks and Assists in the tutorial, then take Lightning through Gateway to Departure to reach Sanctuary. The Prologue gateway is a board tutorial, not a gauntlet.',
     steps: [
-      'Choose a memorable Bonus Day (e.g., Sunday) so you can toggle PSP clock dates later for EXP/AP/KP/Gil farming.',
-      'If chasing RA #3515, select the "veteran/expert" tutorial prompt and survive 30 seconds against the tutorial [[SPOILER:Crimson God|Feral Chaos]] for the set’s single missable (#299945).',
-      'Learn the new Assist Gauge (L + ○ BRV / L + □ HP) and Assist Change defensive escape mechanic, plus Red (mandatory) vs. Blue (optional) Gateways.',
-      'Clear Path to Sanctuary as Lightning to open World B exploration and Chapter 1.',
+      'Set a Calendar Bonus Day when you can play regularly. On a fresh PSP run, select the tutorial appropriate to your experience; the expert challenge is not required for the story.',
+      'On World B, follow the Light Orbs, open the 50 gil chest and enter Gateway to Departure. Keep the chain skill from the orbs for Crescent Lake.',
     ],
+    route: [{ title: 'Gateway to Departure — Broadsword & Kain Assist', steps: [
+      'Walk right from deployment along the main row to the Broadsword chest. Take the panel immediately below that chest, then turn right to reach Kain’s Assist panel.',
+      'Return to the main row and walk right to the Stigma of Chaos (the goal). There is no Manikin battle on this board. Its replay Bonus Line is Lv. 2.',
+      'In later fights, L + ○ calls a BRV Assist and L + □ calls an HP Assist. Press an Assist input while being hit to spend gauge on Assist Change instead.',
+    ] }],
     pickups: [
-      { id: 'pk-01-data-install', name: '814/815 MB Data Install & Bonus Day Configured', location: 'Main Menu / Options', optional: true, category: 'unlock' },
-      { id: 'pk-01-prologue-clear', name: 'Prologue: Path to Sanctuary Cleared', location: 'Scenario 012 Prologue', category: 'unlock' },
+      { id: 'pk-01-data-install', name: 'Optional Data Install & Bonus Day Setup', location: 'Main Menu / Calendar', optional: true, category: 'unlock' },
+      { id: 'pk-01-prologue-clear', name: 'Prologue: Path to Sanctuary Cleared', location: 'Gateway to Departure goal', category: 'unlock' },
     ],
-    inlineEnemies: ['Tutorial [[SPOILER:Crimson God|Feral Chaos]] (30s survival for RA #299945)', 'Low-level Manikins'],
+    inlineEnemies: ['No combat in Gateway to Departure'],
     storyModeEssential: true,
   },
   {
@@ -36,19 +38,27 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     cycleLabel: 'Scenario 012 · Chapter 1',
     leadCharacter: 'Lightning',
     title: 'Chapter 1 — A New Threat (Lightning)',
-    summary:
-      'Lightning investigates the mysterious Manikins across Cornelia and learns Paradigm Shift (L + R between Commando, Ravager, and Medic) while unlocking Report 01.',
-    steps: [
-      'Master Lightning’s Paradigm Shift: open with Ravager ranged pressure (Thunder/Watera) to build BRV, shift to Commando for Flourish of Steel / Smite HP finishers.',
-      'Clear Blue optional gateways before finishing the Red mandatory gateway to bank early KP and Treasure chests.',
-      'Use Light Orb chain skills (Round / Jump / Straight / Cross / Multichain) to chain multi-enemy encounters for multiplied KP.',
-      'Clear Chapter 1 to automatically unlock Report 01 (Kuja playable battle vs. Bartz/Squall/Zidane).',
+    summary: 'Clear Crescent Lake, Sage’s Path and Fools and Hope in that order. Buy manual Ifrit at the Gulg shop here; Ifrit (Auto) is a separate stone in Chapter 2.',
+    steps: ['On this first 012 clear, Rules are off and Skills are on; Bonus Lines only take effect after finishing 012. For a KP replay, enter a numbered gate below its line; blue gates have no line. Clear each board’s side branches before using its boss or goal.'],
+    route: [
+      { title: 'Crescent Lake Gateway → Gulg approach', steps: [
+        'Line Lv. 2 · KP: win. Go down from deployment and head right through Fleeting Flash Lv. 2. The center column has Capricious Reaper above and the second Flash to the right. Step one panel down to reveal Delusory Dragoon Lv. 6; beat it for the Buckler on the bottom spur. A Straight Chain from the middle can pick up the aligned pieces.',
+        'Continue right to Laguna’s Assist at the far end of the center row, then drop down to the goal. Outside, break the cracked boulder on Laguna’s route for the Power Ring, take 120 gil beside Tifa, then use the empty gateway beyond the forest approach to fetch EX Charge on the right. Backtrack to Tifa and follow Vaan; pick up all the Light Orbs before entering Sage’s Path.',
+      ] },
+      { title: 'Sage’s Path Gateway → Moogle Shop and Cornelia detour', steps: [
+        'Line Lv. 3 · KP: win. From the first junction, clear the upper Idle Sky Pirate and Delusory Dragoon for 200 gil and the lower Fleeting Flash for Bronze Helm. A Straight Chain between the two side guards catches the column. On the right, take Tifa’s Assist and the Soul of Destruction chest before the Kuja Lv. 8 panel at the upper right.',
+        'Defeating Kuja opens the Customization Shop. The World B Moogle by the next red gate sells chain skills and manual Ifrit (50 KP), plus Ultros, Bomb, Typhon and Brynhildr. Before that red gate, take the empty passage to Cornelia Plains: Rosetta Stone by the water, Cure across the boulder rail and Pink Tail by the barred gate past the Lv. 10 Reapers. Return through the passage.',
+      ] },
+      { title: 'Gateway of Fools and Hope → Report 01', steps: [
+        'Line Lv. 8 · KP: win. Beat the first Fleeting Flash to reveal the junction. Climb past the upper Idle Sky Pirate for 500 gil; take the lower branch past Delusory Dragoon and the stronger Sky Pirate to reach the Red Drop. A Straight Chain from one panel below the revealed junction catches enemies on those branches.',
+        'Climb from the Red Drop to Kain Lv. 10. Dodge the descent of Jump, then punish the landing. His defeat ends the chapter. In Report 01, select “duty” with □ for Kuja’s three battles; the other aqua lines are scenes.',
+      ] },
     ],
     pickups: [
-      { id: 'pk-02-ch1-clear', name: 'Scenario 012 Ch. 1 Cleared (Unlocks Report 01)', location: '012 Ch. 1 Red Gateway', category: 'report' },
-      { id: 'pk-02-ifrit-auto', name: 'Early Story Auto-Summons (Check Blue & Red Gateway Chests)', location: '012 Early Gateways', category: 'summon' },
+      { id: 'pk-02-ch1-clear', name: 'Scenario 012 Ch. 1 Cleared (Unlocks Report 01)', location: 'Gateway of Fools and Hope', category: 'report' },
+      { id: 'pk-02-ifrit-auto', name: 'Ifrit (Manual) — 50 KP; Auto in Ch. 2', location: '012 Ch. 1 Gulg Moogle Shop', optional: true, category: 'summon' },
     ],
-    inlineEnemies: ['Imaginary Soldier', 'Imitation Despot', 'Garland (Story encounter)'],
+    inlineEnemies: ['Fleeting Flash', 'Capricious Reaper', 'Delusory Dragoon', 'Kuja Lv. 8', 'Kain Lv. 10'],
     storyModeEssential: true,
   },
   {
@@ -58,17 +68,26 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     cycleLabel: 'Scenario 012 · Chapter 2',
     leadCharacter: 'Vaan',
     title: 'Chapter 2 — Stern Eyes (Vaan)',
-    summary:
-      'Vaan joins the 12th cycle with Weapon Switch chains (Sword/Axe/Bow/Greatsword/Staff/Crossbow) and unlocks Report 02 on clear.',
-    steps: [
-      'Exploit Vaan’s Weapon Switch bonuses: alternating different weapon attacks triggers bonus effects and faster follow-ups.',
-      'Check World B Moogle Shops for early Auto/Manual Summons and KP skills.',
-      'Finish the Chapter 2 Red Gateway to unlock Report 02 (Terra playable battle: To a New Path).',
+    summary: 'Take Encounters and Treason → Gulg Gateway → Seasonless Gateway. Hidden Darkness and Snow of Sorrow are blue detours; Ifrit (Auto) is in the mandatory Gulg board, not the shop.',
+    steps: ['To use Weapon Switch, alternate BRV attacks from different weapons. For example, hold the first Crossbow shot, switch to Greatsword, then return to Crossbow to get the switch shot again.'],
+    route: [
+      { title: 'Crescent Lake → Hidden Darkness (blue) → Encounters and Treason', steps: [
+        'Circle the Crescent Lake ruins, collecting orbs, EX Charge past the cracked rock and 200 gil to the right of Hidden Darkness. The roaming Harlequins are optional.',
+        'Hidden Darkness: step left from deployment for a Jump Chain against its Dragoon, Sky Pirate and Harlequin group of panels; visit Onion Knight’s Assist on the left spur. Swing up-left for 200 gil, and take the bottom-right Flash branch to Blue Drop. The goal is immediately up-right of the start. Return to the nearby red gate.',
+        'Encounters and Treason (Lv. 4 line; KP: win): two panels up puts you next to Fleeting Flash, a useful chain position for its neighboring Dragoon and Pirate. From the start, take the lower-left path through Phantasmal Girl for Orange Drop. Go around the left loop to Terra Lv. 7; punish her after an attack rather than trying to trade into constant Trance.',
+      ] },
+      { title: 'Gulg Gateway — Ifrit (Auto) and Kefka', steps: [
+        'On the field, take Cure across the right-hand boulder rail and sweep the Harlequin side for Leather Chest Plate and Green Drop. Check the opposite side of the previous gateway for EX Charge past the False Stalwart.',
+        'Line Lv. 6 · KP: win within 90s. Take the upper-right spur past Idle Sky Pirate Lv. 5 for Ifrit (Auto). Below the entrance, challenge the Lv. 15 Capricious Reaper to reach Slasher at the end of its spur. From the upper junction turn down and then right past the Fleeting Flash and Harlequin to Kefka Lv. 10.',
+      ] },
+      { title: 'Elven Castle → Snow of Sorrow (blue) → Seasonless', steps: [
+        'Before Seasonless, stop at the Elven Castle Moogle (Mandragora, Tonberry, Cactuar, Malboro and chain skills). Pink Tail is behind the roaming Harlequin; Rosetta Stone is across the boulder rail on the opposite side of Snow of Sorrow.',
+        'Snow of Sorrow: step left into the Pirate/Flash junction. The upper branch chests are Iifa Leaf and Delicious Fish Scale, split by a Harlequin. Terra’s Assist is at the end of the lower-right spur, beyond the turn for the goal. Take the goal back to the field.',
+        'Seasonless (Lv. 11 line; KP: win): go left from deployment to the fork; the top Phantasmal Girl spur holds Pink Tail and the bottom Flash spur holds Soul of Destruction. On the right, use a Cross Chain one panel right of entry or fight the Sky Pirates and Harlequin separately. Visit Terra’s Assist on the upper side before taking the lower-right goal. Report 02 opens on clear; press □ on “tool for war” for Terra’s rounds.',
+      ] },
     ],
-    pickups: [
-      { id: 'pk-03-ch2-clear', name: 'Scenario 012 Ch. 2 Cleared (Unlocks Report 02)', location: '012 Ch. 2 Red Gateway', category: 'report' },
-    ],
-    inlineEnemies: ['Kefka / Chaos Manikins', 'Transient Witch', 'Phantasmal Harlequin'],
+    pickups: [{ id: 'pk-03-ch2-clear', name: 'Ifrit (Auto) Collected & Scenario 012 Ch. 2 Cleared', location: 'Gulg summon panel; Seasonless goal opens Report 02', category: 'report' }],
+    inlineEnemies: ['Terra Lv. 7 (Trance)', 'Kefka Lv. 10', 'Capricious Reaper Lv. 15', 'Phantasmal Harlequin'],
     storyModeEssential: true,
   },
   {
@@ -78,17 +97,24 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     cycleLabel: 'Scenario 012 · Chapter 3',
     leadCharacter: 'Laguna Loire',
     title: 'Chapter 3 — Clues (Laguna Loire)',
-    summary:
-      'Laguna’s ranged arsenal (Machine Gun, Shotgun, Grenade, Ragnarok Cannon) shines at mid-range control while investigating the Manikin origin.',
-    steps: [
-      'Hold attack buttons with Laguna to charge alternate firing modes (e.g., Homing Bazooka, Sticky Grenade traps).',
-      'Watch Bonus Lines on gateways: entering below the Bonus Line grants bonus starting KP equal to the level gap.',
-      'Clear all Blue optional gateways before locking in the Chapter 3 Red Gateway.',
+    summary: 'Arm Laguna with Tanegashima, then take Omen of Destruction → Gateway to Decay → Southern Shrine. Detour to Great Forest and the blue Gateway to the Shrine before leaving their regions.',
+    steps: ['Use Machine Gun at mid-range and keep space to fire. Save a Cross Chain for Great Forest and pick up the two named manual stones at Mt. Duergar if you want them before their Auto versions.'],
+    route: [
+      { title: 'Omen of Destruction → Great Forest (blue)', steps: [
+        'Omen (Lv. 2 line; KP: win): open the chest one panel right for Cross Chain. The Gunner is straight ahead, Wraith above it and Vision below. From that column, take the upper Flash branch to Tanegashima; break off down past the other Flash to reach the goal. Equip the gun for Laguna.',
+        'Before Decay, sweep the World B Harlequin’s side for Pink Tail and KP Gambler. In Great Forest leave the door at the right alone until done: up past the Dragoon is Fish Scale; down past the Ephemeral Vision is Soul of Valor. Cross Chain from deployment catches the aligned pieces. The left-hand Flash branch bends to Squall’s Assist and the Gunner. Back outside, check the Reaper, Assist Charge and Rosetta Stone on the Mt. Duergar approach.',
+      ] },
+      { title: 'Gateway to Decay → Gateway to the Shrine (blue)', steps: [
+        'At the Mt. Duergar Moogle, buy the manual Magic Pot (40 KP) or Demon Wall (30 KP) if wanted; Magus Sisters and Calcabrina are also here. Decay (Lv. 6 line; KP: win in 90s): Vaan’s Assist is up from the entrance lane. Take Power Armlet along the main row, clear the central Dragoon and the Wraith above, then follow the lower-right Flash to the goal. The lower-left Gunner and Flash branch has a Potion.',
+        'Outside, check the Wraith/Stalwart branches for Soul of Unrivaled Valor, Pink Tail, EX Charge and BRV Zero. The blue Gateway to the Shrine has a goal next to the start; do not use it yet. Go around below to Vaan’s Assist, sweep the two Dragoon panels above, then follow the lower-right Flash and Transient Witch to Gargoyle Pebble. Take the goal back out.',
+      ] },
+      { title: 'Southern Shrine Gateway — Carbuncle (Auto)', steps: [
+        'Line Lv. 11 · KP: win. From the lower deploy panel take the left loop through two Counterfeit Wraiths and a Sky Pirate to the upper-left Carbuncle (Auto) stone. There are Transient Gunners on and below the main row. Turn back east via the lower-level Pirate and take Vaan’s Assist on the approach to Cloud of Darkness Lv. 12.',
+        'Watch for Particle Beam types: dodge out of their line and recover to mid-range before firing. Clear the boss to advance to Yuna’s chapter.',
+      ] },
     ],
-    pickups: [
-      { id: 'pk-04-ch3-clear', name: 'Scenario 012 Ch. 3 Cleared (Laguna Story Complete)', location: '012 Ch. 3 Red Gateway', category: 'unlock' },
-    ],
-    inlineEnemies: ['Cloud of Darkness', 'Ultimecia Manikins', 'Mid-tier Manikin chains'],
+    pickups: [{ id: 'pk-04-ch3-clear', name: 'Tanegashima, Carbuncle (Auto) & Chapter 3 Clear', location: 'Omen of Destruction; Southern Shrine upper-left branch', category: 'unlock' }],
+    inlineEnemies: ['Transient Gunner', 'Counterfeit Wraith', 'Ephemeral Vision', 'Cloud of Darkness Lv. 12'],
     storyModeEssential: true,
   },
   {
@@ -98,17 +124,21 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     cycleLabel: 'Scenario 012 · Chapter 4',
     leadCharacter: 'Yuna',
     title: 'Chapter 4 — Where Memories Wait (Yuna)',
-    summary:
-      'Yuna commands Aeons (Valefor, Ifrit, Ixion, Shiva, Bahamut) for huge zoning hitboxes and unlocks Report 03 on clear.',
-    steps: [
-      'Pair Shiva’s Heavenly Strike (fast close-range HP punish) with Mega Flare / Energy Ray for long-range stage control.',
-      'Avoid using KP Gambler unless you are confident in clearing the gateway’s KP condition (failing wipes the chain’s KP!).',
-      'Clear Chapter 4 to unlock Report 03 (scene: No More Savin’ Your Skin).',
+    summary: 'Take West Melmond → North Melmond → Southern Shrine. North Melmond has Ramuh (Auto); the blue Shrine detour has Guard Stick.',
+    steps: ['Build BRV with the Aeons before using Energy Ray or Diamond Dust to cash it in. On the Emperor board stay clear of his ground traps and use a ranged punish when he commits to setting one.'],
+    route: [
+      { title: 'West Melmond → Moogle Shop → North Melmond', steps: [
+        'West Melmond (line Lv. 2; KP: win): from one step right of deployment, Straight Chain aligns the Despot and upper/lower branches. Go up past Ephemeral Phantom for Cotton Robes and Jecht Assist; go down past Delusory Dragoon for Hairband. Take Guard Ring between the Imitation Despot and Ephemeral Summoner on the way to the right-side goal.',
+        'After West Melmond, take the EX Charge and Rosetta Stone on the Wraith/road branches; stop at the Melmond Moogle for Titan, Atomos, Iron Giant or Land Worm. North Melmond (line Lv. 3; KP: win in 90s): from bottom entry, turn left past the Despot for Oak Staff. Return through center past False Hero, right past the Phantom for Ramuh (Auto), and down one panel from the stone for Zidane’s Assist. Clear the Flash and Summoner before the northern goal.',
+      ] },
+      { title: 'Gateway to the Shrine (blue) → Southern Shrine → Report 03', steps: [
+        'Check the field by the Stalwart for Oerba Beads and the other approach for Cure. In the optional Shrine, go round the right side past the Lv. 11 Sky Pirate to Guard Stick; the Wraith and Flash are on the lower branch, with more Manikins on the upper loop. Take the goal back out before moving on to the red gate.',
+        'Southern Shrine (line Lv. 12; KP: win): start on the bottom row. The lower-left False Hero spur is optional; follow the left loop through Ephemeral Vision/Phantom to Pink Tail and the Potion. From the center, clear the Phantom below the right junction to make room for a Multichain, or clear the center Despot and Summoner individually. Go up past the second False Hero for Soul of Valor before entering the Emperor Lv. 18 panel on the far right.',
+        'After the fight, open Report 03 and use □ on “I desperately wanted to save him” for No More Savin’ Your Skin.',
+      ] },
     ],
-    pickups: [
-      { id: 'pk-05-ch4-clear', name: 'Scenario 012 Ch. 4 Cleared (Unlocks Report 03)', location: '012 Ch. 4 Red Gateway', category: 'report' },
-    ],
-    inlineEnemies: ['The Emperor', 'Jecht (Story clash)', 'Manikin patrols'],
+    pickups: [{ id: 'pk-05-ch4-clear', name: 'Ramuh (Auto) Collected & Scenario 012 Ch. 4 Cleared', location: 'North Melmond; Southern Shrine clear opens Report 03', category: 'report' }],
+    inlineEnemies: ['Ephemeral Phantom', 'Ephemeral Summoner', 'False Hero', 'The Emperor Lv. 18'],
     storyModeEssential: true,
   },
   {
@@ -118,17 +148,26 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     cycleLabel: 'Scenario 012 · Chapters 5 & 6',
     leadCharacter: 'Lightning & Kain',
     title: 'Chapters 5 & 6 — Decision & Indiscernible Truth',
-    summary:
-      'Lightning confronts the true fate of the 12th cycle (Ch. 5) before Kain Highwind takes point with high-altitude Jump traps (Ch. 6), unlocking Report 04.',
-    steps: [
-      'Chapter 5 (Lightning): Push through the northern gateways; build Assist gauge aggressively so Assist attacks extend BRV combos into HP finishes.',
-      'Chapter 6 (Kain): Use Jump (chargeable) and Lancet/Rising Drive to punish ground-bound Chaos warriors.',
-      'Clear Chapter 6 to unlock Report 04 (Knowledge & Victory Not Left to Chance scenes).',
+    summary: 'Two independent routes: Lightning’s short return to Sanctuary yields Odin (Auto); Kain’s lake-and-desert route yields Shiva (Auto) and opens Report 04.',
+    steps: ['Equip the gear you found before entering each chapter. The Lv. 23 Phantom in Forsaken Kingdom and Lv. 17 Despot in Legendary Lake guard optional rewards; don’t lower your level solely for KP if they are giving you trouble.'],
+    route: [
+      { title: 'Chapter 5 · Lightning — North Sanctuary and Forsaken Kingdom', steps: [
+        'From Cornelia, check the route for BRV Charge and talk to Moglin in the castle ruins. At the blue North Sanctuary Gateway, go up from the bottom entrance and sweep the Dragoon/Flash and Despot/Hero branches for Soul of Patience and Iifa Leaf on the left. The Pirate guards Zombie Rag on the right. Return through the top-center goal, then follow the other road past the Reaper for 1,500 gil.',
+        'Forsaken Kingdom (Lv. 12 line; KP: win): open the 2,000 gil chest on the main row. Take the upper branch past False Hero for Odin (Auto); the lower Summoner/Phantom path has Blazefire Saber and Mythril. Use the Potion on the upper-right spur if needed before Warrior of Light Lv. 18. His defeat ends Lightning’s chapter.',
+      ] },
+      { title: 'Chapter 6 · Kain — Sunken Lake, Hidden Darkness and Legendary Lake', steps: [
+        'Sunken Lake (Lv. 2 line; KP: win): take the left downward spur past Imitation Despot Lv. 7 for Javelin and the right spur past Fleeting Flash Lv. 7 for Pink Tail. The Dragoon and Gunner sit on the main route to the right-side goal. Outside, check the Despot/Stalwart branches and rails for 500 gil, Assist Charge, Maser Eye and Rosetta Stone.',
+        'Hidden Darkness (blue; KP: win in 90s): go up-left toward the 500 gil chest, or down to the Fleeting Flash/Phantasmal Girl branch for Soul of Valor. Check the upper-right Potion if low; the goal is near the right of the entry row. You can skip the detour without blocking the lake route.',
+        'Legendary Lake (Lv. 6 line; KP: win in 90s): from deployment turn left from the middle junction and beat the lone Dragoon to reach Shiva (Auto). On the upper route pick up Firion’s Assist; the Lv. 17 Imitation Despot guards Black Dragon Spear at the far right. Use Multichain from the panel above deployment, then follow the right-side Flash down to the goal.',
+      ] },
+      { title: 'Chapter 6 · Kain — True Intent, Ryukahn and Report 04', steps: [
+        'Before True Intent, take Pink Tail by the barred gate and check the Tree and Wraith routes for KP Gambler, 1,000 gil and Jump. Gateway of True Intent (Lv. 10 line; KP: win in 90s): use Firion’s Assist just right of the approach. The Gunner leads to a fork: left through the Pirate for Pebble, right past Fallacious Tree for 500 gil, then straight up past the Flash to the goal.',
+        'Break the field boulder near the Tree for BRV Charge; stop at the Ryukahn Moogle for Asura (20 KP), manual Ramuh, Deathgaze or manual Carbuncle. In Ryukahn Gateway (Lv. 12 line; KP: win), follow the Pirate on the right to Yellow Drop, then go left around the Girl/Gunner branch for Firion and the Dragoon. Fight Exdeath Lv. 18 above the Dragoon; bait his guard before committing an HP attack.',
+        'Report 04 opens after Exdeath. Its two aqua lines play Knowledge and Victory Not Left to Chance.',
+      ] },
     ],
-    pickups: [
-      { id: 'pk-06-ch5-ch6-clear', name: '012 Ch. 5 & Ch. 6 Cleared (Unlocks Report 04)', location: '012 Ch. 6 Red Gateway', category: 'report' },
-    ],
-    inlineEnemies: ['Golbez / Exdeath / Sephiroth encounters', 'Delusory Dragoon'],
+    pickups: [{ id: 'pk-06-ch5-ch6-clear', name: 'Odin & Shiva (Auto) / Chapters 5–6 Cleared', location: 'Forsaken Kingdom; Legendary Lake; Ryukahn clear opens Report 04', category: 'report' }],
+    inlineEnemies: ['Warrior of Light Lv. 18', 'Ephemeral Phantom Lv. 23', 'Imitation Despot Lv. 17', 'Exdeath Lv. 18'],
     storyModeEssential: true,
   },
   {
@@ -138,18 +177,24 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     cycleLabel: 'Scenario 012 · Chapter 7',
     leadCharacter: 'Tifa Lockhart',
     title: 'Chapter 7 — Ally (Tifa Lockhart) & Magic Pot (Auto)',
-    summary:
-      'Tifa’s Feint teleport cancels shred defensive AI; grab the crucial Magic Pot (Auto) summonstone inside Gateway of Melting Snows and unlock Report 05.',
-    steps: [
-      'Hold attack inputs with Tifa to Feint-teleport behind blocking opponents for free BRV breaks and Rolling Blaze / Meteor Crusher punishes.',
-      'In Gateway of Melting Snows, claim the Magic Pot (Auto) summonstone (auto-copies opponent’s BRV when foe reaches 3× base BRV).',
-      'Clear Chapter 7 to unlock Report 05 (two playable battles: Sephiroth vs. Tifa Lv.6 & Cloud vs. Sephiroth Lv.8).',
+    summary: 'Take Magic Pot (Auto) early in the Gateway of Melting Snows. The route doubles back through the snowfields to Ryukahn after Ultimecia, with two blue detours available.',
+    steps: ['Bring a Straight Chain if available. Magic Pot (Auto) copies the enemy’s current BRV when it reaches three times their base BRV, provided you aren’t Broken. Collect the stone before leaving the first board.'],
+    route: [
+      { title: 'Melting Snows → Solitude and Treachery (blue)', steps: [
+        'Melting Snows (Lv. 2 line; KP: win): follow the middle row to Pearl Necklace and chain from that panel. Imaginary Brawler Lv. 4 guards the upper spur to Magic Pot (Auto); Ephemeral Summoner Lv. 4 is below. Continue right through the lower-level Brawler and Pirate to the goal.',
+        'Outside, check the Witch/Stalwart forks for Pink Tail, 500 gil and BRV Zero. The Ryukahn-stock Moogle is available for chains and Asura. In blue Solitude and Treachery (KP: win in 90s), the goal is left of the start; instead step right for a Multichain. Despot and Dragoon sit above/below that route, with Wraith on the lower loop and Vision/Flash guarding the upper-right path to 1,000 gil. Return through the nearby goal.',
+      ] },
+      { title: 'Frozen Continent → Snow of Sorrow (blue) → Ryukahn', steps: [
+        'Frozen Continent (Lv. 6 line; KP: win in 90s): one step right of deployment lines up a Straight Chain across the Flash, Brawler and Dragoon branches. The far-right Fallacious Tree Lv. 16 guards Metal Knuckles; take the Potion on the bottom spur if needed. Turn up past the Dragoon and Brawler to Ultimecia Lv. 12.',
+        'After Ultimecia, stop at Elven Castle’s Moogle and look left for the Witch, Rosetta Stone and blue Snow of Sorrow. From its start, Multichain without moving catches the surrounding pieces. Take the upper-left Wakizashi and upper-right Cyan Drop past the Wraith, then exit down the center.',
+        'Break the boulder outside for BRV Charge and take the side path at the second Light Orb for Pink Tail. Head back past the now-empty Frozen Continent and blue Solitude and Treachery; follow Kain to the newly active Ryukahn Gateway. Line Lv. 12; KP: win. Collect White Drop behind the Flash on the left, find Kain beside the Summoner above it, then go through the upper junction to the goal. Report 05 opens here; play Unexpected Fulfillment -1- and -2- from its aqua lines.',
+      ] },
     ],
     pickups: [
-      { id: 'pk-07-magic-pot-auto', name: 'Magic Pot (Auto) Summonstone', location: '012 Ch. 7 — Gateway of Melting Snows', category: 'summon' },
-      { id: 'pk-07-ch7-clear', name: 'Scenario 012 Ch. 7 Cleared (Unlocks Report 05)', location: '012 Ch. 7 Red Gateway', category: 'report' },
+      { id: 'pk-07-magic-pot-auto', name: 'Magic Pot (Auto) Summonstone', location: 'Gateway of Melting Snows — branch above Pearl Necklace', category: 'summon' },
+      { id: 'pk-07-ch7-clear', name: 'Scenario 012 Ch. 7 Cleared (Unlocks Report 05)', location: 'Ryukahn Gateway goal', category: 'report' },
     ],
-    inlineEnemies: ['Sephiroth', 'Ultimecia', 'Gateway of Melting Snows Manikins'],
+    inlineEnemies: ['Imaginary Brawler', 'Fallacious Tree Lv. 16', 'Ultimecia Lv. 12'],
     storyModeEssential: true,
   },
   {
@@ -157,34 +202,39 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     order: 8,
     cycleId: 'arc-012',
     cycleLabel: 'Scenario 012 · Epilogue',
-    leadCharacter: '6-Warrior 012 Party',
+    leadCharacter: 'Five 012 fighters + Kain Assist',
     title: '012 Epilogue — An Undocumented Battle (Unlocks Labyrinth)',
-    cutoffWarning:
-      'Note: Scenario 012 has NO Chapter 8 — its finale is this Epilogue! Clearing it permanently unlocks Labyrinth Mode, Scenario 013: Light to All, and the 2,000 PP Scenario 000 shortcut (wait for 013 clear to get 000 free!).',
-    summary:
-      'Lead your full 6-warrior 012 party (Lightning, Vaan, Laguna, Yuna, Tifa, Kain) into the Land of Discord, unlock Reports 06 & 07, and buy Lich/Marilith/Kraken/Tiamat Manual summons.',
-    steps: [
-      'Reorder your 6-warrior party before each multi-round Manikin gauntlet to protect your healthiest lead.',
-      'Mid-Epilogue unlocks Report 06 (Kain 5-round battle ending vs. Lv.22 Exdeath).',
-      'Visit the Land of Discord Moogle Shop (100 KP each) for the 4 FF I Fiend Manual Summons: Lich, Marilith, Kraken, and Tiamat.',
-      'Clear An Undocumented Battle to unlock Report 07 (Cloud vs. Chaos Lv.1 — story treats as loss even if won), Scenario 013, and Labyrinth Mode!',
+    summary: 'Conflicting Virtues → Inherited Memories → Gateway of Artificial Life → To a Foreign World. This is the 012 finale after Chapters 1–7 (NO Chapter 8); it opens 013, Labyrinth and the optional 2,000 PP shortcut to 000.',
+    steps: ['For regular party panels, choose a Tournament lead you trust or put several strong fighters early for Round-Robin. Equip all five before entering To a Foreign World: its final matchups are fixed and you must win all five.'],
+    route: [
+      { title: 'Conflicting Virtues → Land of Discord Moogle', steps: [
+        'Line Lv. 14 · KP: win. Step down once and Straight Chain: Imaginary Brawler plus the Dragoon/Stalwart and Flash/Stalwart party panels. Take 500 gil on the bottom branch and speak to Kain on the right branch before the goal.',
+        'Outside, backtrack down the narrow trail for Mythril, then return and take the right fork for Light Orbs. Follow Vaan left to the Maser Eye chest and the Moogle. Buy Lich, Marilith, Kraken and Tiamat (Manual, 100 KP each; 400 KP total). This same shop also has Zalera, gap boosters and chains. Another chance for the Fiends is the 013 epilogue or Pravoka in 000.',
+      ] },
+      { title: 'Inherited Memories → Gateway of Artificial Life', steps: [
+        'Inherited Memories (Lv. 16 line; KP: win in 90s): take Kain at the entrance and keep the Phoenix Down above the right-hand party panel for a KO. That panel is Sky Pirate → Harlequin → Dragoon; the center has Brawler and two Harlequins. Jump Chain up one/right one from deployment, or Straight Chain up one/left one. Work around the upper left to the goal.',
+        'Turn left outside and take the boulder rail for the BRV Charge and 500 gil chests. Artificial Life (Lv. 19 line; KP: break BRV within 60s): Witch is above the center row; Flash and 2,000 gil are below it. Use Kain beside the right-hand three-round piece and Cross Chain from its approach. Reach the goal beyond it. When Kain leaves the party on the approach to the last gateway, Report 06 opens; press □ on “the shadow” for My Road, ending with Exdeath Lv. 22.',
+      ] },
+      { title: 'Recurring Tragedy and Lost Innocence (blue) → three-floor finale', steps: [
+        'After Artificial Life, break the right-hand boulder for EX Charge and follow the orbs to the Moogle and Pink Tail. Facing back from the shop, take blue Recurring Tragedy on the left: Cross Chain three right and two up from entry, then climb the loop for Soul of Destruction and Mage’s Staff. Clear the remaining Summoner before returning to the left-side goal.',
+        'Blue Gateway of Lost Innocence: do not step straight onto the goal. Take the lower loop and Multichain beside the Champion guarding the two right-hand chests. Take Cyan Powder and Chocobo Powder, then exit near entry.',
+        'To a Foreign World (Lv. 23 line; KP: win): Floor 1, open 1,000 gil on the main row, defeat Harlequin, take the upper bridge and beat Phantasmal Girl at the exit. Floor 2, start on the right and go around the lower bend through Idle Sky Pirate, then the Counterfeit Wraith to the upper-left exit. Floor 3, the path disappears behind you; advance to the boss panel. No optional chest waits past it.',
+        'Complete all five boss rounds, then view the ending. Play Report 07’s Cloud vs. Chaos Lv. 1 battle and Divine Memory Lost scene from its aqua lines. Start 013 rather than buying 000 if you want the free unlock on 013 clear.',
+      ] },
     ],
     pickups: [
-      { id: 'pk-08-rep06-07', name: 'Reports 06 & 07 Unlocked', location: '012 Epilogue Mid & Clear', category: 'report' },
-      { id: 'pk-08-fiend-summons', name: 'Lich / Marilith / Kraken / Tiamat (Manual, 100 KP ea.)', location: 'Land of Discord Moogle Shop', category: 'summon' },
+      { id: 'pk-08-rep06-07', name: 'Reports 06 & 07 Unlocked', location: 'Kain’s departure and To a Foreign World clear', category: 'report' },
+      { id: 'pk-08-fiend-summons', name: 'Lich / Marilith / Kraken / Tiamat (Manual, 100 KP each)', location: 'Land of Discord Moogle — left fork after Conflicting Virtues', category: 'summon' },
       { id: 'pk-08-labyrinth-unlock', name: 'Labyrinth Mode & Scenario 013 Unlocked', location: '012 Epilogue Clear', category: 'unlock' },
     ],
     boss: {
-      name: '[[SPOILER:The Crimson Tide of Manikins|Manikin Rift Gauntlet]]',
-      levelAndHp: 'Multi-round Party Gauntlet (Lv. 20–30 range)',
-      summonAndAssist: 'Enemy Manikin Assists',
-      threats: 'Long chained rounds drain HP if your lead takes sloppy HP hits.',
-      strategy: [
-        'Use Yuna or Laguna to zone early rounds safely, saving Lightning and Tifa for faster enemy archetypes.',
-        'Build Assist bar and use Assist Change defensively if caught in a Wall Rush string.',
-      ],
+      name: 'To a Foreign World — Fixed Party Finale',
+      levelAndHp: 'Five rounds · Lv. 22–39',
+      summonAndAssist: 'Kain is no longer available on the final approach.',
+      threats: 'Your pre-gateway party order does not change these matches.',
+      strategy: ['Vaan vs. Kefka (22) → Tifa vs. Ultimecia (24) → Yuna vs. the Emperor (24) → Laguna vs. Cloud of Darkness (22) → Lightning vs. Garland (39).', 'Equip each fighter before entering. For Lightning’s last match, stay outside Garland’s long swings, use Ravager to build BRV and close with an HP punish after his recovery.'],
     },
-    inlineEnemies: ['Land of Discord Manikins', 'Report 06 Exdeath Lv.22', 'Report 07 Chaos Lv.1'],
+    inlineEnemies: ['Land of Discord party panels', 'Report 06 Exdeath Lv. 22', 'Report 07 Chaos Lv. 1'],
     storyModeEssential: true,
   },
   {
@@ -192,24 +242,58 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     order: 9,
     cycleId: 'arc-013',
     cycleLabel: 'Scenario 013 · Prologue & Ch. 1–5',
-    leadCharacter: 'WoL · Cloud · OK · Terra · Cecil · Tidus',
+    leadCharacter: 'WoL · Cloud · Onion Knight · Terra · Cecil · Tidus',
     title: '013 Prologue (Report 08!) & Chapters 1–5',
-    cutoffWarning:
-      'IMMEDIATE SECRET UNLOCK: Clearing 013 Prologue ("A Final Hope") unlocks Report 08 (3 aqua segments across 6 pages)! Clear Page 2 (Shantotto vs. Gabranth → Prishe 300 PP), watch Page 3 ("The Roving Swordsman" cutscene — REQUIRED to reveal Page 6!), then clear Page 6 (Bartz vs. Gilgamesh Lv.15 → Gilgamesh 300 PP)!',
-    summary:
-      'The remade 13th cycle opens with Warrior of Light (Prologue), then runs Cloud (Ch.1), Onion Knight (Ch.2 — Demon Wall Auto + Report 09), Terra (Ch.3), Cecil (Ch.4), and Tidus (Ch.5 — Report 10).',
-    steps: [
-      'Finish 013 Prologue (A Final Hope) as Warrior of Light → open Reports → Report 08 → press □ on Page 2 (Maiden Bringer of Light -1- → Prishe, 300 PP), then watch Page 3 (The Roving Swordsman scene) to reveal Page 6 (Duel of Dreams vs. Gilgamesh Lv.15 → Gilgamesh, 300 PP).',
-      'Ch. 1 (Cloud — Beyond Doubt): Use Braver/Cross-Slash and Omnislash Ver. 5 wall-rush strings.',
-      'Ch. 2 (Onion Knight — Wisdom or Courage?): Grab Demon Wall (Auto) inside Gateway to Decay (shields BRV for 10s when <=50% base) and unlock Report 09.',
-      'Clear Ch. 3 (Terra — The Chosen Path), Ch. 4 (Cecil — Guidance of the Moon), and Ch. 5 (Tidus — Entrusted Power → Report 10).',
+    cutoffWarning: 'REPORT 08 PAGE GATE: View page 3’s aqua “It is thought to have intelligence” scene (The Roving Swordsman) before looking for page 6. Turning pages alone will not reveal the duel. This is an unlock prerequisite, not a chapter cutoff: return to Reports and view page 3 if you moved on.',
+    summary: 'Start with Warrior of Light’s A Final Hope, then play the five routes below. Take Demon Wall (Auto) in Onion Knight’s chapter; Cecil and Tidus have different Auto stones in later boards.',
+    steps: ['Custom Rules and Skills are available in regular 013 gateways. Bonus Lines reward entering under the listed level (highest fighter in a party); don’t underlevel just for KP if you cannot clear. Blue boards have no line. Check panel emblems before launching a chain: their effects carry into battles started from that panel.'],
+    route: [
+      { title: 'Prologue · Warrior of Light — Forsaken Kingdom and Report 08', steps: [
+        'Before the gate, turn back from Sanctuary for the 500 gil chest behind the Lv. 8 Despot and search Cornelia ruins for EX Charge. Check Moglin’s rotating stock if passing the castle.',
+        'Forsaken Kingdom (line Lv. 2; KP: win in 90s): take the south branch from the center for Purple Drop. On the main row use the Physical Critical Rate Up emblem for the False Hero and Fleeting Flash (both Lv. 8); the first fight reveals a second emblem behind it. Touch the far right goal.',
+        'Open Report 08, Exploration Report. On page 2 press □ on “beyond the door to the Rift” and win Shantotto vs. Gabranth Lv. 10. On page 3 press □ on “It is thought to have intelligence” and watch The Roving Swordsman. Only then go to page 6, press □ on “tremendous force” and win Bartz vs. Gilgamesh Lv. 15. Buy Prishe (300 PP) and Gilgamesh (300 PP) from the PP Catalog after their respective duels.',
+      ] },
+      { title: 'Chapter 1 · Cloud — Beyond Doubt', steps: [
+        'North Sanctuary (Lv. 2): move up to the Physical Critical Rate Up emblem and Multichain the Flash, Hero and two Thieves. Tidus is right of the emblem; take Arcane Incense on the center-left and 500 gil / Buster Sword at the left / right ends of the top row before its goal. Outside, check behind you and the mountain-side orb for Rosetta Stone and Assist Charge.',
+        'Good and Evil (Lv. 3, break in 60s): step down onto KP +1 for Straight Chain. Sweep the right Brawler spur for 500 gil and take Firion’s Assist on the way to Firion Lv. 14. Outside, take BRV Charge by the forest and Pink Tail via the boulder rail.',
+        'Beyond the Continent (Lv. 6, break in 60s): take Shiny Metal above Cecil and Destruction Incense behind the Champion. Use the Booster ×5 emblem if useful; the southwest Stigma is past two Knights and a Vision. On the field, the boulder and shore chests hold Fish Scale/BRV Charge; Pravoka sells Shiva, Alexander and Chocobo (Manual).',
+        'Pravoka (blue, break in 30s): from bottom entry, find Stage BRV Boost and Round Chain the Lv. 15 Knight, Vision and Flash cluster. Clear the remaining Soldier/Thief; the far-right chest contains 1,997 gil. Exit at top center.',
+        'Dried River (Lv. 11): step down to Initial BRV Boost and go left to the Warlock’s Mythril chest; the Harlequin and Wanderer sit on the lower route. In the field, look left to the mountains for 1,000 gil, break the boulder for EX Charge and take Hardedge guarded by the Phantom. Gulg (Lv. 16): the lower-left Reaper guards Potion and KP Gambler; use the nearby critical emblem for the other pieces, then finish Sephiroth Lv. 20 on the right.',
+      ] },
+      { title: 'Chapter 2 · Onion Knight — Wisdom or Courage?', steps: [
+        'West Melmond (Lv. 2): use the emblem next to the start to Straight Chain, visit Terra upstairs and open Iifa Leaf behind the Knight and 1,990 gil down past Counterfeit Youth. In the field check left and the cleared arch for Rosetta Stone/1,000 gil; take Assist Charge across the rail and shop at Melmond.',
+        'North Melmond (Lv. 3): use the recovery and BRV emblems above deployment, then take Patience Incense on the right with Terra; the False Hero blocks the top goal. Sweep the split overworld road for 1,000 gil, BRV Charge and Skeleton Fragment. In the blue Gateway to the Shrine, take the bottom loop past Terra and the Gunner, then the Pirate/Harlequin side for Oerba Beads. The goal is next to deployment.',
+        'Gateway to Decay (Lv. 6, win in 90s): take Terra’s Assist on the first upper spur. At the first right junction with emblems, clear the Lv. 18 Transient Gunner on the main row to reach Demon Wall (Auto) at the far right. The Champion is above that junction; the lower-right Gunner/Soldier path leads to Terra Lv. 14 in sustained EX Mode. Collect the stone before fighting her.',
+        'Outside Decay, go to the far end of the grass ahead and rotate the camera for the chest tucked between rocks and brush; check both branches for BRV Zero and two 1,000 gil chests. Mt. Duergar sells manual Demon Wall and Magic Pot if still needed. In Omen of Destruction (Lv. 12, break in 60s) go up past the Harlequin Lv. 24 for 2,000 gil; leave from the lower-right goal. Take Cure and KP Gambler on the field approach past the Wraiths.',
+        'Seasonless (Lv. 14): go left to the magic critical emblem and south through Phantasmal Girl for Ghost Rag. Use the Booster ×5 lane to the right for the Youth/Stalwart pieces and finish Cloud of Darkness Lv. 20. Report 09’s “still no sign of will” starts The Girl Awakens; also view The Grown-Up.',
+      ] },
+      { title: 'Chapter 3 · Terra — The Chosen Path', steps: [
+        'Snow of Sorrow (Lv. 2): clear the two upper pieces for Valor Incense and 1,994 gil. Take the Assist at the bottom-right edge before the goal, then check the snowfield branches for Pink Tail, BRV Zero, 500 gil, Assist Charge and Rosetta Stone. Elven Castle sells Mandragora and the other early monster stones.',
+        'Frozen Continent (Lv. 5): Straight Chain from the Booster ×5 panel beside start; take Ghost Rag on the lower Dragoon spur and Cyan Drop behind the Harlequin on the right before the upper goal. Outside, check the Reapers and rock detour for Alraune Twig, Cure and 1,500 gil.',
+        'Solitude and Treachery (blue, break in 60s): leave the adjacent goal alone until you’ve circled the Knight, Stalwart, Liegeman and Wanderer to the upper-right Champion for White Drop. Use the magic critical emblem for Terra. Then in Melting Snows (Lv. 8, break in 60s), take Mythril above Phantasmal Girl and clear the far-right Harlequin to reveal Cloud Lv. 8.',
+        'Check the field for KP Gambler. Ryukahn (blue): use Initial BRV Boost at the start junction, then beat Wraith Lv. 22 to reach 3,000 gil, and visit Cloud’s Assist and Potion at the right ends. The Ryukahn Moogle sells Asura. True Intent (Lv. 13, break in 60s): take Cloud on the right, avoid the Magic Damage 0 emblem, and fight from the Magic Critical Rate/Stage BRV boost side to reach the top goal.',
+        'Sweep the final field for Floating Continent Gem, Pink Tail, 1,000 gil and Destruction Incense. Crescent Lake (Lv. 16): clear the Witch on the upper spur for 1,000 gil; cross the central BRV boost and KP +1 panels to Cloud’s Assist. Go down past Phantasmal Girl to Kefka Lv. 20.',
+      ] },
+      { title: 'Chapter 4 · Cecil — Guidance of the Moon', steps: [
+        'Gateway of the Damned (Lv. 2): from the upper-right start use Initial BRV Boost, turn down to the Flash chest spur for Dark Sword and Firion Assist to its left. Follow the lower loop left, then up past the Gunner to the goal. Backtrack along the field to the shore chest for 1,991 gil; the barred gate and boulder paths have BRV Charge, Mythril, Dark Helm and EX Charge. Pravoka sells the manual Shiva group.',
+        'Gateway to the Shore (Lv. 5, break in 60s): Tidus is just down from entry. Choose physical or magic critical emblems to suit Cecil’s form; circle the Knight, Soldier, Girl and Youth to the upper-left goal. Outside grab Cure and Pink Tail; the blue End of Isolation (break in 60s) has Shell Shield just right of the Phantom on the upper Booster ×5 spur.',
+        'Fools and Hope (Lv. 12): do not go straight to Exdeath. Clear the Wraith guard on the upper branch for Magus Sisters (Auto). Use Accessories Protected or Initial BRV 0 to set up the central fights, then finish Exdeath Lv. 18 on the right. Check the following field for Rosetta Stone and KP Gambler near the Phantom.',
+        'Sunken Lake (Lv. 15, break in 60s): Jump Chain from KP +1 beside the entry row; the lower-right Lv. 23 Reaper guards Dark Armor. Cross the upper route to the goal, then check the field’s Phantom trail, boulder and frozen rim for Cure, Bangaa Tooth and 2,000 gil. Gulg (Lv. 18): use Booster ×5 near the start, detour down behind the Liegeman for Dark Shield, and turn right past the Knight for Golbez Lv. 21 with Assist.',
+      ] },
+      { title: 'Chapter 5 · Tidus — Entrusted Power', steps: [
+        'Gateway of the Damned (Lv. 2): use the physical critical emblem beside the start, then take the lower-right Vision branch for Official Ball and Cecil’s adjacent lower path for Assist. Loop left to the top goal. On World B check the barred gates and boulders for Rosetta Stone, 2,000 gil, 2,001 gil, Patience Incense and Soundwave; watch for the two Trees.',
+        'Gateway to the Shore (Lv. 4, break in 60s): take Firion below the start. Chain from the physical emblem to his left if you have a free skill, or take each piece on the loop to the upper-left Stigma. Outside take 2,000 gil and Mythril and buy a Jump Chain by Sage’s Path if needed.',
+        'Sage’s Path (Lv. 5): the lower path past the Thief has Leviathan (Auto); the neighboring KP +1 panel is a good Jump Chain anchor. Firion is available on the right but leaves just before the Emperor Lv. 18 boss. Stay off the floor traps. On the following field take Maser Eye near the Despot and Pink Tail across the rail.',
+        'Crescent Lake (blue): use Cross Chain on the Booster ×5 emblem to catch the Thieves/Summoner/Pirate. Take 1,000 gil on the upper spur and the lower-right goal. Legendary Lake (Lv. 11, break in 60s): take the far upper-right Chocobo Powder from behind the Dragoon and use the physical critical emblem just above entry. Outside, check the nearby KP Gambler before entering blue Hidden Darkness for Gold (upper-left past the Tree), Firion and 1,000 gil (lower-right past Wraith).',
+        'Encounters and Treason (Lv. 14): the lower-left Wraith Lv. 26 guards Healing Helm; the Assist panel sits up-left of the goal. Use Booster ×5 to tackle the Thief/Phantom/Summoner on the right. Outside, take Pink Tail across the boulder and Cure at the blocked gate; the final red gate gives Black Flan Membrane beyond the upper Stalwart branch and Jecht Lv. 21 at right. Clear it for Report 10 (“unclouded mind”).',
+      ] },
     ],
     pickups: [
-      { id: 'pk-09-rep08-secrets', name: 'Report 08 Cleared → Prishe (300 PP) & Gilgamesh (300 PP) Unlocked', location: '013 Prologue → Report 08', category: 'unlock' },
-      { id: 'pk-09-demon-wall-auto', name: 'Demon Wall (Auto) Summonstone', location: '013 Ch. 2 — Gateway to Decay', category: 'summon' },
+      { id: 'pk-09-rep08-secrets', name: 'Report 08 Cleared → Prishe (300 PP) & Gilgamesh (300 PP) in Catalog', location: '013 Prologue clear → Reports menu', category: 'unlock' },
+      { id: 'pk-09-demon-wall-auto', name: 'Demon Wall (Auto) Summonstone', location: '013 Ch. 2 — Gateway to Decay, right of the Lv. 18 Gunner', category: 'summon' },
       { id: 'pk-09-rep09-10', name: 'Reports 09 & 10 Unlocked', location: '013 Ch. 2 & Ch. 5 Clear', category: 'report' },
     ],
-    inlineEnemies: ['Garland / Sephiroth / Cloud of Darkness / Kefka / Golbez / Jecht'],
+    inlineEnemies: ['Firion', 'Sephiroth', 'Terra', 'Cloud of Darkness', 'Kefka', 'Golbez', 'Jecht'],
     storyModeEssential: true,
   },
   {
@@ -219,19 +303,45 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     cycleLabel: 'Scenario 013 · Chapters 6–10',
     leadCharacter: 'Firion · Squall · Zidane · Bartz · WoL',
     title: '013 Chapters 6–10 & FF IV Archfiend Counter-Summons',
-    summary:
-      'Complete the remaining five 013 heroes (Firion, Squall, Zidane, Bartz, Warrior of Light), buy all 4 FF IV Archfiend Counter-Summons (100 KP each), and unlock Reports 11 & 12.',
-    steps: [
-      'Ch. 6 (Firion — Seeds of Hope): Unlock Report 11.',
-      'Ch. 7 (Squall — Resolve for Seclusion), Ch. 8 (Zidane — Trust), & Ch. 10 (WoL — Champions of Her Will): Visit the Lufenia Moogle Shop to buy all 4 FF IV Archfiend Counter-Summons (Scarmiglione, Cagnazzo, Barbariccia, Rubicante — 100 KP each!).',
-      'Ch. 9 (Bartz — A Treasure Hunt): Unlock Report 12 (Bartz/Tidus battle vs. Witch/Despot/Stalwart).',
-      'Finish Ch. 10 to open the 013 Epilogue (incorporating original Dissidia’s Shade Impulse climax).',
+    summary: 'Play the remaining five crystal routes. Stock 400 KP for the four Counter Summonstones at Lufenia; Squall’s route gives the first opportunity here.',
+    steps: ['Numbers below are Bonus Lines. When not otherwise noted, aim to win within 90 seconds for the KP chance; handle the optional blue boards before leaving their region.'],
+    route: [
+      { title: 'Chapter 6 · Firion — Seeds of Hope', steps: [
+        'End of Isolation (Lv. 2): start at the center, take Tidus on the right and go up past the Liegeman for 2,000 gil. Beating the Liegeman on the left reveals the path to a second 2,000 gil chest. Exit below the Flash; on the field take 1,000 gil, Rosetta Stone and KP Gambler before the route moves you away from Melmond.',
+        'Legendary Lake (Lv. 6): use the critical emblems near Jecht Lv. 14 and clear the upper Wanderer for Yaschas Massif Gravel. Take Cure on the right outside, then do blue Hidden Darkness for Full Metal Staff beyond the lower-right Champion; Tidus is on the left with lower-level Manikins. Don’t wait until after Encounters and Treason for these chests or the blue detour; that clear moves the story forward.',
+        'Encounters and Treason (Lv. 8, break in 60s): climb through Girl, Tree and Witch to the 1,988 gil chest and Ultimecia Lv. 20. Gateway of the Great Will (Lv. 14) has Gold on its lower spur behind the Manikins and a Booster ×5 emblem. Take the field’s BRV Charge, Moogle Fur, Arcane Incense and KP Gambler; use the Teleport Stone to the Land of Discord.',
+        'Gateway of Wails (Lv. 16): enter on the right, clear the Wanderer, and use Initial BRV Boost near the center. Check the Warlock branches for Pink Tail and the other chest before taking on the Emperor Lv. 22 with Assist on the left. Clear for Report 11 (Enjoy the Now -1-, -2-, and The Key for Us Both).',
+      ] },
+      { title: 'Chapter 7 · Squall — Resolve for Seclusion', steps: [
+        'Micro Desert (Lv. 2): take the lower Valor Incense chest near the Lion and pass the Thief to the goal. Sweep the desert paths for Maser Eye, Arcane Incense and the gil chests. Northern Mirage (Lv. 4): use the central Booster ×5/BRV emblems, clearing the Tree/Lion/Gunner/Summoner branches; take Alexander (Auto) before leaving.',
+        'Outside Northern Mirage check the Tree routes, boulder paths and Bahamut Isles stock for Iifa Dew, Rosetta Stone, Valor Resin, gil and KP Gambler. Eastern Mirage (Lv. 7, break in 60s): chain the center, clear the Reaper/Lion/Brawler branches, then defeat Kuja Lv. 17. Check the next boulder for Cure or gil and take blue Flowing Spring for Delicious Fish Scale; Stage BRV Boost helps against the Stalwart and Witch.',
+        'Forgotten Trail (Lv. 13): clear the Lv. 24 Despot branch for Revolver, then defeat Warrior of Light Lv. 20. Do Northern Lufenia (blue) for Iifa Dew behind False Hero at the lower left. Near Lufenia’s ruins, take Shiny Metal by the Moogle and 1,000 gil across the rail by the Stalwart.',
+        'Before Southern Lufenia Gateway, buy Scarmiglione, Cagnazzo, Barbariccia and Rubicante (Counter) at the Moogle by the Lufenia ruins, 100 KP each. He also sells Giant of Babil. In the red gate (Lv. 16) use Multichain on KP +1 if available, then tackle Ultimecia Lv. 22 on the left. Zidane and Warrior of Light get another chance at the same shop stock.',
+      ] },
+      { title: 'Chapter 8 · Zidane — Trust', steps: [
+        'Micro Desert (Lv. 2): use KP +1 and sweep the Thief/Reaper/Pirate/Wanderer branches for Destruction Resin below and 1,500 gil above. Outside, follow Bartz past the two Stalwarts and check the boulder rail/island for EX Charge, Rosetta Stone, KP Gambler and Pink Tail.',
+        'Gateway of Trials (Lv. 3): work through the Knight, Thief, Wanderers and Reaper using the initial BRV/critical emblems. Open 2,000 gil before Kefka Lv. 12. Before the next red gate visit the Lufenia Moogle for any of the four 100 KP Counters you missed; smash the nearby boulder for 1,000 gil.',
+        'Southern Lufenia (Lv. 7, break in 60s): use KP +1 for the Reaper/Pirate-side fights and head left to Garland Lv. 17. Back at Crescent Lake, check the cracked boulder and Despot/Harlequin paths for Cure, Triton’s Dagger, Moogle Fur, KP Switch and BRV Charge before heading through the Snowfields.',
+        'Ryukahn (blue, break in 60s): sweep the four Manikins for Chocobo Powder before the goal. Gateway of the Great Will (Lv. 12, break in 60s): use Booster ×5; the Witch Lv. 24 guards Black Flan Membrane. Outside, look on the left route (not the dead-end rail) for Cure, EX Charge and 3,000 gil. Sullen Eyes (blue): take Gold from the Summoner/Knight/Youth/Reaper board before exiting. Finish Inherited Memories (Lv. 16) past the boosted lane and Wraith to Kuja Lv. 22.',
+      ] },
+      { title: 'Chapter 9 · Bartz — A Treasure Hunt', steps: [
+        'Gateway of Infernos (Lv. 2): fight from the critical emblem past the Flash, Wanderer and Summoner to the exit. Take Blind behind the overworld Champion and Rafflesia Vine on the onward path.',
+        'Confinement and Flight (Lv. 7, break in 60s): sweep the upper 1,992 gil / Blue Drop branches and take Phoenix (Auto) before the goal. Fight from Physical Critical Rate Up where possible rather than Initial BRV 0. Outside, pick up EX Charge and Rosetta Stone on the Warlock path. Sullen Eyes (blue): take Gold before exiting past the Tree, Warlock, Girl and Soldier.',
+        'Inherited Memories (Lv. 9): use the emblems past the Thief/Reaper and Wanderer/Liegeman branches to reach Golbez Lv. 20. Smash the next boulder for Maser Eye. Gateway of the Great Will (Lv. 11) uses Booster ×5 against Phantasmal Girl/Thief/Tree; the overworld Ryukahn shop area has 3,000 gil. Do the blue Ryukahn board’s Oerba Beads chest before using the Teleport Stone back.',
+        'Artificial Life (Lv. 16): use Initial BRV Boost; take Mu Fur off the Warlock/Stalwart branch before fighting Exdeath Lv. 25. Clear for Report 12; □ on “where we would return” starts A Convenient Loss of Memory.',
+      ] },
+      { title: 'Chapter 10 · Warrior of Light — Champions of Her Will', steps: [
+        'Forsaken Kingdom (Lv. 2): take Green Drop above and Basilisk Pebble below, then defeat Garland Lv. 17 past the Stalwarts. Outside check the road to Pravoka for 2,000 gil/Maser Eye. Gateway of the Damned (Lv. 6, break in 60s): take Bahamut (Auto) before the Sephiroth Lv. 17 panel. Outside, take the gil chest by the barred gate and Cure on the approach to Southern Lufenia.',
+        'Southern Lufenia (Lv. 9): use HP Recovery, take Gold, then pass the Witch/Dragoon/Brawler/Phantom panels to Ultimecia Lv. 19. On the northern side check the left path for 2,000 gil, and take blue Micro Desert for 1,987 gil through the Manikin loop. If you still need any Archfiend Counters, visit Lufenia’s stock on this chapter’s route before completing the chapter; the Bahamut Isles shop instead sells manual Phoenix/Odin/Leviathan/Bahamut/Syldra.',
+        'Sweep the island boulders for Black Flan Membrane, Rosetta Stone and KP Gambler, then Conquered Trials (Lv. 13, break in 60s): use a Multichain at the recovery/critical approach and collect Shell Armor from the Warlock spur before the left-side goal. In the field, take the Tree island detour for Gold and BRV Charge.',
+        'Conflicting Virtues (Lv. 15): chain on Stage BRV Boost, take the Potion and KP Bonus along the bottom, then beat the Emperor Lv. 24. Before the last gate, take Cure, KP Gambler and Delicious Fish Scale on the Wraith/Phantom field detours. Pervasive Sorrow (Lv. 18): take Iifa Dew left of the center route and 3,000 gil on the far right, then defeat Garland Lv. 26 to open the epilogue.',
+      ] },
     ],
     pickups: [
-      { id: 'pk-10-archfiends', name: '4 Counter-Summons: Scarmiglione / Cagnazzo / Barbariccia / Rubicante', location: 'Lufenia Moogle Shop (013 Ch.7/8/10, 100 KP ea.)', category: 'summon' },
+      { id: 'pk-10-archfiends', name: '4 Counter-Summons: Scarmiglione / Cagnazzo / Barbariccia / Rubicante', location: 'Lufenia Moogle Shop (013 Ch. 7/8/10, 100 KP each)', category: 'summon' },
       { id: 'pk-10-rep11-12', name: 'Reports 11 & 12 Unlocked', location: '013 Ch. 6 & Ch. 9 Clear', category: 'report' },
     ],
-    inlineEnemies: ['The Emperor / Ultimecia / Kuja / Exdeath / Garland'],
+    inlineEnemies: ['The Emperor', 'Ultimecia', 'Kuja', 'Exdeath', 'Garland'],
     storyModeEssential: true,
   },
   {
@@ -239,30 +349,49 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     order: 11,
     cycleId: 'arc-013',
     cycleLabel: 'Scenario 013 · Epilogue',
-    leadCharacter: '5-Hero 013 Custom Party',
+    leadCharacter: 'Five 013 fighters of your choice',
     title: '013 Epilogue — Conclusion of the Cycle & Chaos',
-    summary:
-      'Assemble a 5-hero party from the 10 original Cosmos warriors, clear the 5 Epilogue gateways (unlocking Reports 13–17), and defeat Chaos to unlock Scenario 000 FREE (saving 2,000 PP)!',
-    steps: [
-      'Clear the 5 named Epilogue gateways in order: To a Foreign World (Report 13), Gateway of Artificial Life (Report 14), Inherited Memories (Report 15), Confinement and Flight (Report 16), and Gateway of Infernos (Report 17).',
-      'Defeat the multi-round Chaos battle at the end of Conclusion of the Cycle.',
-      'Clearing Scenario 013 unlocks Scenario 000: Confessions of the Creator for FREE, unlocks Museum Summon #40 (Shinryu — boss-only), and adds CPU-only Chaos (300 PP) to the PP Catalog.',
+    summary: 'The first five red gateways award Reports 13–17. There are still three red gates after Infernos, including a three-floor finale. Use familiar fighters and bring chain and recovery skills for the early boards.',
+    steps: ['Assist panels in this epilogue draw from the 013 Cosmos roster. Check the Assist on each board before battle and visit side chests before using the last boss panel. The Land of Discord Moogle here also sells the four 100 KP Fiend stones.'],
+    route: [
+      { title: 'To a Foreign World → Report 13 and two blue detours', steps: [
+        'Line Lv. 23 · KP: win in 90s. Start from the left. Use Booster ×5 against the Tree/Warlock/Champion party panel, open 28,000 gil above the center path, clear Phantom/Wraith below, then visit the upper Assist before Exdeath Lv. 26 with Assist. Report 13’s aqua line plays The Witch’s Scheme.',
+        'Outside check the Moogle loop for 20,000 gil, BRV Charge, Maser Eye and Gargoyle Pebble. In blue Recurring Tragedy, use the critical and stage BRV emblems on the lower row, then loop through the Dragoon/Champion/Stalwart to Epitaph Stone, Potion and the Assist before Sephiroth Lv. 28. In blue Lost Innocence, turn away from the goal to sweep the lower Wraith, central Assist and far-right Despot Lv. 36 guarding Polished Ore.',
+      ] },
+      { title: 'Gateway of Artificial Life → Report 14 and blue Wails', steps: [
+        'Line Lv. 28 · KP: break in 60s. The lower Witch/Harlequin/Reaper party panel protects Lizardman Skin; use Stage BRV Boost before the right Reaper/Witch/Stalwart party panel. Take the Assist below the right-hand chest (29,000 gil) before Kefka Lv. 32. Report 14 opens Hope Beyond.',
+        'On the field take Treant Branch, Silver Lobo Claw and EX Charge. In blue Gateway of Wails, enter from upper right and go left past the right-side Reaper and Gunner. Take the Wererat Claw at the top behind the far Reaper, then use the BRV emblem and Assist on the left for the Stalwart/Warlock/Phantom panel and Cloud of Darkness Lv. 30.',
+      ] },
+      { title: 'Inherited Memories → Report 15 and blue Sullen Eyes', steps: [
+        'Line Lv. 30 · KP: win in 90s. Take the Assist beside deployment, then use the BRV boost to beat Wraith Lv. 38 on the right for Scorpion Shell and Phoenix Down. Circle up through the Summoner and three-round Harlequin/Despot/Stalwart panel to Kuja Lv. 33. Report 15 opens If We’re Like Them (Zidane / Onion Knight).',
+        'On the field check the side paths for Assist Charge, Zu Feather and Soundwave. Blue Sullen Eyes: visit the right-side Assist past the Lion, take Cockatrice Feather at the bottom, then clear the Thief and Brawler/Vision branches before Ultimecia Lv. 35 at upper left.',
+      ] },
+      { title: 'Confinement and Flight → Report 16', steps: [
+        'Line Lv. 33 · KP: win in 90s. From the left, clear Phantasmal Girl and go up to the Physical Critical Rate Up emblem. The Wraith/Witch/Tree party panel has Potion behind it; the upper-right branch reaches the Assist and 28,000 gil. Go down past the Lv. 41 Warlock for Crystal before finishing Jecht Lv. 38.',
+        'Report 16 has two aqua battles (To Protect -1- and -2-); check both. Take BRV Zero and Aged Turtle Shell along the field route into Infernos.',
+      ] },
+      { title: 'Gateway of Infernos → Report 17', steps: [
+        'Line Lv. 36 · KP: break in 60s. From the top, sweep right for Sun Blade behind the high-level Tree and down for 26,000 gil behind Delusory Knight. Return left through the Reaper and HP Recovery emblem; use the Assist below the Phantom before fighting Golbez Lv. 39. Report 17 opens Memories of Existence (Warrior of Light / Bartz).',
+      ] },
+      { title: 'Pervasive Sorrow → Solitary Salvation → 013 finale', steps: [
+        'Pervasive Sorrow (Lv. 40): take Ancient Turtle Shell on its floating island approach. Inside, take Corel Ore at bottom right, Scarletite behind the left Harlequin and 29,000 gil near the big party panel/Phoenix Down at top. Use the left Assist before the Emperor Lv. 45. Collect Narshe Ore and Gulg Steel on the field before Solitary Salvation.',
+        'Solitary Salvation (Lv. 42): sweep BRV Charge, Soundwave and Cross Chain around entry; the upper loop holds 27,000 gil and Walse Fabric. Take Fine Cloth on the lower branch and use the Stage BRV emblem and central Assist for the five-round Despot party. Defeat Garland Lv. 48, then check left of the final red gate for Skull Knight Shard.',
+        '[[SPOILER:013 final gateway|Edge of Discord]] (Lv. 45; Rules and Skills disabled): Floor 1, use the Assist on the right and sweep the Manikins on both sides of the 31,000 gil chest and upper goal. Floor 2, heal/revive at the upper-left Potion and upper-right Phoenix Down; use Booster ×5 on the left and Stage BRV Boost on the right to reach the top-center goal. Floor 3, take the near Potion, Phoenix Down and Assist, then approach Chaos Lv. 44 from a BRV boost panel rather than the Initial BRV 0 approach.',
+        'Win all three Chaos rounds. Scenario 000 unlocks free, Shinryu is recorded in the Museum, and CPU-only Chaos becomes available in the PP Catalog (300 PP).',
+      ] },
     ],
     pickups: [
-      { id: 'pk-11-rep13-17', name: 'Reports 13–17 Unlocked (Incl. 3 Multi-Round Battles)', location: '013 Epilogue Gateways', category: 'report' },
+      { id: 'pk-11-rep13-17', name: 'Reports 13–17 Unlocked', location: 'First five red gateways in the 013 Epilogue', category: 'report' },
       { id: 'pk-11-000-free', name: 'Scenario 000 Unlocked Free + Shinryu Museum Entry #40', location: '013 Epilogue Clear', category: 'unlock' },
     ],
     boss: {
       name: 'Chaos (013 Cycle Finale)',
-      levelAndHp: '3-Round Climax Battle',
-      summonAndAssist: 'Shinryu (Unobtainable Boss Summon)',
-      threats: 'Teleporting Soul of Chaos / Scarlet Rain / Utter Chaos HP chains and high-priority Guard-breaking swipes.',
-      strategy: [
-        'Stay airborne or dodge sideways through Scarlet Rain pillars; punish the recovery frames after his teleport slams.',
-        'Equip Demon Wall or Magic Pot to neutralize Shinryu’s BRV spikes.',
-      ],
+      levelAndHp: 'Lv. 44 · Three rounds',
+      summonAndAssist: 'Shinryu (boss-only Summonstone)',
+      threats: 'Scarlet Rain and teleporting slams punish standing still. Later rounds add more pressure and new moves.',
+      strategy: ['Move across the Scarlet Rain pillars instead of retreating through their line; hit Chaos after a teleport slam ends.', 'Keep a reliable HP punish. Demon Wall can protect BRV from damage; keep an eye on the summon timer and avoid gambling all your BRV on a single opening.'],
     },
-    inlineEnemies: ['Chaos (3 rounds)', 'Reports 15–17 Manikin gauntlets (Lv. 24–40)'],
+    inlineEnemies: ['Exdeath', 'Kefka', 'Kuja', 'Jecht', 'Golbez', 'Chaos'],
     storyModeEssential: true,
   },
   {
@@ -270,20 +399,36 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     order: 12,
     cycleId: 'arc-000',
     cycleLabel: 'Scenario 000 · Act I',
-    leadCharacter: 'Any 5 Warriors (Free Alignment)',
+    leadCharacter: 'Any five available fighters',
     title: '000 Act I — Chasm in the Rotting Land & Moogle Rescue',
-    summary:
-      'Scenario 000: Confessions of the Creator replaces original Dissidia’s Inward Chaos. Build a free-alignment 5-warrior party (Lv. 50–100 recommended), rescue the mured moogle, and unlock Report 18.',
+    summary: 'Scenario 000 replaces original Dissidia’s Inward Chaos. Rescue the mured moogle in the ten-floor Chasm to open the southern shops and the route toward Lufenia. The two Distant Glory remakes are optional.',
     steps: [
-      'Before pushing deep into 000, use Bonus Day + Lv. 100 Gabranth power-leveling in Quick Battle to raise your core 5 warriors to Lv. 100 (takes 1 fight per character!).',
-      'Explore southern World B and clear Chasm in the Rotting Land to rescue the mured moogle (unlocks Report 18: Prishe vs. Garland Lv. 50).',
-      'Optional Distant Glory tributes live here as 000 gateways: Curses and Hopes of Yore (Shantotto) and Land of the Stolen Crown (Gabranth).',
+      'Choose a five-person party with a strong lead and backup fighters, not necessarily from the same alignment. Take a reliable HP move and gear you can use at your battle level. Use your regular level on a first clear; the Bonus Line tradeoff is for KP, not a progression requirement.',
+      'Talk to Moglin at Castle Cornelia, then use a Teleport Stone to Cavern of Earth (from the Melmond Fens stone if needed). Follow the shoreline for its Crystal chest, backtrack to Chasm in the Rotting Land and save before going in. Out in World B, strike roaming pieces first if fighting them; you can also run around many of them.',
+    ],
+    route: [
+      { title: 'Chasm in the Rotting Land · Floors 1–5', steps: [
+        'F1 (Lv. 70 line; KP: win in 90s; Rules and Skills enabled): step one right to reveal Fleeting Flash Lv. 39 below and Warrior of Antiquity Lv. 72 above. Defeating Fleeting Flash opens the goal tile (Warrior of Antiquity is optional). Stand on Accessories Protected to preserve breakable gear, or Round/Multichain both for extra KP.',
+        'F2: move to the panel below entry to reveal the pieces. Beat Delusory Dragoon Lv. 39 to open the left-side goal. For loot, visit the lower trade chest and the upper-right Destruction Resin behind Horror of Antiquity Lv. 73; the Giant is the harder center route.',
+        'F3: the lower Gunner/Youth route gets you Potion and goal; the upper Antiquity route opens the random-skill chest. Choose before the fights rather than counting on a free heal on the treasure route. F4: cross the upper Summoner/Brawler path for the trade and skill chests. Take the right branch past the Champion for Diamond Ring, or go straight to the center goal if not collecting it.',
+        'F5: approach the cluster from an Accessories Protected panel. Use Multichain one left of start if you want both party panels, or fight the lower-level right party (Flash, Summoner, Lion) to reach the adventurous Moogle standing before the Stigma (not the mured moogle). Interact with him to turn his panel into the Moogle summonstone, then pick up the stone before using the goal. Diamond Ring is down-left; the Potion/Reaper encounter on the upper side is a detour for Flavor of Life gear.',
+      ] },
+      { title: 'Chasm in the Rotting Land · Floors 6–10 and Report 18', steps: [
+        'F6: the straight route through the Reaper opens the right goal. Go north past the Witch for the trade chest, south for the Assist, or use KP +1 on the upper-right spur to start a fight. F7: Cross Chain from the center Stage BRV Boost, then touch the left-hand Silver Moogle chalice after the battles to double the floor’s banked KP.',
+        'F8: use Jump Chain one right from deployment or take the low-level Girl/party path down to the goal. Check the chest behind the top Soldier and the lower-left/lower-right trade branches before leaving, and use the far-right Potion if needed.',
+        'F9: go right through the Dragoon, around the center emblems and past the Stalwart to the right-side goal. The upper chests offer skills; take Force of the Resolute on the lower-left spur and Iifa Leaf by the Assist before the Stigma. F10: the mured moogle himself waits at the end of the main row, and touching him immediately clears the gateway—so turn up first for the three upper chests (the middle red chest triggers Fallacious Tree Lv. 90, flanked by two Lv. 60 trade chests) before approaching him.',
+        'Touch the mured moogle on F10 to rescue him onto World B and unlock Report 18. Use □ on its aqua line for Prishe vs. Garland Lv. 50. With shops now open, go to the Moogle west of the Pravoka Teleport Stone for manual stones including Asura (20 KP) and missed Fiends/Counters. Then follow the rescued moogle’s northern objective (jump to Crescent Lake / Snowfields).',
+      ] },
+      { title: 'Optional Distant Glory gateways — Shantotto and Gabranth', steps: [
+        'Curses and Hopes of Yore (Cavern of Earth, beyond Chasm; line Lv. 75, win in 90s): bring both physical and magical attacks to handle damage-null emblems. F1 take the Lv. 90 trade chest after the Lady/Dragoon/Summoner/Pirate cluster; F2 check the upper trade chest, Valor Resin and lower skill. F3 take the branch trade chests, Gold Angel and Diamond Ring; Multichain from Items Disabled if your build can handle it. F4 challenge the red Warlock chest or bypass it to reach Iifa Dew. F5 defeat Shantotto Lv. 70; challenge the Assist only if collecting the blocked trade chests and Allure of Honey gear. Exit and check the new field chest past the gate.',
+        'Land of the Stolen Crown (Marsh Cave in the Elven Snowfields): use the stone and follow the left branch to the field chest and five-floor gate. F1 take the upper trade chest and lower skill; F2 check the Giant/Antiquity branches for Diamond Ring, skill and a trade chest. F3 sweep the side trade chests and Friendship Resin. F4 challenge the Assist to reach the blocked chest, and collect Iifa Leaf and the skill from the left spurs. F5 collect the trade chests and Elemental Archfiend gear, optionally fight the red-chest Sky Pirate, then face Gabranth Lv. 90. Return to the Marsh Cave stone to resume the main route.',
+      ] },
     ],
     pickups: [
-      { id: 'pk-12-rep18', name: 'Report 18 Unlocked (Prishe vs. Garland Lv. 50)', location: '000 Act I — Chasm in the Rotting Land', category: 'report' },
-      { id: 'pk-12-pravoka-shop', name: 'Pravoka 000 Moogle Shop (Manual Summons Stocked)', location: '000 Southern World B', category: 'summon' },
+      { id: 'pk-12-rep18', name: 'Moogle Summonstone & Report 18', location: 'Chasm floor 5 interaction; Report opens after floor 10', category: 'report' },
+      { id: 'pk-12-pravoka-shop', name: 'Pravoka 000 Moogle Shop (Manual Summons Stocked)', location: 'West of Pravoka Teleport Stone after Moogle rescue', category: 'summon' },
     ],
-    inlineEnemies: ['Lv. 50–75 World B Manikins', 'Report 18 Garland Lv. 50'],
+    inlineEnemies: ['Warrior / Horror / Lady of Antiquity', 'Fallacious Giant', 'Shantotto Lv. 70', 'Gabranth Lv. 90'],
     storyModeEssential: true,
   },
   {
@@ -291,29 +436,31 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     order: 13,
     cycleId: 'arc-000',
     cycleLabel: 'Scenario 000 · Act II',
-    leadCharacter: 'Lv. 100 Lead + Asura',
+    leadCharacter: 'Equipped party · Manual Asura optional',
     title: '000 Act II — Southern Lufenia Gateway (ONE-SHOT!)',
-    spoilerTitle: '000 Act II — Southern Lufenia Gateway (Lv. 95 [[SPOILER:Jade Dissonance|Feral Chaos]] ONE-SHOT!)',
-    cutoffWarning:
-      'PERMANENT ONE-SHOT GATEWAY: Southern Lufenia Gateway CANNOT be re-entered after you defeat its Lv. 95 boss (and Scenario 000 cannot be restarted on the same save)! Note: Rules & Skills are disabled inside, and after 60s Wakening Darkness activates at 90× (+450% ATK/DEF).',
-    summary:
-      'Defeat the Lv. 95 Jade Dissonance guardian (59,996 HP) at Edge of Madness to open northern World B and unlock Report 19 (Gilgamesh vs. Bartz Lv. 50).',
-    steps: [
-      'Equip Manual Asura (to permanently delete enemy [[SPOILER:Boss Summon|Shinryu Verus]] at fight start — restart immediately if Asura whiffs!).',
-      'Burst hard in the first 60 seconds before Wakening Darkness (90× → +450% ATK/DEF) activates; after 60s rely on high-BRV criticals, Assist chains, or Iai Strike.',
-      'Defeating it opens the northern continent and unlocks Report 19 (Gilgamesh vs. Bartz Lv. 50).',
+    spoilerTitle: '000 Act II — Southern Lufenia Gateway (Lv. 95 [[SPOILER:Jade Dissonance|Feral Chaos]])',
+    cutoffWarning: 'PERMANENT ONE-SHOT GATEWAY: Southern Lufenia closes after the Lv. 95 boss is defeated; Scenario 000 cannot be restarted on the same save. Save separately before interacting with the boss chest if you want to fight this version again. A failed attempt does not consume the gate.',
+    summary: 'Open the route to northern World B by defeating the Lv. 95 Jade Dissonance guardian (59,996 HP) at Edge of Madness. This board disables both Rules and Skills.',
+    steps: ['After Chasm, talk to the rescued moogle and head toward Southern Lufenia. Speak to the summon merchant west of Pravoka; buy and equip manual Asura if using its optional opener. Healing skills and custom Rules you can use elsewhere will not work inside this gate.'],
+    route: [
+      { title: 'Southern approach — Snowfields, Gulg and Cornelia Plains', steps: [
+        'From the Snowfields follow the route to Crescent Lake and the Gulg side of Cornelia Plains. The optional Frozen Continent and Gateway of Melting Snows boards are on the way. Cross the boulder rails near the Imaginary Champion to Gateway of the Great Will if taking that detour: use the emblems between Flash and Soldier, and take Pink Tail and the tome chest before the goal.',
+        'The Snowfields merchant east of Elven Castle sells Warlord/Heike equipment. The shop on Shinryu’s Isle sells trade materials and map skills for other gates, not usable inside Southern Lufenia. Along the Ancient Volcano Ring path, look for chests behind the cracked rocks and the roaming Warlocks; in Cornelia Plains, break the last rock for the Crystal before entering the northern passage gate.',
+      ] },
+      { title: 'Southern Lufenia board — one boss chest, no KP chance', steps: [
+        'Line Lv. 80, no KP chance. Do not trade strength for bonus KP here unless you are explicitly using a level-gap build. From the lower deployment, head up the center toward the lone chest. It triggers the boss, not a pre-fight pickup. The Assist panel is to the right; if you need a different Assist, leave and re-enter before the boss. Don’t challenge that panel if you want to keep its Assist.',
+        'Win the party battle to clear the route and collect its Lufenian gear reward; there is no return trip for the encounter. Open Report 19 and use its aqua line to play Gilgamesh vs. Bartz Lv. 50, then take the new passage north to the Mirage Sandsea/Lufenia stone.',
+      ] },
     ],
-    pickups: [
-      { id: 'pk-13-rep19', name: 'Report 19 Unlocked (Gilgamesh vs. Bartz Lv. 50)', location: '000 Act II — Southern Lufenia Clear', missable: true, category: 'report' },
-    ],
+    pickups: [{ id: 'pk-13-rep19', name: 'Report 19 Unlocked (Gilgamesh vs. Bartz Lv. 50)', location: 'Southern Lufenia clear (one-shot fight; Report remains available)', category: 'report' }],
     boss: {
-      name: '[[SPOILER:Jade Dissonance Shade|Feral Chaos ("Jade Dissonance")]]',
-      levelAndHp: 'Lv. 95 · 59,996 HP · ATK 171 / DEF 170 · Init BRV 966',
-      summonAndAssist: '[[SPOILER:Boss Summon|Shinryu Verus]] · No Assist · Rules & Skills Disabled',
-      threats: 'After 60s, Wakening Darkness (90×) grants +450% ATK/DEF, reducing normal BRV hits to chip damage.',
+      name: '[[SPOILER:Jade Dissonance Shade|Feral Chaos (Jade Dissonance)]]',
+      levelAndHp: 'Lv. 95 · 59,996 HP · ATK 171 / DEF 170 · Initial BRV 966',
+      summonAndAssist: '[[SPOILER:Boss Summon|Shinryu Verus]] · No enemy Assist · Rules & Skills disabled',
+      threats: 'At 60s, Wakening Darkness activates at 90× (+450% ATK/DEF), and his HP attacks empty your EX and Assist gauges.',
       strategy: [
-        'Invoke Asura at second 0 to permanently destroy [[SPOILER:Boss Summon|Shinryu Verus]].',
-        'Bring a Lv. 1 99.9× Iai Strike + Sniper Eye Wall Rush build OR aggressive Lv. 100 Assist-chaining lead to kill under 60 seconds.',
+        'Optional Asura opener: use R + ○ before [[SPOILER:the boss summon|Shinryu Verus]] fires. Queen’s Aegis is a 1-in-3 roulette: only the permanent summonstone-destruction roll removes it for the fight. If Asura seals it for 75 seconds or forces it immediately, restart the attempt if your plan depends on permanent removal.',
+        'Conventional clear: dodge the airborne Brute Force and punish the recovery after a missed HP attack. Burn HP early; after 60s, use safe HP attacks and high-value criticals rather than trading regular BRV hits into his defense. Use the other four fighters to finish the shared HP pool if needed.',
       ],
     },
     inlineEnemies: ['Lv. 95 [[SPOILER:Jade Dissonance|Feral Chaos]] (59,996 HP, Edge of Madness)'],
@@ -324,57 +471,86 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     order: 14,
     cycleId: 'arc-000',
     cycleLabel: 'Scenario 000 · Acts III & IV',
-    leadCharacter: 'Endgame 5-Warrior Party',
-    title: '000 Acts III–IV — Lufenian Gear, Secret Moogle & KP/AP Farms',
-    summary:
-      'Clear Conquered Trials (Act III) and Confinement and Flight (Act IV) to unlock Bahamut Isles, Dragon King’s Gateway, Dreams of a Flying Castle, The Forsaken Lands, and the Land of Discord Secret Moogle Shop.',
-    steps: [
-      'Act III: Clear Conquered Trials to open Mirage Sandsea & Citadel teleports.',
-      'Act IV: Clear Confinement and Flight in Land of Discord to open Bahamut Isles and The Dragon King’s Gateway (farm Character Rare Trade Accessories from red chests for Lv. 100 Exclusive Weapons!).',
-      'Farm Lufenian gear (Seal of Lufenia & Judgment of Lufenia) inside Dreams of a Flying Castle.',
-      'Farm 10× AP in Gateway of Good and Evil (C5 Breakable Accessories Protected emblem) and 43,000–52,000+ KP in The Forsaken Lands (2 Silver + 1 Gold Moogle statues + Lv. 1 Iai Strike + 5× KP Bonus).',
-      'Visit the Land of Discord Secret Moogle Shop for Ultima Weapon (1,500 KP), Omega (1,500 KP), Snowpetal (300 KP ea.), Samurai Spirit (250 KP), and Adamantite (250 KP).',
+    leadCharacter: 'Endgame five-fighter party',
+    title: '000 Acts III–IV — Lufenian Gear, Dragon King & Secret Moogle',
+    summary: 'Cross Mirage Sandsea to Conquered Trials, then take the Land of Discord branch to Confinement and Flight. Flying Castle, Dragon King and the secret shop are gear detours, not prerequisites for the final boss.',
+    steps: ['Activate the Lufenia and Citadel of Trials stones as you meet them. Keep Rules/Skills builds for boards that allow them; take a regular geared party to the final board. For 10× AP farming, revisit Gateway of Good and Evil and start battles on Accessories Protected rather than taking breakable Diamond accessories into normal panels.'],
+    route: [
+      { title: 'Act III · Mirage Sandsea → Conquered Trials', steps: [
+        'From the Lufenia stone head north, smash the light orb/rock blocking the red route and take Forgotten Trail (Lv. 80, win in 60s; Antiquity party and four high-level Manikins). Visit the Moogle north of Lufenia for the first half of the zodiac recipes, and sweep the chest by the emptied gate. Eastern Mirage (Lv. 60, win in 60s) has three Expert pieces, two Pirates/Dragoons and a Mirror: avoid EX-core-boost Rules against the Wraith that races for cores.',
+        'Pass the central desert Flying Castle gate on the direct line to the Isles, or clear it for gear below. At the Bahamut Isles shore check the Despot and the boulder lanes for field chests, meet Lightning and use the Citadel stone. Conquered Trials (Lv. 80, win in 60s): take the main path to the Gunner/Summoner/False Hero party guarding the goal. Open 30,000 gil by the goal branch. The three outer red chests (Lady, Warrior, Horror of Antiquity) are easier Lufenian gear fights than the center Imaginary Champion Lv. 127; no chain skill is needed for red chests.',
+        'After clearing, use the boulder path to the recipe Moogle southwest of Citadel of Trials for Libra through Pisces. Continue along the path into Land of Discord. Keep the Citadel and Mirage Sandsea teleports for return trips.',
+      ] },
+      { title: 'Optional · Dreams of a Flying Castle — Lufenian equipment', steps: [
+        'Central Mirage Sandsea (Lv. 100, win in 30s). Mirror Pieces copy your fighter; use a simple punishable move loadout to beat them, then restore regular gear/moves for red chest fights. Mirrors and unopened battle chests cannot be chained.',
+        'F1: from the Booster ×5 panel left of spawn, use Multichain on regular pieces, then take the two right chests for Diamond Ring and a skill. F2: clear the Harlequin to reach Accessories Protected; Cross Chain there and check the lower-left Diamond Ring and chest behind the central Mirror. F3: use Cross Chain one left of entry for the Gunner and the Summoner/Vision/Knight group; pick up the skill on the left and leave past the top goal.',
+        'F4: step onto the Mirror next to the goal to reveal eight red chests. Fight the Lv. 100 Antiquity/Phantom chests first for easier Lufenian drops, then tackle the Lv. 120+ ones as needed. The right-side chest is Superslick and the bottom chest is a skill. F5: check both Mirrors and take the Silver Chalice last; prioritize Lufenian gear from Fallacious Wanderer/Imitation Liegeman, Imp’s Blessing from the Thief, and crafting tomes behind the remaining red chests. Leave by the center goal.',
+      ] },
+      { title: 'Act IV · Land of Discord and Confinement and Flight', steps: [
+        'At the Land of Discord fork, take the route to Confinement and Flight for story progress; the right branch runs through Inherited Memories, Artificial Life and To a Foreign World to the secret shop. In Confinement (Lv. 100, win in 60s) follow the middle lane through Wanderer/Wraith to the exit. For KP, fight the northwest Dragoon/Lion/Soldier party from the KP +1 panel and the southern Warlock, claim 30,000 gil below it, then take the Silver Chalice beyond the party before using the goal.',
+        'Clear Confinement to open the final route and travel to Bahamut Isles/Dragon Caves. Activate the Onrac stone just beyond; check the left bend past the ruins for Elixir. The floating-island route from there leads to Pervasive Sorrow and Solitary Salvation. Return to the Citadel stone if going to Dragon Caves first.',
+      ] },
+      { title: 'Optional · Dragon King’s Gateway (ten floors)', steps: [
+        'Use the Dragon Caves Teleport Stone when available. Line Lv. 100, win in 60s. F1 Multichain from deployment for the Giant/Antiquity cluster and Wanderer. F2 clear the Wraith/Despot loop and take the Silver Chalice behind the high-level Horror before the goal. F3 take the upper-right random skill behind the Witch; watch for Physical/Magic Damage 0 when approaching the party guarding the exit.',
+        'F4 use Jump Chain on KP +1 and sweep the Phantom/Antiquity side for the upper-left skill chest. F5 clear the Flash/Pirate near the upper-right goal, then open the two pairs of red chests around the bottom and middle; these four fights give random Lv. 100 exclusive-weapon trade accessories. Take the Potion if needed. F6 use Accessories Protected against the Antiquity and Warlock branches and claim the far-left skill. F7 take Diamond Ring on the upper line between the Dragoon and Brawler before looping to the goal.',
+        'F8 Jump Chain from start to reach the FF I–V party and the two upper fights. Check the left Diamond Ring, two lower trade chests and the red Giant Lv. 129 chest on the upper spur. F9 avoid damage-null panels if they shut down your build; take the right-end Valor Resin chest. F10: from start, go down two for Multichain. The west side holds Dragon’s Tear and Friendship Resin; claim all three exclusive-weapon trade chests before taking the Gold Chalice and lower goal. Return via the Dragon Caves stone.',
+      ] },
+      { title: 'Optional · Land of Discord Secret Moogle Shop', steps: [
+        'From the Citadel fork take the right-hand route: Inherited Memories (trade chests Iifa Dew / Friendship Resin; check Physical/Magic Damage 0) → Gateway of Artificial Life (Pebble / Diamond Ring; avoid Items Disabled if relying on gear) → To a Foreign World (Gold Angel and Silver Chalice on the lower spur). In the third gate, beat Ephemeral Vision in the entry lane and use a Multichain two panels below the Assist if clearing the high-level party pieces.',
+        'After To a Foreign World go down the southern peninsula and speak to the hidden Moogle for Best Customer Kupo. Stock: Ultima Weapon and Omega (1,500 KP each), Hecatoncheir (1,000 KP), Blue Moon, Chaplet, Snowflake Sweater and Lunate Armlet (Snowpetal, 300 KP each), Adamantite and Samurai Spirit (250 KP each). Return to the land fork to continue toward Onrac; this shop isn’t the 012/013 Fiend merchant.',
+      ] },
     ],
     pickups: [
-      { id: 'pk-14-lufenian-sets', name: 'Seal of Lufenia & Judgment of Lufenia Gear Farmed', location: '000 — Dreams of a Flying Castle', category: 'gear' },
-      { id: 'pk-14-ultima-omega', name: 'Ultima Weapon & Omega Summons (1,500 KP ea.)', location: '000 Land of Discord Secret Moogle Shop', category: 'summon' },
-      { id: 'pk-14-dragon-king', name: 'Rare Trade Accessories for Lv. 100 Exclusive Weapons', location: '000 — The Dragon King’s Gateway Red Chests', category: 'gear' },
+      { id: 'pk-14-lufenian-sets', name: 'Seal of Lufenia & Judgment of Lufenia Gear', location: 'Dreams of a Flying Castle; Conquered Trials outer red chests', category: 'gear' },
+      { id: 'pk-14-ultima-omega', name: 'Ultima Weapon & Omega (1,500 KP each)', location: 'Secret Moogle, south of To a Foreign World', category: 'summon' },
+      { id: 'pk-14-dragon-king', name: 'Rare Trade Accessories for Lv. 100 Exclusive Weapons', location: 'Dragon King’s Gateway — floors 5, 8 and 10', category: 'gear' },
     ],
-    inlineEnemies: ['Lv. 80–115 Endgame Manikins', 'The Forsaken Lands Bonus Line Lv. 100 enemies'],
-    storyModeEssential: false,
+    inlineEnemies: ['Mirror Pieces', 'Antiquity Manikins', 'Imaginary Champion Lv. 127', 'Fallacious Giant Lv. 129'],
+    storyModeEssential: true,
   },
   {
     id: 'wt-15-000-edge-of-discord',
     order: 15,
     cycleId: 'arc-000',
     cycleLabel: 'Scenario 000 · Act V Finale',
-    leadCharacter: 'Lv. 1 Iai Strike Cheese OR Lv. 100 Main',
+    leadCharacter: 'Geared party; low-level Iai Strike optional',
     title: '000 Act V — Final 5-Floor Gateway & True Superboss',
     spoilerTitle: '000 Act V — [[SPOILER:Final 5-Floor Gateway|Edge of Discord]] & Lv. 130 [[SPOILER:True Chaos|Feral Chaos]]',
-    summary:
-      'Conquer the 5-floor endgame dungeon and defeat the Lv. 130 true final boss (125,698 HP) to earn Miracle Worker, Report 20, playable [[SPOILER:True Chaos|Feral Chaos]] (350 PP), and the 4 Rise of Discord base pieces.',
-    steps: [
-      'Pack Manual Asura on your lead to permanently delete [[SPOILER:Boss Summon|Shinryu Verus]] on turn 1.',
-      'Fastest kill (sub-60s): Lv. 1 character with Smiting Soul (Iai Strike), Sniper Eye, Exp to BRV, Level Gap >=90, and 99.9× constant boosters → instant 9,999 BRV break → Wall Rush HP attack exceeding displayed cap!',
-      'Conventional Lv. 100 kill: Remember Eternal Discord empties your EX & Assist gauges whenever his HP attack hits — burn EX Revenge or Assist Change to escape before contact!',
-      'First clear unlocks Miracle Worker accomplishment, Report 20, [[SPOILER:True Chaos|Feral Chaos]] (350 PP), Museum #49 ([[SPOILER:Boss Summon|Shinryu Verus]]), and spawns the 4 base Rise of Discord exclusive chests on Floor 5.',
+    summary: 'Take the Onrac island route to the last five-floor board. Win the party battle for Miracle Worker, Report 20 and the chance to collect the four exclusive base pieces from the final floor.',
+    steps: ['Prepare your conventional party first; no special build is required. Carry a reliable HP punish on each fighter and a summon you can use without custom Rules. Use the Onrac stone as your return point.'],
+    route: [
+      { title: 'Onrac approach — Pervasive Sorrow and Solitary Salvation', steps: [
+        'Ride the connecting rails from Onrac to red Pervasive Sorrow. Line Lv. 100; its fast KP chance is 10s, so land an HP move promptly on the gold Strange pieces. Grab Diamond Ring by the Champion and the rotating rare trade accessory on the far-right spur before leaving.',
+        'Solitary Salvation (Lv. 100, break in 60s): take out Fallacious Wanderer on the upper-left branch for the rare trade chest. The right loop from the Assist reaches Pebble and leads down toward Iifa Dew; be mindful of Physical Damage 0 in the entry lane. Clear the Stalwart/Knight/Despot/Phantom route to the far-right exit. Save and finish your loadout before entering the next red gate.',
+      ] },
+      { title: 'Final gateway · Floors 1–4', steps: [
+        'F1: Rules and Skills are disabled; the Bonus Line is Lv. 100 and KP chance is simply to win. Only the central Delusory Dragoon is mandatory; pass it, then go up between Stalwart and Brawler to the goal. For Gold Angel (gil on replay), turn left past Fleeting Flash. The right-hand Pirate branch has the Assist near its approach; KP +1 is just above the start.',
+        'F2: go left from the starting panel for Assist. The center Gunner is mandatory and reveals the panels toward the top-center goal. Start from Accessories Protected. Imitation Liegeman and Ephemeral Summoner flank the left Valor Resin chest; Youth and False Hero flank the right Friendship Resin chest (gil on replay). Thief and Warlock are on the outer branches.',
+        'F3: don’t start a physical- or magic-only fight from the corresponding Damage 0 emblem. Move along the bottom to Booster ×5 and the Assist; HP Recovery and Accessories Protected are just above. Clear False Hero, Knight and the Liegeman/Youth routes. The Girl/Harlequin pair takes the left side; beat Phantom/Vision before taking the top-left Gold Moogle Chalice and the top-right goal.',
+        'F4: Imaginary Champion Lv. 127 and False Stalwart Lv. 125 block the route to the middle goal. Beyond the goal sits an optional Imitation Despot → Delusory Knight → False Hero party surrounded by four red emblems (Items Disabled, Physical Damage 0, Magic Damage 0, Initial BRV 0), with a Potion behind the lower-right Assist panel if you choose to fight the Assist for healing.',
+      ] },
+      { title: 'Floor 5 · Heal, defeat the boss, then open all five chests before exiting', steps: [
+        'Interact with the Great Will beside deployment to restore party HP and revive KO’d fighters (EX Gauge does not fill). The Assist panel left of the center lane cannot be engaged; head straight to the boss at top center.',
+        'Defeating the boss immediately replaces his piece with the Stigma of Chaos and spawns five chests around it on Floor 5: Talons of Despair (top-left), Calamitous Rage (bottom-left), Aegis of Strife (top-right), Deafening Fissure (bottom-right), and Megalixir (bottom-center). Open ALL FIVE chests BEFORE touching the Stigma of Chaos so you do not walk past the four non-repeatable Rise of Discord base gear pieces (only the Megalixir respawns on replays).',
+        'Touch the Stigma of Chaos after looting to clear the gateway, unlock Miracle Worker, Report 20, Museum entry #49, and add [[SPOILER:Final Secret Warrior|Feral Chaos]] to the PP Catalog for 350 PP.',
+      ] },
     ],
     pickups: [
       { id: 'pk-15-rep20', name: 'Report 20 & Miracle Worker Accomplishment', location: '000 Act V — [[SPOILER:Final Gateway|Edge of Discord]] Clear', category: 'report' },
-      { id: 'pk-15-feral-unlock', name: '[[SPOILER:Final Secret Warrior|Feral Chaos]] (350 PP) + 4 Rise of Discord Base Pieces', location: 'PP Catalog & Floor 5 Chests (Post-Clear)', category: 'unlock' },
+      { id: 'pk-15-feral-unlock', name: '[[SPOILER:Final Secret Warrior|Feral Chaos]] (350 PP) + 4 Rise of Discord Base Pieces', location: 'PP Catalog & floor 5 chests after the clear', category: 'unlock' },
     ],
     boss: {
       name: '[[SPOILER:True Chaos|Feral Chaos]] (Lv. 130)',
-      levelAndHp: 'Lv. 130 · 125,698 HP · ATK 183 / DEF 167 · Init BRV 1,070',
-      summonAndAssist: '[[SPOILER:Boss Summon|Shinryu Verus]] · Assist: Garland',
-      threats: 'Eternal Discord drains your EX & Assist gauges on HP hit; Quo Vadis / Deus Iratus / Via Dolorosa / Ventus Ire / Lux Magnus / Flagro Maximus.',
+      levelAndHp: 'Lv. 130 · 125,698 HP',
+      summonAndAssist: '[[SPOILER:Boss Summon|Shinryu Verus]] · Garland Assist',
+      threats: 'Destroy and Garland can Wall Rush into Deus Iratus or Ventus Ire. Even a zero-damage HP hit empties both your EX and Assist gauges.',
       strategy: [
-        'Use Asura at second 0 to erase [[SPOILER:Boss Summon|Shinryu Verus]] permanently (restart if it fails).',
-        '99.9× Iai Strike + Sniper Eye Wall Rush (Lv. 1 lead) deletes 125,698 HP in seconds.',
-        'Conventional: dodge/block predictable Destroy strings and spend EX Revenge / Assist Change proactively.',
+        'Standard clear: dodge away from walls, punish the recovery of missed HP attacks, and spend Assist Change or EX Revenge before the HP hit lands. Chip down the shared HP with your party. If the summon is active, read its telegraph: spend BRV just before a swap or zero effect, or take away his BRV before a triple.',
+        'Optional Asura: open with R + ○. Only the 1-in-3 permanent-destruction roll removes [[SPOILER:the boss summon|Shinryu Verus]]. Restart on the temporary seal or forced summon only if the removal is part of your plan.',
+        'Optional one-hit Break build: set an eligible wall-rush fighter such as Cloud to Lv. 1. Equip Smiting Soul, Sniper Eye, Level Gap ≥ 90 and enough active boosters for 99.9× (for example the four gearless boosters, Level 1–9 and Large Gap in HP). Proc Iai Strike with a BRV attack, then land an HP attack aimed into a wall. EXP to BRV and an EXP bonus help refill BRV after the hit. Repeat as needed: a single Break is not a guaranteed one-hit KO of the full boss.',
       ],
     },
-    inlineEnemies: ['Lv. 100–120 Floor 1–4 Manikins', 'Lv. 130 [[SPOILER:True Chaos|Feral Chaos]] (125,698 HP)'],
+    inlineEnemies: ['Lv. 100–127 Manikins', 'Lv. 130 [[SPOILER:True Chaos|Feral Chaos]]'],
     storyModeEssential: true,
   },
   {
@@ -382,55 +558,69 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     order: 16,
     cycleId: 'labyrinth',
     cycleLabel: 'Labyrinth Mode · 1F → 99F',
-    leadCharacter: 'Main Lv. 100 + Recruited Party',
+    leadCharacter: 'Chosen lead + recruited party',
     title: 'Labyrinth Mastery — Cloister of Demise (98F) → Heroes (99F)',
-    summary:
-      'Conquer Dissidia 012’s replacement for Duel Colosseum: manage 27 Job Cards, 1 Tent + 1 Cottage, extract all 4 exclusive Lv. 100 sets (Ancient Weapon, King of Tragedy, Succubus’s Soul, Final Strike), and clear DEM 98F → HER 99F.',
-    steps: [
-      'Early runs: grab the 3 Lv. 1 Final Strike armor pieces at Cloister of Beginnings (BEG 5F — pick 2 per run) and always lock in Chemist (blocks negative Status Cards) + Geomancer (keeps cave-icon gear via Exit card).',
-      'Remember Tent vs. Cottage: only 1 Tent (Exit card) and 1 Cottage (Goal card) can exist simultaneously; Goal card makes cave-icon gear usable outside immediately.',
-      'Reach Cloister of Rivals 3 (74F) and Cloister of Demise (DEM) to claim Ancient Weapon, King of Tragedy, and Succubus’s Soul pieces (free 2/6 at RV3 or 100 medals ea. at DEM).',
-      'Defeat "Lawless" [[SPOILER:True Chaos|Feral Chaos]] at DEM 98F to unlock Floor 99F: Cloister of Heroes (HER 99F) and claim the Lv. 100 Death Blade (completing the Final Strike set)!',
+    summary: 'Choose Labyrinth from Battle Mode after clearing 012. This is a card route with branching cloisters, not a single 99-floor run from the beginning every time. Use unlocked green flags to start deeper.',
+    steps: ['Bring a character whose abilities you know well; normal gear, summons and accessories don’t come in. Bring back only already extracted cave-icon gear that you can equip. Save a separate PSP slot before entering with valuable gear so Labyrinth autosave cannot overwrite your backup.'],
+    route: [
+      { title: 'Cards and door priorities', steps: [
+        'Press Select on the card screen for the map. Inspect every door’s requirement and key count before taking a card: taking treasure can discard the only opponent that would open a door. Check the enemy’s level and medal award, not just its name. Gold doors cannot be forced open by Dancer.',
+        'Recruit spare fighters with Party cards and set a recruited Assist in Customization. Use White Mage to heal your lead or Bard to revive fallen members. Party battle cards grow if you leave them in play; in Labyrinth Round-Robin you still have to win the remaining rounds, not just the first majority.',
+        'Keep Chemist where status cards are common, Knight when the hand is too narrow, Ranger to beat medal thresholds and Red Mage when shopping for costly treasure. Keep Geomancer only while planning an Exit extraction. A fourth job card replaces the oldest (leftmost) one, including a Geomancer you may still need.',
+      ] },
+      { title: 'Tent vs. Cottage — keep gear before you leave', steps: [
+        'Exit is the leftmost card: use it before running out of viable fights. It can pitch one Tent on that floor to store your in-run items. Exit makes cave-icon gear usable outside only with Geomancer still active. Without Geomancer, retrieve the gear at the Tent on a later run and finish at a Goal.',
+        'At a Goal, buy or take the treasure first, then select Goal to extract cave-icon gear and optionally place a Cottage for the rest. Medals convert to PP at exit or goal, so spend what you need first. One Tent and one Cottage can coexist, but recover the old cache (orange triangle or purple diamond on the map) before replacing it. Recruits and Assists aren’t stored. Do not treat Game Over as a save point: unstored items, including gear you brought in, are at risk.',
+      ] },
+      { title: 'Early flags and the Conflict goals', steps: [
+        'Beginnings: win once at 2F and twice at 4F; at BEG 5F pick two of Reaper’s Shield, Helmet of the Dead and Death Armor, then take Goal to extract them. Repeat for the third piece. The 3F branch goes to Encounters; the 4F branch goes to Affection instead of the BEG reward room.',
+        'Encounters: recruit for the one party win at 6F and two at 10F, win without HP damage at 8F, earn ≥8 medals in a battle at 9F and ≥15 at 13F. Take up to two Joy of Conflict at ENC 14F. The onward door leads to Agony at 15F. Agony disables between-fight healing: carry EXP to HP or use White Mage. Clear no-HP-damage checks at 15F, 20F, 21F and twice at 26F, then the boss at 27F for the 28F Qu’Bia goal.',
+        'From Agony’s goal, use the Jobs branch to reach PIN 32F/Greed, or take the Affection → Duels 1 → Jobs route. At JOB 25–27F keep Chemist; JOB 29F requires a party win and 30F a boss. On the Pinhole branch, a Knight eases the narrow hand; win the party fight at 37F, avoid HP damage at 38F, earn 8 medals on one card at 41F and beat the boss at 42F. At PIN 46F take Rage of Conflict before going onward to Mirages.',
+        'In Mirages, ignore doors that loop to the current floor; take the last forward door. Use the party battle at 61F and two wins at 62F to reach MIR 63F for Sorrow of Conflict, then Duels 3 if continuing. Hidden Keys’ 69F goal holds Delight of Conflict. Spend Conflict materials plus Battlegen ingredients at the Labyrinth shop before exiting if crafting; the raw materials are not a substitute for extracting cave gear.',
+      ] },
+      { title: 'Hidden Keys → Rivals 3 / Demise → Heroes 99F', steps: [
+        'A route into Hidden Keys is Greed 47F → Rivals 2 → HDK 50F; Greed’s Secret Cards double medals and help with single-fight thresholds. Alternatively take the Hidden Keys branch adjoining Duels 3/4. In HDK, use party/boss cards for their locks and preserve a fighter below the opponent level for the two +5 level wins at 60F. Keep no-damage fights available for hidden gold doors; Dancer only bypasses non-gold locks.',
+        'At HDK 69F, go to RV3 70F for its Kefka → Sephiroth → Ultimecia boss route, then claim two of the displayed cave items at RV3 74F and extract via Goal. Repeat for Ancient Weapon, King of Tragedy and Succubus’s Soul pieces, or use the Demise branch from the Hidden Keys goal for paid treasure of the same sets.',
+        'DEM: win twice at 71F, the party battle at 72F, and a no-HP-damage win at 73F. Beat bosses at 76F, 79F and 89F. Win twice at 81F and 91F and once at 82F; earn at least 10 medals from one battle at 85F and 25 at 86F. Prioritize those conditions before treasure. Save medals for the 100-medal set cards; Red Mage lowers their cost.',
+        'At 92F choose the door forward; at 93F defeat a foe at least 10 levels higher (the medal door loops back). For the hidden 95F door, aim for a clean win worth at least five medals; the exact trigger is not confirmed. At 96F win without taking any damage. On 98F, take the Lawless boss card rather than ending at the goal, then use the opened door to HER 99F. Take Death Blade before using the final Goal to extract it.',
+      ] },
     ],
     pickups: [
-      { id: 'pk-16-beg-armor', name: 'Final Strike 3 Armors (Reaper’s Shield / Helmet of the Dead / Death Armor)', location: 'Labyrinth BEG 5F (2 per run)', category: 'gear' },
-      { id: 'pk-16-rv3-sets', name: 'Ancient Weapon / King of Tragedy / Succubus’s Soul Sets', location: 'Labyrinth RV3 74F & DEM (100 medals ea.)', category: 'gear' },
-      { id: 'pk-16-her-99f', name: 'DEM 98F Cleared → HER 99F Death Blade (Final Strike Complete)', location: 'Cloister of Demise 98F → Cloister of Heroes 99F', category: 'boss' },
+      { id: 'pk-16-beg-armor', name: 'Final Strike Armor (Reaper’s Shield / Helmet of the Dead / Death Armor)', location: 'BEG 5F (two per run)', category: 'gear' },
+      { id: 'pk-16-rv3-sets', name: 'Ancient Weapon / King of Tragedy / Succubus’s Soul Sets', location: 'RV3 74F goal or DEM Treasure cards (100 medals each before discounts)', category: 'gear' },
+      { id: 'pk-16-her-99f', name: 'DEM 98F → HER 99F Death Blade', location: 'Cloister of Demise boss door → Cloister of Heroes Goal', category: 'boss' },
     ],
     boss: {
-      name: '"Lawless" [[SPOILER:True Chaos|Feral Chaos]] (DEM 98F)',
-      levelAndHp: 'Fixed Boss Stats: Lv. 100 · 44,967 HP (Cloister of Demise 98F)',
-      summonAndAssist: '[[SPOILER:Boss Summon|Shinryu Verus]] · Assist: Garland (Endless Oblivion / Aegis of Strife / Phantasmal Abyss / Cycle’s End)',
-      threats: 'Entered with Labyrinth-forged gear only; losing drops unstored items if not backed up via Tent/Cottage.',
-      strategy: [
-        'Enter DEM 98F with extracted cave-icon Lv. 100 Labyrinth set pieces (e.g., Ancient Weapon or Succubus’s Soul + recruited party assists).',
-        'Back up your save to a second PSP save slot if worried about Labyrinth autosave overwrite.',
-      ],
+      name: '“Lawless” [[SPOILER:True Chaos|Feral Chaos]] (DEM 98F)',
+      levelAndHp: 'Fixed Lv. 100 · 44,967 HP',
+      summonAndAssist: '[[SPOILER:Boss Summon|Shinryu Verus]] · Garland Assist',
+      threats: 'The final path requires a boss-card win, and a party wipe risks equipment you haven’t secured.',
+      strategy: ['Equip a cave weapon and armor saved on earlier runs, or earn equipment before reaching Demise. Heal your lead and keep reserves alive. Don’t bring a valuable stash in on your only save slot.'],
     },
-    inlineEnemies: ['Cloister of Rivals 1–3 bosses', '"Lawless" [[SPOILER:True Chaos|Feral Chaos]] (DEM 98F)'],
+    inlineEnemies: ['Cloister of Rivals 1–3 bosses', '“Lawless” [[SPOILER:True Chaos|Feral Chaos]] (DEM 98F)'],
     storyModeEssential: false,
   },
 ];
 
 export const REPORTS_DATA: ReportEntry[] = [
-  { id: 'rep-01', number: 1, unlockCondition: 'Complete 012 Ch. 1', sideContentAndBattle: 'Battle — Singer of the End -2-: Kuja vs. Bartz Lv.1, Squall Lv.2, Zidane Lv.4 (+ Unshared Memories & Singer -1- scenes).' },
-  { id: 'rep-02', number: 2, unlockCondition: 'Complete 012 Ch. 2', sideContentAndBattle: 'Battle — To a New Path: Terra vs. Imaginary Soldier Lv.1, Imitation Despot Lv.1, Transient Witch Lv.2, Phantasmal Harlequin Lv.4.' },
+  { id: 'rep-01', number: 1, unlockCondition: 'Complete 012 Ch. 1', sideContentAndBattle: 'Battle — Singer of the End -2-: Kuja vs. Bartz Lv. 1, Squall Lv. 2, Zidane Lv. 4 (+ Unshared Memories & Singer -1- scenes).' },
+  { id: 'rep-02', number: 2, unlockCondition: 'Complete 012 Ch. 2', sideContentAndBattle: 'Battle — To a New Path: Terra vs. Imaginary Soldier Lv. 1, Imitation Despot Lv. 1, Transient Witch Lv. 2, Phantasmal Harlequin Lv. 4.' },
   { id: 'rep-03', number: 3, unlockCondition: 'Complete 012 Ch. 4', sideContentAndBattle: 'Scene — No More Savin’ Your Skin (no battle).' },
   { id: 'rep-04', number: 4, unlockCondition: 'Complete 012 Ch. 6', sideContentAndBattle: 'Scenes — Knowledge & Victory Not Left to Chance (no battle).' },
-  { id: 'rep-05', number: 5, unlockCondition: 'Complete 012 Ch. 7', sideContentAndBattle: '2 Battles — Unexpected Fulfillment -1- (Sephiroth vs. Tifa Lv.6) & -2- (Cloud vs. Sephiroth Lv.8).' },
-  { id: 'rep-06', number: 6, unlockCondition: 'Midpoint of 012 Epilogue', sideContentAndBattle: 'Battle — My Road: Kain vs. Bartz/Firion/Zidane/Lightning Manikins (Lv.12–18) & Exdeath Lv.22.' },
-  { id: 'rep-07', number: 7, unlockCondition: 'Complete 012 Epilogue', sideContentAndBattle: 'Battle — Unexpected Fulfillment -3-: Cloud vs. Chaos Lv.1 (story treats as loss even if won) + Divine Memory Lost scene.' },
-  { id: 'rep-08', number: 8, unlockCondition: 'Complete 013 Prologue', sideContentAndBattle: '3 Aqua Segments (6 pages) — Page 2 Battle: Maiden Bringer of Light -1- (Shantotto vs. Gabranth Lv.10); Page 3 Scene: The Roving Swordsman (MUST view to unlock Page 6!); Page 6 Battle: Duel of Dreams (Bartz vs. Gilgamesh Lv.15).', secretUnlock: 'UNLOCKS PRISHE (300 PP) & GILGAMESH (300 PP)!' },
-  { id: 'rep-09', number: 9, unlockCondition: 'Complete 013 Ch. 2', sideContentAndBattle: 'Battle — The Girl Awakens: Onion Knight vs. Counterfeit Wraith Lv.12 & Phantasmal Harlequin Lv.15.' },
+  { id: 'rep-05', number: 5, unlockCondition: 'Complete 012 Ch. 7', sideContentAndBattle: 'Two battles — Unexpected Fulfillment -1- (Sephiroth vs. Tifa Lv. 6) & -2- (Cloud vs. Sephiroth Lv. 8).' },
+  { id: 'rep-06', number: 6, unlockCondition: '012 Epilogue — when Kain leaves on the final approach', sideContentAndBattle: '“the shadow” → My Road: Kain vs. Fallacious Wanderer Lv. 12, Imitation Liegeman Lv. 14, Capricious Thief Lv. 16, Fleeting Flash Lv. 18, then Exdeath Lv. 22 with Golbez Assist.' },
+  { id: 'rep-07', number: 7, unlockCondition: 'Complete 012 Epilogue', sideContentAndBattle: 'Unexpected Fulfillment -3-: Cloud vs. Chaos Lv. 1 (you can win even though the story treats it as a loss); Divine Memory Lost is a separate scene.' },
+  { id: 'rep-08', number: 8, unlockCondition: 'Complete 013 Prologue', sideContentAndBattle: 'Page 2: use □ on “beyond the door to the Rift” and win Shantotto vs. Gabranth Lv. 10. Page 3: use □ on “It is thought to have intelligence” and watch The Roving Swordsman to reveal page 6. Page 6: use □ on “tremendous force” and win Bartz vs. Gilgamesh Lv. 15. Return to page 3 if page 6 is missing.', secretUnlock: 'Prishe (300 PP) & Gilgamesh (300 PP) added to PP Catalog' },
+  { id: 'rep-09', number: 9, unlockCondition: 'Complete 013 Ch. 2', sideContentAndBattle: 'The Girl Awakens: Onion Knight vs. Counterfeit Wraith Lv. 12 & Phantasmal Harlequin Lv. 15. Also view The Grown-Up scene.' },
   { id: 'rep-10', number: 10, unlockCondition: 'Complete 013 Ch. 5', sideContentAndBattle: 'Scene — How Touching (no battle).' },
   { id: 'rep-11', number: 11, unlockCondition: 'Complete 013 Ch. 6', sideContentAndBattle: 'Scenes — Enjoy the Now -1-, Enjoy the Now -2-, & The Key for Us Both (no battle).' },
-  { id: 'rep-12', number: 12, unlockCondition: 'Complete 013 Ch. 9', sideContentAndBattle: 'Battle — A Convenient Loss of Memory: Bartz/Tidus vs. Transient Witch Lv.28, Imitation Despot Lv.33, False Stalwart Lv.36.' },
+  { id: 'rep-12', number: 12, unlockCondition: 'Complete 013 Ch. 9', sideContentAndBattle: 'A Convenient Loss of Memory: Bartz/Tidus vs. Transient Witch Lv. 28, Imitation Despot Lv. 33, False Stalwart Lv. 36.' },
   { id: 'rep-13', number: 13, unlockCondition: '013 Epilogue: To a Foreign World', sideContentAndBattle: 'Scene — The Witch’s Scheme (no battle).' },
   { id: 'rep-14', number: 14, unlockCondition: '013 Epilogue: Gateway of Artificial Life', sideContentAndBattle: 'Scene — Hope Beyond (no battle).' },
-  { id: 'rep-15', number: 15, unlockCondition: '013 Epilogue: Inherited Memories', sideContentAndBattle: 'Battle — If We’re Like Them: Zidane/Onion Knight vs. Capricious Thief Lv.24, Phantasmal Girl Lv.28, Counterfeit Youth Lv.32.' },
-  { id: 'rep-16', number: 16, unlockCondition: '013 Epilogue: Confinement and Flight', sideContentAndBattle: '2 Battles — To Protect -1- (WoL vs. Lv.30–38) & -2- (OK/Cecil vs. Lv.32–40 Manikins).' },
-  { id: 'rep-17', number: 17, unlockCondition: '013 Epilogue: Gateway of Infernos', sideContentAndBattle: 'Battle — Memories of Existence: WoL/Bartz vs. False Stalwart Lv.34, Lady of Antiquity Lv.36, Horror of Antiquity Lv.38.' },
-  { id: 'rep-18', number: 18, unlockCondition: '000 Act I: Chasm in the Rotting Land', sideContentAndBattle: 'Battle — Maiden Bringer of Light -2-: Prishe vs. Garland Lv.50.' },
-  { id: 'rep-19', number: 19, unlockCondition: '000 Act II: Southern Lufenia (ONE-SHOT)', sideContentAndBattle: 'Battle — The Duel of Dreams!: Gilgamesh vs. Bartz Lv.50.' },
-  { id: 'rep-20', number: 20, unlockCondition: '000 Act V: [[SPOILER:Final Gateway|Edge of Discord]]', sideContentAndBattle: 'Final Confessions of the Creator / "Dissidia" epilogue scene (no battle).' },
+  { id: 'rep-15', number: 15, unlockCondition: '013 Epilogue: Inherited Memories', sideContentAndBattle: 'If We’re Like Them: Zidane/Onion Knight vs. Capricious Thief Lv. 24, Phantasmal Girl Lv. 28, Counterfeit Youth Lv. 32.' },
+  { id: 'rep-16', number: 16, unlockCondition: '013 Epilogue: Confinement and Flight', sideContentAndBattle: 'Two battles — To Protect -1- (Warrior of Light vs. Lv. 30–38) & -2- (Onion Knight/Cecil vs. Lv. 32–40 Manikins).' },
+  { id: 'rep-17', number: 17, unlockCondition: '013 Epilogue: Gateway of Infernos', sideContentAndBattle: 'Memories of Existence: Warrior of Light/Bartz vs. False Stalwart Lv. 34, Lady of Antiquity Lv. 36, Horror of Antiquity Lv. 38.' },
+  { id: 'rep-18', number: 18, unlockCondition: '000 Act I: Chasm in the Rotting Land', sideContentAndBattle: 'The Maiden Bringer of Light -2-: Prishe vs. Garland Lv. 50.' },
+  { id: 'rep-19', number: 19, unlockCondition: '000 Act II: Southern Lufenia (one-shot fight)', sideContentAndBattle: 'The Duel of Dreams!: Gilgamesh vs. Bartz Lv. 50.' },
+  { id: 'rep-20', number: 20, unlockCondition: '000 Act V: [[SPOILER:Final Gateway|Edge of Discord]]', sideContentAndBattle: 'Final Confessions of the Creator / “Dissidia” epilogue scene (no battle).' },
 ];

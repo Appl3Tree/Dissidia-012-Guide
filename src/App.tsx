@@ -55,11 +55,11 @@ function loadCompanion(): CompanionState {
 const STATIC_SEARCH_DOCS: SearchDoc[] = [
   {
     id: 'search-boss-codex',
-    title: 'Bosses & Endgame Superboss Tactics (Asura + 99.9× Iai Strike)',
-    subtitle: 'Chaos, Southern Lufenia Lv.95, Act V Lv.130 Superboss & DEM 98F Lawless (Lv.100 · 44,967 HP)',
+    title: 'Bosses & Endgame Tactics (Standard Clears, Asura & Iai Strike)',
+    subtitle: 'Chaos, Southern Lufenia Lv. 95, Act V Lv. 130 Superboss & DEM 98F Lawless',
     category: 'BOSSES',
     tab: 'codex',
-    keywords: 'boss tactics asura iai strike sniper eye wall rush shinryu verus feral chaos edge of discord lawless dem 98f data install prologus title ids',
+    keywords: 'boss tactics asura iai strike sniper eye wall rush [[SPOILER:boss summon|Shinryu Verus]] [[SPOILER:final boss|Feral Chaos]] [[SPOILER:final gateway|Edge of Discord]] lawless dem 98f data install prologus title ids',
   },
   {
     id: 'search-farm-routes',
@@ -72,7 +72,7 @@ const STATIC_SEARCH_DOCS: SearchDoc[] = [
   {
     id: 'search-aerith-prologus',
     title: 'Aerith Gainsborough (Assist) & Prologus / 2008 Import Rules',
-    subtitle: 'Prologus transfer unlocks Aerith + Midgar Flower (Odin Blade) & is SAFE for RA #3515; 2008 import disables RA #3515!',
+    subtitle: 'Prologus: Aerith Assist and earned rewards. Original Dissidia import carries over selected progress (see Achievements for RA-only restrictions).',
     category: 'ROSTER & GEAR',
     tab: 'roster-gear',
     keywords: 'aerith prologus midgar flower odin blade cimmerian edge highway star battlegen ex burst removed',
@@ -164,7 +164,9 @@ export default function App() {
           stop.cycleId,
           stop.inlineEnemies.join(' '),
           stop.cutoffWarning ?? '',
+          stop.retroAchievementsWarning ?? '',
           stop.steps.join(' '),
+          ...stop.route.map((section) => `${section.title} ${section.steps.join(' ')}`),
           stop.pickups.map((p) => `${p.name} ${p.location}`).join(' '),
           stop.editionDelta ? `${stop.editionDelta.pspGlobal} ${stop.editionDelta.prologusImport}` : '',
         ].join(' '),
