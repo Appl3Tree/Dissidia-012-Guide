@@ -98,7 +98,7 @@ export function NotesView({
     a.download = `dissidia-012-guide-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    setFeedback({ kind: 'ok', text: 'Backup JSON exported (includes progress, notes & Cycle telemetry).' });
+    setFeedback({ kind: 'ok', text: 'Backup JSON exported (includes progress, notes & Cycle status).' });
   };
 
   const handleImportFile = async (file: File) => {
@@ -134,7 +134,7 @@ export function NotesView({
       <section className="rounded-2xl d012-card p-5 space-y-4">
         <div>
           <h2 className="font-display text-xl font-bold text-[var(--ink-primary)]">
-            Cycle Telemetry (Bonus Day, 000 Party, KP & Labyrinth Floor)
+            Cycle Run Status (Bonus Day, 000 Party, KP & Labyrinth Floor)
           </h2>
           <p className="text-xs text-[var(--ink-secondary)]">
             Stored per account locally and included in JSON Backup Export/Import.

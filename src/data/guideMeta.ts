@@ -65,7 +65,7 @@ export const NAV_TABS: {
   { id: 'labyrinth-summons', label: 'Labyrinth, Summons & Farm', shortLabel: 'Labyrinth', description: 'Labyrinth 99F, 27 Job Cards, 59 Summonstones & EXP/AP/KP/Gil farms' },
   { id: 'codex', label: 'Bosses & Endgame Tactics', shortLabel: 'Bosses', description: 'Story bosses, Asura + 99.9× Iai Strike Wall Rush & DEM 98F tactics' },
   { id: 'achievements', label: '100 Accs & RA #3515', shortLabel: 'RA #3515', description: '100 Accomplishments, 20 Friend Card records & RA #3515 (195 / 1,400 pts)' },
-  { id: 'notes', label: 'Cycle Journal', shortLabel: 'Journal', description: 'Per-account character/KP telemetry, synced notes, JSON backup & Cloud Sync' },
+  { id: 'notes', label: 'Cycle Journal', shortLabel: 'Journal', description: 'Per-account character/KP status, synced notes, JSON backup & Cloud Sync' },
 ];
 
 export const CYCLE_GATES: { id: string; label: string; requiredIds: string[] }[] = [

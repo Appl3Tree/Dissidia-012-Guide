@@ -143,10 +143,11 @@ export function WalkthroughView({
                       {isDone ? '✓' : stop.order}
                     </button>
                     <div className="space-y-1">
-                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
-                        <span className="rounded px-2 py-0.5 font-semibold d012-badge-cosmos">{stop.cycleLabel}</span>
-                        <span className="rounded px-2 py-0.5 d012-badge-gold">Lead: {stop.leadCharacter}</span>
-                      </div>
+                      <p className="text-[11px] font-mono text-[var(--ink-muted)]">
+                        <span className="font-semibold text-[var(--accent-cosmos)]">{stop.cycleLabel}</span>
+                        {' · '}
+                        Lead: {stop.leadCharacter}
+                      </p>
                       <h3 className="font-display text-lg font-bold text-[var(--ink-primary)]">
                         <SpoilerText text={headingText} spoilerSafe={spoilerSafe} />
                       </h3>
@@ -223,7 +224,7 @@ export function WalkthroughView({
                   <div className="rounded-xl d012-callout-gold p-3.5 space-y-2 text-xs">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="font-display text-sm font-bold text-[var(--ink-primary)]">
-                        Boss Dossier: <SpoilerText text={stop.boss.name} spoilerSafe={spoilerSafe} />
+                        Boss Guide: <SpoilerText text={stop.boss.name} spoilerSafe={spoilerSafe} />
                       </p>
                       <span className="font-mono text-[11px] text-[var(--accent-gold)]">{stop.boss.levelAndHp}</span>
                     </div>

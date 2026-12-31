@@ -64,7 +64,7 @@ export function CycleProgressionSchematic({
     <div className="rounded-2xl d012-card p-4 space-y-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--accent-gold)]">
-          Verified Cycle Progression Schematic · Click any stage to jump
+          Cycle Progression Roadmap · Click any stage to jump
         </p>
         <span className="text-[11px] text-[var(--ink-muted)]">
           Replaces 2008 Duel Colosseum & Inward Chaos
