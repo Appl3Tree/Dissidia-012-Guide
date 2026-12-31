@@ -39,7 +39,7 @@ export function CodexView({ spoilerSafe }: CodexViewProps) {
   if (loadErr) {
     return (
       <div className="rounded-2xl d012-card p-8 text-center space-y-3 text-sm">
-        <p className="text-[var(--accent-chaos)] font-semibold">Failed to load Boss Codex data chunk.</p>
+        <p className="text-[var(--accent-chaos)] font-semibold">Could not load the Bosses guide.</p>
         <button type="button" onClick={() => setAttempt((n) => n + 1)} className="btn-primary min-h-9 rounded-lg px-4 py-2 text-xs font-semibold">
           Retry Load
         </button>
@@ -63,7 +63,7 @@ export function CodexView({ spoilerSafe }: CodexViewProps) {
             Cycle Bosses & Endgame Superboss Tactics
           </h2>
           <p className="text-xs text-[var(--ink-secondary)]">
-            Standard boss tactics, Asura’s conditional summon destruction, and an optional Iai Strike Wall Rush build.
+            Standard boss strategies, Asura’s optional summon-removal roll, and an optional Iai Strike Wall Rush build.
           </p>
         </div>
 
@@ -79,16 +79,19 @@ export function CodexView({ spoilerSafe }: CodexViewProps) {
                 </span>
               </div>
               <p className="font-mono text-[11px] text-[var(--accent-gold)]">
-                {b.levelAndHp} · <SpoilerText text={b.location} spoilerSafe={spoilerSafe} />
+                {b.levelAndHp ? `${b.levelAndHp} · ` : ''}
+                <SpoilerText text={b.location} spoilerSafe={spoilerSafe} />
               </p>
-              <p className="text-[var(--ink-secondary)]">
-                <strong>Summon & Assist:</strong> <SpoilerText text={b.summonAndAssist} spoilerSafe={spoilerSafe} />
-              </p>
+              {b.summonAndAssist && (
+                <p className="text-[var(--ink-secondary)]">
+                  <strong>Summon & Assist:</strong> <SpoilerText text={b.summonAndAssist} spoilerSafe={spoilerSafe} />
+                </p>
+              )}
               <p className="text-[var(--ink-secondary)]">
                 <strong>Key Moves:</strong> <SpoilerText text={b.keyAttacks} spoilerSafe={spoilerSafe} />
               </p>
               <p className="text-[var(--ink-primary)] leading-relaxed">
-                <strong>Proven Strategy:</strong> <SpoilerText text={b.tactics} spoilerSafe={spoilerSafe} />
+                <strong>Strategy:</strong> <SpoilerText text={b.tactics} spoilerSafe={spoilerSafe} />
               </p>
             </article>
           ))}

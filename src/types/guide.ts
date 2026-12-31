@@ -59,7 +59,7 @@ export interface BossGuide {
   name: string;
   spoilerAlias?: string;
   levelAndHp: string;
-  summonAndAssist: string;
+  summonAndAssist?: string;
   threats: string;
   strategy: string[];
 }
@@ -143,17 +143,17 @@ export interface BossBestiaryEntry {
   spoilerAlias?: string;
   category: 'Story Boss' | 'Scenario 000 Superboss' | 'Labyrinth Boss';
   location: string;
-  levelAndHp: string;
-  summonAndAssist: string;
+  levelAndHp?: string;
+  summonAndAssist?: string;
   keyAttacks: string;
   tactics: string;
 }
 
 export interface AccomplishmentHighlightEntry {
   id: string;
-  code: string;
+  code?: string;
   name: string;
-  category: 'In-Game Accomplishment' | 'Friend Card' | 'RetroAchievement #3515';
+  category: 'In-Game Accomplishment' | 'Friend Card' | 'RetroAchievements';
   requirement: string;
   tipOrCaveat: string;
   missable?: boolean;

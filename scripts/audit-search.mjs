@@ -29,8 +29,8 @@ const probes = [
   'cloister of heroes',
   'death blade',
   'the forsaken lands',
-  '299945',
-  '300143',
+  'the confident one',
+  'prologus',
 ];
 
 const missing = probes.filter((p) => !corpus.includes(p));

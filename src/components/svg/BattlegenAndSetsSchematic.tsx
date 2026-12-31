@@ -2,7 +2,7 @@ export function BattlegenAndSetsSchematic() {
   return (
     <div className="rounded-2xl d012-card p-4 space-y-2">
       <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--accent-cosmos)]">
-        Verified Battlegen 3-Tier & Lv. 100 Exclusive Crafting Blueprint
+        3-Tier Battlegen & Lv. 100 Exclusive Crafting Blueprint
       </p>
       <div className="w-full overflow-x-auto">
         <svg

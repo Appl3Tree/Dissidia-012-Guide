@@ -34,7 +34,13 @@ export function WalkthroughView({
   onToggleItem,
   onVisitStop,
 }: WalkthroughViewProps) {
-  const [showReports, setShowReports] = useState(true);
+  const [showReports, setShowReports] = useState(false);
+
+  useEffect(() => {
+    if (cycleFilter === 'reports') {
+      setShowReports(true);
+    }
+  }, [cycleFilter]);
 
   useEffect(() => {
     if (!focusTarget) return;
@@ -67,10 +73,10 @@ export function WalkthroughView({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="font-display text-xl font-bold text-[var(--ink-primary)]">
-              Chronological Cycle Walkthrough & All 20 Reports
+              Story Walkthrough & Reports Checklist
             </h2>
             <p className="text-xs text-[var(--ink-secondary)]">
-              Scenario 012 (Prologue + Ch. 1–7 + Epilogue) → Scenario 013 → Scenario 000 (Acts I–V) → Labyrinth HER 99F.
+              Start with Scenario 012 below, or filter by campaign as each new story unlocks.
             </p>
           </div>
           <label className="inline-flex items-center gap-2 min-h-8 py-1 px-2 rounded-lg text-xs font-medium text-[var(--ink-secondary)] cursor-pointer hover:bg-[var(--surface-elevated)]">
@@ -169,7 +175,7 @@ export function WalkthroughView({
                 {stop.cutoffWarning && (
                   <div className="rounded-xl d012-callout-chaos p-3.5 text-xs leading-relaxed text-[var(--ink-primary)]">
                     <span className="font-mono font-bold uppercase text-[var(--accent-chaos)] mr-1.5">
-                      CRITICAL GATE:
+                      IMPORTANT:
                     </span>
                     <SpoilerText text={stop.cutoffWarning} spoilerSafe={spoilerSafe} />
                   </div>
@@ -226,7 +232,7 @@ export function WalkthroughView({
                 {stop.pickups.length > 0 && (
                   <div className="rounded-xl bg-[var(--surface-elevated)] p-3.5 space-y-2">
                     <p className="text-[11px] font-mono font-semibold uppercase text-[var(--accent-gold)]">
-                      Key Unlocks, Summons & Milestones
+                      Pickups & Unlocks
                     </p>
                     <ul className="space-y-1.5 text-xs">
                       {stop.pickups.map((pk) => (
@@ -256,10 +262,12 @@ export function WalkthroughView({
                       </p>
                       <span className="font-mono text-[11px] text-[var(--accent-gold)]">{stop.boss.levelAndHp}</span>
                     </div>
-                    <p className="text-[var(--ink-secondary)]">
-                      <strong>Summon & Assist:</strong>{' '}
-                      <SpoilerText text={stop.boss.summonAndAssist} spoilerSafe={spoilerSafe} />
-                    </p>
+                    {stop.boss.summonAndAssist && (
+                      <p className="text-[var(--ink-secondary)]">
+                        <strong>Summon & Assist:</strong>{' '}
+                        <SpoilerText text={stop.boss.summonAndAssist} spoilerSafe={spoilerSafe} />
+                      </p>
+                    )}
                     <p className="text-[var(--ink-secondary)]">
                       <strong>Key Threats:</strong> <SpoilerText text={stop.boss.threats} spoilerSafe={spoilerSafe} />
                     </p>

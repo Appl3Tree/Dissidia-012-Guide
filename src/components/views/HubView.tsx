@@ -35,22 +35,23 @@ export function HubView({
           <div className="space-y-2 max-w-3xl">
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
               <span className="rounded-full px-2.5 py-0.5 font-semibold d012-badge-cosmos">
-                PSP · PS VITA BC · 2011
+                PSP · PS VITA · 2011
               </span>
               <span className="rounded-full px-2.5 py-0.5 font-semibold d012-badge-chaos">
                 012 · 013 · 000 · LABYRINTH 99F
               </span>
               <span className="rounded-full px-2.5 py-0.5 font-semibold d012-badge-gold">
-                RA #3515 (195 / 1,400 PTS)
+                RETROACHIEVEMENTS (195 / 1,400 PTS)
               </span>
             </div>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] tracking-tight">
               Dissidia 012 [duodecim] — 100% Cycle Codex
             </h2>
             <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
-              Verified 100% roadmap across Scenario 012 (Prologue + Ch. 1–7 + Epilogue), Scenario 013 (free 000 unlock),
-              Scenario 000 (Southern Lufenia one-shot + Act V Finale), all 20 Reports, 31 Warriors + 34 Lv. 100
-              Exclusives, 59 Summonstones, Labyrinth Mode (DEM 98F → HER 99F), and RetroAchievements #3515.
+              Complete 100% guide across Scenario 012 (Prologue, Chapters 1–7, and Epilogue), Scenario 013 (unlocking
+              Scenario 000 for free), Scenario 000 (including the one-shot Southern Lufenia fight and Act V finale), all
+              20 Reports, 31 Warriors, 34 Lv. 100 Exclusive Weapons, 59 Summonstones, Labyrinth Mode (99F), and
+              RetroAchievements.
             </p>
           </div>
 
@@ -81,7 +82,7 @@ export function HubView({
                 onClick={() => onNavigateTab('achievements')}
                 className="btn-secondary rounded-lg px-3 py-2 text-xs font-semibold"
               >
-                RA #3515
+                Achievements
               </button>
             </div>
           </div>
@@ -108,6 +109,10 @@ export function HubView({
               ))}
             </div>
             <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">{ed.saveImportNote}</p>
+            <p className="text-[11px] text-[var(--accent-gold)] leading-relaxed">
+              <strong>RetroAchievements tip:</strong> Start a fresh save or transfer only <em>Prologus</em> — importing
+              an original 2008 <em>Dissidia</em> save disables almost all RetroAchievements.
+            </p>
           </div>
 
           <div className="rounded-xl d012-card p-3.5 space-y-2">
@@ -136,7 +141,7 @@ export function HubView({
             </div>
             <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
               {guideMode === 'completionist'
-                ? 'Shows every Scenario 000 farm, 34 Lv. 100 Exclusive Weapons, 11 Sets, 59 Summonstones, Labyrinth 99F, and RA #3515 mastery step.'
+                ? 'Shows every Scenario 000 farming route, 34 Lv. 100 Exclusive Weapons, 11 Sets, 59 Summonstones, Labyrinth 99F, and RetroAchievements milestone.'
                 : 'Focuses walkthrough stops on mandatory Scenarios 012 → 013 → 000 plus one-shot and missable alerts.'}
             </p>
           </div>
@@ -157,7 +162,7 @@ export function HubView({
             ['warrior', '31 Warriors', 'roster-gear'],
             ['set', '11 Sets', 'roster-gear'],
             ['summon', '59 Summons', 'labyrinth-summons'],
-            ['achievement', 'Accs & RA', 'achievements'],
+            ['achievement', 'Achievements', 'achievements'],
           ] as const
         ).map(([cat, label, tab]) => {
           const stat = progress.byCategory[cat];
@@ -203,7 +208,7 @@ export function HubView({
 
         <div className="rounded-2xl d012-card p-5 space-y-3">
           <h3 className="font-display text-base font-bold text-[var(--ink-primary)]">
-            5 Verified Pillars of Dissidia 012
+            5 Core Pillars of Dissidia 012
           </h3>
           <ul className="space-y-2 text-xs">
             {CYCLE_META.map((c) => (

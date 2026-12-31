@@ -26,7 +26,7 @@ function humanizeAuthError(err: unknown): string {
   if (raw.includes('auth/weak-password')) return 'Password must be at least 6 characters.';
   if (raw.includes('auth/too-many-requests')) return 'Too many attempts — wait a moment before trying again.';
   if (raw.includes('auth/network-request-failed')) return 'Network error — check your connection and try again.';
-  return 'Authentication failed — check your credentials and try again.';
+  return 'Sign-in did not go through — check your email and password and try again.';
 }
 
 export function AuthSyncModal({
@@ -150,10 +150,10 @@ export function AuthSyncModal({
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2 id="d012-auth-modal-title" className="font-display text-lg font-bold text-[var(--ink-primary)]">
-              Cloud Sync & Account
+              Cloud Account & Sync
             </h2>
             <p className="text-xs text-[var(--ink-muted)] mt-0.5">
-              Syncs to Firestore <span className="font-mono">/users/&#123;uid&#125;/guides/dissidia-012</span>
+              Keeps your Dissidia 012 checklist and notes synced across your devices.
             </p>
           </div>
           <button
@@ -168,10 +168,10 @@ export function AuthSyncModal({
 
         {!isFirebaseConfigured ? (
           <div className="rounded-xl d012-callout-gold p-4 text-xs space-y-2 text-[var(--ink-secondary)]">
-            <p className="font-semibold text-[var(--accent-gold)]">Local-Only Mode Active</p>
+            <p className="font-semibold text-[var(--accent-gold)]">Saved on This Device</p>
             <p>
-              Firebase keys are not set in this build. Your Dissidia 012 progress saves automatically to browser
-              localStorage and can be exported/imported via JSON in the Cycle Journal tab.
+              Cloud accounts are turned off here. Your Dissidia 012 progress saves automatically on this device, and you
+              can save or load a backup file anytime in the Cycle Journal tab.
             </p>
           </div>
         ) : user ? (
@@ -179,7 +179,20 @@ export function AuthSyncModal({
             <div className="rounded-xl d012-callout-cosmos p-4 text-sm space-y-1">
               <p className="font-semibold text-[var(--ink-primary)]">{user.email ?? 'Signed-in account'}</p>
               <p className="text-xs text-[var(--ink-secondary)]">
-                Sync Status: <span className="font-mono font-semibold uppercase">{syncStatus}</span>
+                Sync Status:{' '}
+                <span className="font-mono font-semibold uppercase">
+                  {syncStatus === 'syncing'
+                    ? 'Syncing…'
+                    : syncStatus === 'synced'
+                      ? 'Synced'
+                      : syncStatus === 'conflict'
+                        ? 'Needs Review'
+                        : syncStatus === 'error'
+                          ? 'Sync Issue'
+                          : syncStatus === 'local-only'
+                            ? 'Saved on Device'
+                            : 'Ready'}
+                </span>
               </p>
               {syncError && <p className="text-xs text-[var(--accent-chaos)]">{syncError}</p>}
             </div>

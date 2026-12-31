@@ -128,7 +128,7 @@ export function CycleProgressionSchematic({
 
           <rect x="20" y="194" width="840" height="30" rx="8" className="svg-node-bg" strokeWidth="1" aria-hidden="true" />
           <text x="34" y="213" fontSize="11" className="svg-sub" aria-hidden="true">
-            RetroAchievements #3515 only: 2008 Dissidia save import disables most RA unlocks (#300143) · Prologus import (Aerith Assist) IS safe.
+            RetroAchievements only: Importing a 2008 Dissidia save disables most RetroAchievements · A Prologus import (Aerith Assist) IS safe.
           </text>
         </svg>
       </div>

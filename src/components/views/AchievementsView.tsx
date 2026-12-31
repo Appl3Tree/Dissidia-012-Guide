@@ -33,7 +33,7 @@ export function AchievementsView({ checked, spoilerSafe, onToggleItem }: Achieve
   if (loadErr) {
     return (
       <div className="rounded-2xl d012-card p-8 text-center space-y-3 text-sm">
-        <p className="text-[var(--accent-chaos)] font-semibold">Failed to load Accomplishments & RA #3515 data chunk.</p>
+        <p className="text-[var(--accent-chaos)] font-semibold">Could not load the Achievements list.</p>
         <button type="button" onClick={() => setAttempt((n) => n + 1)} className="btn-primary min-h-9 rounded-lg px-4 py-2 text-xs font-semibold">
           Retry Load
         </button>
@@ -44,7 +44,7 @@ export function AchievementsView({ checked, spoilerSafe, onToggleItem }: Achieve
   if (!items) {
     return (
       <div className="rounded-2xl d012-card p-8 text-center text-sm text-[var(--ink-muted)]">
-        Loading 100 Accomplishments & RetroAchievements #3515…
+        Loading 100 Accomplishments & RetroAchievements…
       </div>
     );
   }
@@ -57,22 +57,22 @@ export function AchievementsView({ checked, spoilerSafe, onToggleItem }: Achieve
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="font-display text-xl font-bold text-[var(--ink-primary)]">
-              100 In-Game Accomplishments, 20 Friend Cards & RetroAchievements #3515
+              100 In-Game Accomplishments, 20 Friend Cards & RetroAchievements
             </h2>
             <p className="text-xs text-[var(--ink-secondary)]">
-              RA Game ID #3515 (PSP, author RyudoSynbios): <strong>195 achievements · 1,400 points · 1 Missable</strong>{' '}
-              (#299945 The Confident One). Progress: {doneCount} / {items.length} key milestones.
+              PSP RetroAchievements set: <strong>195 achievements · 1,400 points · 1 Missable</strong> (The Confident
+              One). Progress: {doneCount} / {items.length} key milestones.
             </p>
           </div>
           <span className="rounded-full px-3 py-1 font-mono text-xs font-bold d012-badge-chaos">
-            1 MISSABLE (#299945)
+            1 MISSABLE
           </span>
         </div>
 
         <div className="rounded-xl d012-callout-chaos p-3.5 text-xs text-[var(--ink-primary)] leading-relaxed">
-          <strong className="font-mono text-[var(--accent-chaos)]">SAVE-IMPORT RULE (#300143):</strong> Importing a
-          2008 <em>Dissidia Final Fantasy</em> save disables almost all RA #3515 achievements! Start a{' '}
-          <strong>fresh save</strong> (or <strong>Prologus-only import</strong>, which is verified SAFE for RA #3515).
+          <strong className="font-mono text-[var(--accent-chaos)]">SAVE-IMPORT WARNING:</strong> Importing a 2008{' '}
+          <em>Dissidia Final Fantasy</em> save disables almost all RetroAchievements! Start a{' '}
+          <strong>fresh save</strong> (or a <strong>Prologus-only import</strong>, which is safe for RetroAchievements).
         </div>
       </section>
 
@@ -97,9 +97,11 @@ export function AchievementsView({ checked, spoilerSafe, onToggleItem }: Achieve
               </button>
               <div className="space-y-1.5 min-w-0">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="rounded px-1.5 py-0.5 font-mono text-[10px] font-bold d012-badge-cosmos">
-                    {item.code}
-                  </span>
+                  {item.code && (
+                    <span className="rounded px-1.5 py-0.5 font-mono text-[10px] font-bold d012-badge-cosmos">
+                      {item.code}
+                    </span>
+                  )}
                   <span className="rounded px-1.5 py-0.5 font-mono text-[10px] d012-badge-gold">
                     {item.category}
                   </span>
@@ -114,7 +116,7 @@ export function AchievementsView({ checked, spoilerSafe, onToggleItem }: Achieve
                   <SpoilerText text={item.requirement} spoilerSafe={spoilerSafe} />
                 </p>
                 <p className="text-[11px] text-[var(--ink-muted)] leading-relaxed">
-                  <strong>Tip / Verification:</strong>{' '}
+                  <strong>Tip:</strong>{' '}
                   <SpoilerText text={item.tipOrCaveat} spoilerSafe={spoilerSafe} />
                 </p>
               </div>

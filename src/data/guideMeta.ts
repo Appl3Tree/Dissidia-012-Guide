@@ -2,7 +2,7 @@ import type { CycleId, EditionMode, NavTabId } from '../types/guide';
 
 export const GUIDE_SLUG = 'dissidia-012';
 export const GUIDE_TITLE = 'Dissidia 012 [duodecim] Final Fantasy';
-export const GUIDE_SUBTITLE = '100% Cycle Codex — Scenarios 012 / 013 / 000, 20 Reports, 31 Warriors & Labyrinth HER 99F';
+export const GUIDE_SUBTITLE = '100% Cycle Codex — Story Walkthrough, Reports, Warriors, Summons & Labyrinth';
 
 export const STORAGE_KEY = 'dissidia012Guide.state.v2';
 export const THEME_STORAGE_KEY = 'dissidia012Guide.theme';
@@ -34,22 +34,22 @@ export const EDITION_META: Record<
   }
 > = {
   'psp-global': {
-    label: 'Fresh Save — PSP / PS Vita BC (NA / EU / JP)',
+    label: 'Fresh Save — PSP / PS Vita (NA / EU / JP)',
     shortLabel: 'Fresh PSP Save',
-    platforms: 'PSP UMD/PSN (ULUS10566 / ULES01505 / NPJH50377) · PS Vita BC',
+    platforms: 'PSP UMD/PSN (ULUS10566 / ULES01505 / NPJH50377) · PS Vita',
     saveImportNote:
-      'No save import is needed for the main route. Optional Data Install sizes vary by option and release; the North American PSP manual lists 492, 574 and 815 MB.',
+      'No save import is needed for the main route. Optional Data Install speeds up loading (North American PSP copies offer 492 MB, 574 MB, or 815 MB options; sizes vary slightly by region).',
     raAndDlcNote:
-      'All 31 playable warriors, 20 Reports, 59 Summonstones, and 100 Accomplishments obtainable on a fresh save (JP-only Super Rocket set obtainable in West via Friend Card ghost drops).',
+      'All 31 playable warriors, 20 Reports, 59 Summonstones, and 100 Accomplishments are obtainable on a fresh save (the Japan-only Super Rocket set can be earned in Western copies via Friend Card ghost drops).',
   },
   'prologus-import': {
     label: 'With Prologus / Dissidia (2008) Import',
     shortLabel: 'Import / Prologus',
     platforms: 'Dissidia Duodecim Prologus Transfer · Dissidia 2008 Save Transfer',
     saveImportNote:
-      'Prologus unlocks Aerith Assist and transfers earned rewards, including Midgar Flower. A 2008 Dissidia import carries over selected progress; see the separate RetroAchievements warning before importing if using that set.',
+      'Importing a Prologus save unlocks Aerith as an Assist partner and transfers earned rewards such as Midgar Flower. Importing a 2008 Dissidia save carries over selected progress, but disables almost all RetroAchievements — check the Achievements tab first if you want RetroAchievements.',
     raAndDlcNote:
-      '2008 Dissidia import grants an Elixir Pack and optional level/AP/PP catalog carry-over (equipment/summons/secret voices do not transfer).',
+      'A 2008 Dissidia import grants an Elixir Pack and optional level, AP, and PP Catalog carry-over (equipment, summons, and secret voices do not transfer).',
   },
 };
 
@@ -59,17 +59,17 @@ export const NAV_TABS: {
   shortLabel: string;
   description: string;
 }[] = [
-  { id: 'hub', label: 'Cycle Codex Hub', shortLabel: 'Hub', description: '100% progress, 012/013/000 roadmap & Southern Lufenia/RA guards' },
+  { id: 'hub', label: 'Cycle Codex Hub', shortLabel: 'Hub', description: '100% progress, 012/013/000 roadmap & missable warnings' },
   { id: 'walkthrough', label: '012 / 013 / 000 & Reports', shortLabel: 'Walkthrough', description: '16 chronological stops, Gateway KP rules & all 20 Reports' },
   { id: 'roster-gear', label: '31 Warriors & Lv.100 Gear', shortLabel: 'Roster & Gear', description: 'All 31 Warriors, 34 Lv.100 Exclusive Weapons, 11 Sets & Battlegen' },
   { id: 'labyrinth-summons', label: 'Labyrinth, Summons & Farm', shortLabel: 'Labyrinth', description: 'Labyrinth 99F, 27 Job Cards, 59 Summonstones & EXP/AP/KP/Gil farms' },
   { id: 'codex', label: 'Bosses & Endgame Tactics', shortLabel: 'Bosses', description: 'Story bosses, Asura + 99.9× Iai Strike Wall Rush & DEM 98F tactics' },
-  { id: 'achievements', label: '100 Accs & RA #3515', shortLabel: 'RA #3515', description: '100 Accomplishments, 20 Friend Card records & RA #3515 (195 / 1,400 pts)' },
-  { id: 'notes', label: 'Cycle Journal', shortLabel: 'Journal', description: 'Per-account character/KP status, synced notes, JSON backup & Cloud Sync' },
+  { id: 'achievements', label: 'Achievements', shortLabel: 'Achievements', description: '100 Accomplishments, 20 Friend Card records & RetroAchievements (195 / 1,400 pts)' },
+  { id: 'notes', label: 'Cycle Journal', shortLabel: 'Journal', description: 'Character & KP tracker, synced notes, backup files & Cloud Sync' },
 ];
 
 export const CYCLE_GATES: { id: string; label: string; requiredIds: string[] }[] = [
-  { id: 'gate-ra-tutorial', label: 'RetroAchievements only: #299945 tutorial survival (missable)', requiredIds: ['acc-ra-01'] },
+  { id: 'gate-ra-tutorial', label: 'RetroAchievements only: The Confident One tutorial survival (missable)', requiredIds: ['acc-ra-01'] },
   { id: 'gate-012', label: 'Scenario 012 Cleared (Labyrinth Unlocked)', requiredIds: ['wt-08-012-epilogue'] },
   { id: 'gate-rep08', label: 'Report 08 Cleared (Prishe & Gilgamesh Unlocked)', requiredIds: ['rep-08'] },
   { id: 'gate-013', label: 'Scenario 013 Cleared (000 Free Unlock)', requiredIds: ['wt-11-013-epilogue'] },

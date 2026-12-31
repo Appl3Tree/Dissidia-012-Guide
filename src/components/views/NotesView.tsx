@@ -26,6 +26,15 @@ function telemetryKey(uid?: string | null): string {
   return uid ? `dissidia012Guide.telemetry.v1:uid:${uid}` : 'dissidia012Guide.telemetry.v1';
 }
 
+function humanizeBackupError(raw?: string): string {
+  if (!raw) return 'Invalid backup file.';
+  if (raw.startsWith('Backup file exceeds')) return 'That backup file is too large to load.';
+  if (raw.startsWith('Backup belongs to guide')) {
+    return 'That backup file is for a different game guide, not Dissidia 012.';
+  }
+  return 'Invalid backup file. Make sure you chose a Dissidia 012 backup file.';
+}
+
 function sanitizeTelemetry(raw: unknown): TelemetryState {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { ...DEFAULT_TELEMETRY };
   const o = raw as Record<string, unknown>;
@@ -98,19 +107,19 @@ export function NotesView({
     a.download = `dissidia-012-guide-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    setFeedback({ kind: 'ok', text: 'Backup JSON exported (includes progress, notes & Cycle status).' });
+    setFeedback({ kind: 'ok', text: 'Backup file saved (includes your progress, notes, and Cycle status).' });
   };
 
   const handleImportFile = async (file: File) => {
     if (file.size > MAX_IMPORT_BYTES) {
-      setFeedback({ kind: 'err', text: 'Backup file exceeds the 512 KiB safety limit.' });
+      setFeedback({ kind: 'err', text: 'That backup file is too large to load.' });
       return;
     }
     try {
       const text = await file.text();
       const res = parseImportJson(text);
       if (!res.ok || !res.state) {
-        setFeedback({ kind: 'err', text: res.error ?? 'Failed to import JSON backup.' });
+        setFeedback({ kind: 'err', text: humanizeBackupError(res.error) });
         return;
       }
       onImportState(res.state);
@@ -123,9 +132,9 @@ export function NotesView({
           // Ignore storage error
         }
       }
-      setFeedback({ kind: 'ok', text: 'Backup imported and verified cleanly!' });
+      setFeedback({ kind: 'ok', text: 'Backup file loaded!' });
     } catch {
-      setFeedback({ kind: 'err', text: 'Unable to read or parse the selected backup file.' });
+      setFeedback({ kind: 'err', text: 'Could not read that backup file. Make sure you chose a Dissidia 012 backup file.' });
     }
   };
 
@@ -137,7 +146,7 @@ export function NotesView({
             Cycle Run Status (Bonus Day, 000 Party, KP & Labyrinth Floor)
           </h2>
           <p className="text-xs text-[var(--ink-secondary)]">
-            Stored per account locally and included in JSON Backup Export/Import.
+            Saved on this device for your account and included whenever you save or load a backup file.
           </p>
         </div>
 
@@ -185,18 +194,18 @@ export function NotesView({
 
       <section className="rounded-2xl d012-card p-5 space-y-4">
         <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-          JSON Backup Portability & Cloud Sync
+          Backup Files & Cloud Sync
         </h2>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={handleExport} className="btn-primary rounded-lg px-4 py-2 text-xs font-semibold">
-            Export JSON Backup
+            Save Backup File
           </button>
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
             className="btn-secondary rounded-lg px-4 py-2 text-xs font-semibold"
           >
-            Import JSON Backup
+            Load Backup File
           </button>
           <input
             ref={fileRef}

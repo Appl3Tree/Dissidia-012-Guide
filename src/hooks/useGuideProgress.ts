@@ -244,7 +244,7 @@ export function useGuideProgress() {
       } catch {
         if (authSeqRef.current !== authSeq || userRef.current?.uid !== ownerUid) return;
         setSyncStatus('error');
-        setSyncError('Failed to upload resolved cloud state. Local changes remain saved.');
+        setSyncError('Could not save your choice to the cloud right now. Your progress is still saved on this device.');
       }
     },
     [conflict],

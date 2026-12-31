@@ -8,13 +8,13 @@ const ac = read('src/data/achievementsData.ts');
 const rg = read('src/data/rosterGearData.ts');
 
 const checks = [
-  ['RA #299945 Tutorial Missable flagged in Stop 1', wt.includes('RA #299945') && wt.includes('survive 30 seconds')],
-  ['2008 Dissidia save-import RA lockout (#300143) warned', wt.includes('#300143') && ac.includes('#300143')],
-  ['Scenario 012 accurately has Prologue + Ch. 1–7 + Epilogue (NO Ch. 8)', wt.includes('NO Chapter 8') && wt.includes('Chapters 1–7')],
+  ['The Confident One tutorial missable flagged in Stop 1', wt.includes('The Confident One') && /survive 30 seconds/i.test(wt)],
+  ['2008 Dissidia save-import RetroAchievements lockout warned', wt.includes('2008 Dissidia') && ac.includes('2008 Dissidia') && ac.includes('Prologus')],
+  ['Scenario 012 accurately has Prologue + Ch. 1–7 + Epilogue (no Ch. 8 stop)', wt.includes('Chapters 1–7') && wt.includes("'wt-08-012-epilogue'") && !/Scenario 012 · Chapter 8|012-ch8/i.test(wt)],
   ['Report 08 unlocks Prishe (300 PP) & Gilgamesh (300 PP)', wt.includes('Prishe (300 PP)') && wt.includes('Gilgamesh (300 PP)')],
-  ['Southern Lufenia Gateway flagged as permanent ONE-SHOT', wt.includes('PERMANENT ONE-SHOT GATEWAY') && wt.includes('59,996 HP')],
+  ['Southern Lufenia Gateway flagged as permanent one-shot', wt.includes('ONE-SHOT') && wt.includes('closes for good') && wt.includes('59,996 HP')],
   ['Battlegen EX Burst removal explicitly documented', rg.includes('EX Burst condition was REMOVED')],
-  ['Duel Colosseum & Inward Chaos replacement explicitly verified', ls.includes('Replaces Duel Colosseum') && wt.includes('replaces original Dissidia’s Inward Chaos')],
+  ['Duel Colosseum & Inward Chaos replacement explicitly verified', ls.includes('Replaces Duel Colosseum') && wt.includes('Inward Chaos')],
   ['Labyrinth HER 99F / DEM 98F verified (no fake Cloister of Duodecim)', ls.includes('NO "Cloister of Duodecim"') && ls.includes('HER 99F')],
   ['Spoiler tokens properly paired across walkthrough', (wt.match(/\[\[SPOILER:[^|\]]+\|[^\]]+\]\]/g) || []).length >= 10],
 ];

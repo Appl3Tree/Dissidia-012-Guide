@@ -6,7 +6,7 @@ export const BOSS_CODEX_DATA: BossBestiaryEntry[] = [
     name: 'Chaos (Scenario 013 Finale)',
     category: 'Story Boss',
     location: '013 Epilogue — Conclusion of the Cycle',
-    levelAndHp: '3-Round Story Climax',
+    levelAndHp: 'Lv. 44 · Three rounds',
     summonAndAssist: 'Shinryu (Boss-Only, Museum #40)',
     keyAttacks: 'Soul of Chaos, Scarlet Rain, Utter Chaos, Teleporting Claw combos',
     tactics: 'Stay mobile during Scarlet Rain pillars and counter-punish after his teleport slams. Clearing unlocks Scenario 000 for FREE (saving 2,000 PP) and CPU-only Chaos (300 PP).',
@@ -31,7 +31,7 @@ export const BOSS_CODEX_DATA: BossBestiaryEntry[] = [
     levelAndHp: 'Lv. 130 · 125,698 HP',
     summonAndAssist: '[[SPOILER:Boss Summon|Shinryu Verus]] · Assist: Garland',
     keyAttacks: 'BRV: Vicious, Spew, Erupt, Destroy, Splinter, Raid · HP: Quo Vadis, Deus Iratus, Via Dolorosa, Ventus Ire, Lux Magnus, Flagro Maximus · Accessories: Eternal Discord (empties your EX & Assist on HP hit!), Endless Despair, Ruthless Atrocity',
-    tactics: 'Standard: dodge away from walls, punish missed HP moves and spend EX Revenge or Assist Change before HP contact. Asura is optional: only the destruction roll removes [[SPOILER:the boss summon|Shinryu Verus]]. For the optional Lv. 1 plan, combine Smiting Soul, Sniper Eye, Level Gap ≥ 90 and active boosters up to 99.9×. Proc Iai Strike with a BRV hit, Wall Rush with HP attacks and repeat; the one-hit Break is not a one-hit KO.',
+    tactics: 'Standard clear: dodge away from walls, punish missed HP moves, and spend EX Revenge or Assist Change before an HP attack connects. Asura is optional — only her 1-in-3 destruction roll permanently removes [[SPOILER:the boss summon|Shinryu Verus]]. For the optional Lv. 1 plan, combine Smiting Soul (which grants a small chance to instantly cause a Bravery Break on a Bravery hit), Sniper Eye, Level Gap ≥ 90, and active Booster Accessories up to 99.9×. Trigger Iai Strike with a Bravery hit, slam him into a wall with an HP attack, and repeat; one Break is not a full one-hit KO.',
   },
   {
     id: 'boss-04-dem-98f',
@@ -50,15 +50,14 @@ export const BOSS_CODEX_DATA: BossBestiaryEntry[] = [
     category: 'Story Boss',
     location: 'Reports Menu → Report 08 (Unlocks after 013 Prologue)',
     levelAndHp: 'Gabranth Lv. 10 (as Shantotto) · Gilgamesh Lv. 15 (as Bartz)',
-    summonAndAssist: 'Standard Story AI',
     keyAttacks: 'Gabranth EX Charge / Gilgamesh multi-weapon swings',
-    tactics: 'Press □ on the aqua lines: win the page 2 duel for Prishe, actually view The Roving Swordsman scene on page 3 to reveal page 6, then win that duel for Gilgamesh. Both fighters cost 300 PP in the Catalog. If page 6 is missing, go back to page 3; it is not a story cutoff.',
+    tactics: 'Press □ on the light-blue lines: win the page 2 duel for Prishe, watch The Roving Swordsman on page 3 to reveal page 6, then win that duel for Gilgamesh. Both fighters cost 300 PP in the PP Catalog. If page 6 is missing, go back to page 3; it is not a permanent cutoff.',
   },
 ];
 
 export const VERSION_IMPORT_NOTES = [
-  { label: 'Title IDs', detail: 'ULUS10566 (NA) · ULES01505 (EU) · NPJH50377 (JP) · NPHH00293 (Asia). PAL/EU translates dialogue/events to Fr/De/Es/It while keeping menus/items/battle text in English.' },
-  { label: 'Data Install', detail: 'Optional. The North American PSP manual (p. 17) lists 492, 574 and 815 MB; Final Fantasy Wiki lists the largest as 814 MB. Use the options shown by your copy. The install screen recreates the FF VI Magitek intro.' },
+  { label: 'Title IDs', detail: 'ULUS10566 (NA) · ULES01505 (EU) · NPJH50377 (JP) · NPHH00293 (Asia). PAL/EU translates dialogue and events into French, German, Spanish, or Italian while keeping menus, items, and battle text in English.' },
+  { label: 'Data Install', detail: 'Optional install that can shorten loading times. Use a size offered by your copy (North American PSP copies list 492 MB, 574 MB, and up to 815 MB). The install screen recreates the Final Fantasy VI Magitek opening.' },
   { label: 'Prologus Transfer', detail: 'Unlocks Assist-only Aerith Gainsborough and transfers earned rewards such as Midgar Flower and Chocobo Cologne. Hard Arcade caps at Lv.50 in NA/EU vs Lv.60 in JP. See Achievements for the separate RetroAchievements import rules.' },
   { label: 'JP-Only / Removed in West', detail: 'Mog Web & Official Quests (Super Rocket Lv.100 set) and Gilgamesh Great Genji Armor DLC were JP-only; NA/PAL players can still obtain Super Rocket pieces via Friend Card ghost drops.' },
 ];

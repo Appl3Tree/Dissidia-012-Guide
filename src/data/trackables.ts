@@ -48,7 +48,7 @@ const STATIC_SET_IDS: TrackableItem[] = [
   { id: 'set-02-judgment-lufenia', label: 'Set: Judgment of Lufenia (Assist Depletion +15%)', category: 'set', tab: 'roster-gear' },
   { id: 'set-03-yamato', label: 'Set: Soul of Yamato (Genji Set)', category: 'set', tab: 'roster-gear' },
   { id: 'set-04-adamant', label: 'Set: Adamant Chains', category: 'set', tab: 'roster-gear' },
-  { id: 'set-05-snowpetal', label: 'Set: Snowpetal (300 KP ea.)', category: 'set', tab: 'roster-gear' },
+  { id: 'set-05-snowpetal', label: 'Set: Snowpetal (300 KP each)', category: 'set', tab: 'roster-gear' },
   { id: 'set-06-discord', label: 'Set: Rise of Discord ([[SPOILER:Final Secret Warrior|Feral Chaos]])', category: 'set', tab: 'roster-gear' },
   { id: 'set-07-ancient', label: 'Set: Ancient Weapon (Labyrinth RV3/DEM)', category: 'set', tab: 'roster-gear' },
   { id: 'set-08-tragedy', label: 'Set: King of Tragedy (Labyrinth RV3/DEM)', category: 'set', tab: 'roster-gear' },
@@ -76,16 +76,16 @@ const STATIC_SUMMON_IDS: TrackableItem[] = [
 ];
 
 const STATIC_ACHIEVEMENT_IDS: TrackableItem[] = [
-  { id: 'acc-ra-01', label: 'RA #299945: The Confident One (Missable Tutorial 30s!)', category: 'achievement', tab: 'achievements' },
-  { id: 'acc-ra-02', label: 'RA #300143: Verified Fresh / Prologus-Only Save Policy', category: 'achievement', tab: 'achievements' },
-  { id: 'acc-01-battle-em-all', label: 'Acc #034: Battle ’Em All (Fight AS every character)', category: 'achievement', tab: 'achievements' },
-  { id: 'acc-02-miracle-worker', label: 'Acc: Miracle Worker (Clear Scenario 000)', category: 'achievement', tab: 'achievements' },
-  { id: 'acc-03-junkyard', label: 'Acc #093: Junkyard Diver (100% Battlegen)', category: 'achievement', tab: 'achievements' },
-  { id: 'acc-04-praemonitus', label: 'Acc #096: Praemonitus (Labyrinth Tent/Cottage Storage)', category: 'achievement', tab: 'achievements' },
-  { id: 'acc-05-magnus', label: 'Acc #097: Magnus (30 SSS-Rank Warriors)', category: 'achievement', tab: 'achievements' },
-  { id: 'acc-06-odyssey', label: 'Acc #098: Odyssey & All 100 Accomplishments', category: 'achievement', tab: 'achievements' },
+  { id: 'acc-ra-01', label: 'RetroAchievements: The Confident One (Missable 30s Tutorial!)', category: 'achievement', tab: 'achievements' },
+  { id: 'acc-ra-02', label: 'RetroAchievements: Fresh Save or Prologus-Only Import Rule', category: 'achievement', tab: 'achievements' },
+  { id: 'acc-01-battle-em-all', label: 'Accomplishment #034: Battle ’Em All (Fight AS every character)', category: 'achievement', tab: 'achievements' },
+  { id: 'acc-02-miracle-worker', label: 'Accomplishment: Miracle Worker (Clear Scenario 000)', category: 'achievement', tab: 'achievements' },
+  { id: 'acc-03-junkyard', label: 'Accomplishment #093: Junkyard Diver (100% Battlegen)', category: 'achievement', tab: 'achievements' },
+  { id: 'acc-04-praemonitus', label: 'Accomplishment #096: Praemonitus (Labyrinth Tent/Cottage Storage)', category: 'achievement', tab: 'achievements' },
+  { id: 'acc-05-magnus', label: 'Accomplishment #097: Magnus (30 SSS-Rank Warriors)', category: 'achievement', tab: 'achievements' },
+  { id: 'acc-06-odyssey', label: 'Accomplishment #098: Odyssey & All 100 Accomplishments', category: 'achievement', tab: 'achievements' },
   { id: 'acc-07-fc-conquest', label: '20 Friend Card Accomplishments (Lord of Conquest / True Explorer)', category: 'achievement', tab: 'achievements' },
-  { id: 'acc-08-ra-mastery', label: 'RA #3515 Full Mastery (195 Achievements · 1,400 pts)', category: 'achievement', tab: 'achievements' },
+  { id: 'acc-08-ra-mastery', label: 'RetroAchievements Full Mastery (195 Achievements · 1,400 pts)', category: 'achievement', tab: 'achievements' },
 ];
 
 export const ALL_TRACKABLES: TrackableItem[] = [

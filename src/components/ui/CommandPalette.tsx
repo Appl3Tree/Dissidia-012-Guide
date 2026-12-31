@@ -142,7 +142,7 @@ export function CommandPalette({
                 onClose();
               }
             }}
-            placeholder="Search 012/013/000, Reports, 31 Warriors, Lv.100 Weapons, Labyrinth 99F, Bosses, Farming, RA #3515…"
+            placeholder="Search chapters, Reports, warriors, weapons, summons, bosses, or achievements…"
             className="flex-1 rounded-lg px-3 py-2 text-sm d012-input"
           />
           <button

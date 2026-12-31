@@ -72,18 +72,18 @@ const STATIC_SEARCH_DOCS: SearchDoc[] = [
   {
     id: 'search-aerith-prologus',
     title: 'Aerith Gainsborough (Assist) & Prologus / 2008 Import Rules',
-    subtitle: 'Prologus: Aerith Assist and earned rewards. Original Dissidia import carries over selected progress (see Achievements for RA-only restrictions).',
+    subtitle: 'Prologus: Aerith Assist and earned rewards. Original Dissidia import carries over selected progress (see Achievements for RetroAchievements rules).',
     category: 'ROSTER & GEAR',
     tab: 'roster-gear',
     keywords: 'aerith prologus midgar flower odin blade cimmerian edge highway star battlegen ex burst removed',
   },
   {
     id: 'search-cycle-journal',
-    title: 'Cycle Journal — Run Status, Notes & JSON Backup Export/Import',
+    title: 'Cycle Journal — Run Status, Notes & Backup Files',
     subtitle: 'Track PSP Bonus Day, 000 Party, Banked KP, Labyrinth floor, synced notes & Cloud Sync',
     category: 'JOURNAL',
     tab: 'notes',
-    keywords: 'notes journal telemetry backup export import json cloud sync reset',
+    keywords: 'notes journal status backup export import file cloud sync reset',
   },
 ];
 
@@ -151,7 +151,8 @@ export default function App() {
   const progress = useMemo(() => computeProgress(state.checked), [state.checked]);
 
   const searchDocs = useMemo<SearchDoc[]>(() => {
-    const docs: SearchDoc[] = [...STATIC_SEARCH_DOCS];
+    const tabLabels = Object.fromEntries(NAV_TABS.map((t) => [t.id, t.shortLabel])) as Record<NavTabId, string>;
+    const docs: SearchDoc[] = [];
     for (const stop of WALKTHROUGH_STOPS) {
       docs.push({
         id: `search-${stop.id}`,
@@ -172,6 +173,7 @@ export default function App() {
         ].join(' '),
       });
     }
+    docs.push(...STATIC_SEARCH_DOCS);
     for (const rep of REPORTS_DATA) {
       docs.push({
         id: `search-${rep.id}`,
@@ -188,7 +190,7 @@ export default function App() {
       docs.push({
         id: `search-${t.id}`,
         title: t.label,
-        subtitle: `Jump to ${t.tab} checklist`,
+        subtitle: `Open in ${tabLabels[t.tab]}`,
         category: t.category.toUpperCase(),
         tab: t.tab,
         keywords: `${t.id} ${t.category}`,
@@ -300,7 +302,15 @@ export default function App() {
               onClick={openAuthModal}
               className="btn-primary min-h-9 rounded-lg px-3 py-1.5 text-xs font-semibold"
             >
-              {user ? `Synced (${syncStatus})` : 'Cloud Sync'}
+              {user
+                ? syncStatus === 'syncing'
+                  ? 'Syncing…'
+                  : syncStatus === 'conflict'
+                    ? 'Sync Review'
+                    : syncStatus === 'error'
+                      ? 'Sync Issue'
+                      : 'Cloud Synced'
+                : 'Cloud Sync'}
             </button>
           </div>
         </div>
