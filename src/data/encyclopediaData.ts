@@ -19,8 +19,8 @@ export const BOSS_CODEX_DATA: BossBestiaryEntry[] = [
     location: '000 Act II — Southern Lufenia Gateway (Edge of Madness)',
     levelAndHp: 'Lv. 95 · 59,996 HP · ATK 171 / DEF 170 · Init BRV 966',
     summonAndAssist: '[[SPOILER:Boss Summon|Shinryu Verus]] · No Assist · Rules & Skills Disabled',
-    keyAttacks: 'Wakening Darkness (90× after 60s → +450% ATK/DEF), Destroy, Via Dolorosa, Quo Vadis',
-    tactics: 'Permanently unrevisitable once cleared! Open with Manual Asura to permanently delete [[SPOILER:the boss summon|Shinryu Verus]], then burst inside 60 seconds (or use Lv. 1 99.9× Iai Strike + Sniper Eye Wall Rush). Opens northern World B + unlocks Report 19.',
+    keyAttacks: 'Wakening Darkness (90× after 60s → +450% ATK/DEF); Brute Force, Raid, Snarl, Spew, Deus Iratus, Ventus Ire, Lux Magnus',
+    tactics: 'Permanently unrevisitable once cleared. Optional opener: only Asura’s 1-in-3 destruction roll removes [[SPOILER:the boss summon|Shinryu Verus]]; restart on a seal or forced summon if relying on it. Dodge Brute Force, punish missed HP attacks and bank damage before 60s. The win opens northern World B and Report 19.',
   },
   {
     id: 'boss-03-edge-of-discord',
@@ -28,10 +28,10 @@ export const BOSS_CODEX_DATA: BossBestiaryEntry[] = [
     spoilerAlias: 'Scenario 000 Final Superboss (Lv. 130)',
     category: 'Scenario 000 Superboss',
     location: '000 Act V — [[SPOILER:Final 5-Floor Gateway|Edge of Discord]] (Floor 5)',
-    levelAndHp: 'Lv. 130 · 125,698 HP · ATK 183 / DEF 167 · Init BRV 1,070',
+    levelAndHp: 'Lv. 130 · 125,698 HP',
     summonAndAssist: '[[SPOILER:Boss Summon|Shinryu Verus]] · Assist: Garland',
     keyAttacks: 'BRV: Vicious, Spew, Erupt, Destroy, Splinter, Raid · HP: Quo Vadis, Deus Iratus, Via Dolorosa, Ventus Ire, Lux Magnus, Flagro Maximus · Accessories: Eternal Discord (empties your EX & Assist on HP hit!), Endless Despair, Ruthless Atrocity',
-    tactics: '1) Open with Manual Asura to delete [[SPOILER:the boss summon|Shinryu Verus]] (restart if it fails). 2) Fastest clear: Lv. 1 lead with Smiting Soul (Iai Strike) + Sniper Eye + Exp to BRV + Level Gap >=90 + 99.9× constant boosters → 9,999 BRV break → Wall Rush HP attack exceeding displayed cap for a sub-minute kill! 3) Conventional: block/dodge predictable Destroy strings and burn EX Revenge / Assist Change defensively before HP contact.',
+    tactics: 'Standard: dodge away from walls, punish missed HP moves and spend EX Revenge or Assist Change before HP contact. Asura is optional: only the destruction roll removes [[SPOILER:the boss summon|Shinryu Verus]]. For the optional Lv. 1 plan, combine Smiting Soul, Sniper Eye, Level Gap ≥ 90 and active boosters up to 99.9×. Proc Iai Strike with a BRV hit, Wall Rush with HP attacks and repeat; the one-hit Break is not a one-hit KO.',
   },
   {
     id: 'boss-04-dem-98f',
@@ -42,7 +42,7 @@ export const BOSS_CODEX_DATA: BossBestiaryEntry[] = [
     levelAndHp: 'Fixed Boss Stats: Lv. 100 · 44,967 HP',
     summonAndAssist: '[[SPOILER:Boss Summon|Shinryu Verus]] · Assist: Garland',
     keyAttacks: 'Full [[SPOILER:True Chaos|Feral Chaos]] moveset inside Labyrinth restrictions (cave-icon & run-forged gear only)',
-    tactics: 'Enter with extracted cave-icon Lv. 100 Labyrinth gear (Ancient Weapon or Succubus’s Soul) + strong recruited Party/Assist cards. Defeating him opens Floor 99F: Cloister of Heroes (HER 99F) for the Lv. 100 Death Blade!',
+    tactics: 'Equip cave-icon gear extracted on an earlier run, or earn equipment in this one. Recruit a party and equip an Assist. At DEM 98F take the boss card instead of ending at the Goal; the win opens HER 99F. Take Death Blade and exit via that Goal to extract it.',
   },
   {
     id: 'boss-05-report08',
@@ -52,13 +52,13 @@ export const BOSS_CODEX_DATA: BossBestiaryEntry[] = [
     levelAndHp: 'Gabranth Lv. 10 (as Shantotto) · Gilgamesh Lv. 15 (as Bartz)',
     summonAndAssist: 'Standard Story AI',
     keyAttacks: 'Gabranth EX Charge / Gilgamesh multi-weapon swings',
-    tactics: 'Report 08 has 3 aqua segments: clear Page 2 (Shantotto vs. Gabranth → Prishe 300 PP), watch Page 3 (The Roving Swordsman scene — unlocks Page 6!), then clear Page 6 (Bartz vs. Gilgamesh Lv.15 → Gilgamesh 300 PP)!',
+    tactics: 'Press □ on the aqua lines: win the page 2 duel for Prishe, actually view The Roving Swordsman scene on page 3 to reveal page 6, then win that duel for Gilgamesh. Both fighters cost 300 PP in the Catalog. If page 6 is missing, go back to page 3; it is not a story cutoff.',
   },
 ];
 
 export const VERSION_IMPORT_NOTES = [
   { label: 'Title IDs', detail: 'ULUS10566 (NA) · ULES01505 (EU) · NPJH50377 (JP) · NPHH00293 (Asia). PAL/EU translates dialogue/events to Fr/De/Es/It while keeping menus/items/battle text in English.' },
-  { label: 'Data Install', detail: '492 MB / 574 MB / 814 MB (FF Wiki) or 815 MB (SE NA Manual p.17). Plays the FF VI Magitek Armor intro with Terra’s Theme (L/R/□ ×10 triggers Kefka/Edgar/Sabin/Cyan cameo).' },
-  { label: 'Prologus Transfer (Safe for RA #3515)', detail: 'Unlocks Assist-only Aerith Gainsborough + transfers Midgar Flower (LUK +4, crafts Lightning’s Axis Blade → Odin Blade) & Chocobo Cologne (LUK +4). Hard Arcade caps at Lv.50 in NA/EU vs Lv.60 in JP.' },
+  { label: 'Data Install', detail: 'Optional. The North American PSP manual (p. 17) lists 492, 574 and 815 MB; Final Fantasy Wiki lists the largest as 814 MB. Use the options shown by your copy. The install screen recreates the FF VI Magitek intro.' },
+  { label: 'Prologus Transfer', detail: 'Unlocks Assist-only Aerith Gainsborough and transfers earned rewards such as Midgar Flower and Chocobo Cologne. Hard Arcade caps at Lv.50 in NA/EU vs Lv.60 in JP. See Achievements for the separate RetroAchievements import rules.' },
   { label: 'JP-Only / Removed in West', detail: 'Mog Web & Official Quests (Super Rocket Lv.100 set) and Gilgamesh Great Genji Armor DLC were JP-only; NA/PAL players can still obtain Super Rocket pieces via Friend Card ghost drops.' },
 ];

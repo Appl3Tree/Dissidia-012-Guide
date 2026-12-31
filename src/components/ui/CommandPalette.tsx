@@ -33,20 +33,24 @@ export function CommandPalette({
   const dialogRef = useRef<HTMLDivElement>(null);
   const navigatedRef = useRef(false);
 
-  const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const visibleDocs = docs.map((d) => ({
+  const visibleDocs = useMemo(() => {
+    if (!open) return [];
+    return docs.map((d) => ({
       ...d,
       displayTitle: formatSpoilerText(d.title, spoilerSafe),
       displaySubtitle: formatSpoilerText(d.subtitle, spoilerSafe),
       searchable: formatSpoilerText(`${d.title} ${d.subtitle} ${d.category} ${d.keywords}`, spoilerSafe).toLowerCase(),
     }));
+  }, [docs, open, spoilerSafe]);
+
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
     if (!q) return visibleDocs.slice(0, 12);
     const terms = q.split(/\s+/).filter(Boolean);
     return visibleDocs
       .filter((d) => terms.every((t) => d.searchable.includes(t)))
       .slice(0, 20);
-  }, [docs, query, spoilerSafe]);
+  }, [query, visibleDocs]);
 
   useEffect(() => {
     setActiveIndex(0);

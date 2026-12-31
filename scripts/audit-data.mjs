@@ -7,6 +7,7 @@ const rg = read('src/data/rosterGearData.ts');
 const ls = read('src/data/labyrinthSummonsData.ts');
 const ac = read('src/data/achievementsData.ts');
 const tr = read('src/data/trackables.ts');
+const rules = read('firestore.rules');
 
 const errors = [];
 const assertCount = (text, regex, expected, label) => {
@@ -34,6 +35,15 @@ for (const id of [...wpnIds, ...setIds, ...sumIds, ...accIds]) {
   if (!tr.includes(`'${id}'`)) {
     errors.push(`Trackable ID missing from src/data/trackables.ts: ${id}`);
   }
+}
+
+const rulesAllowlist = /checked\.keys\(\)\.hasOnly\(\[([\s\S]*?)\]\)/.exec(rules)?.[1] ?? '';
+const rulesIds = new Set(assertCount(rulesAllowlist, /'([^']+)'/g, 103, 'Firestore progress allowlist'));
+for (const id of uniqueIds) {
+  if (!rulesIds.has(id)) errors.push(`Firestore progress allowlist is missing ${id}`);
+}
+for (const id of rulesIds) {
+  if (!uniqueIds.has(id)) errors.push(`Unexpected Firestore progress ID: ${id}`);
 }
 
 if (errors.length > 0) {

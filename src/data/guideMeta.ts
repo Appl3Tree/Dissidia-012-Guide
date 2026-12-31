@@ -16,7 +16,7 @@ export const CYCLE_META: {
   scope: string;
   highlight?: string;
 }[] = [
-  { id: 'arc-012', order: 1, label: 'Scenario 012: Treachery of the Gods', shortLabel: '012 Story', scope: 'Prologue · Ch. 1–7 · Epilogue (6 Newcomers)', highlight: 'RA #299945 TUTORIAL MISSABLE!' },
+  { id: 'arc-012', order: 1, label: 'Scenario 012: Treachery of the Gods', shortLabel: '012 Story', scope: 'Prologue · Ch. 1–7 · Epilogue (6 Newcomers)', highlight: 'UNLOCKS 013 AND LABYRINTH' },
   { id: 'arc-013', order: 2, label: 'Scenario 013: Light to All', shortLabel: '013 Story', scope: 'Prologue · Ch. 1–10 · Epilogue · Chaos', highlight: 'UNLOCKS 000 FREE ON CLEAR' },
   { id: 'arc-000', order: 3, label: 'Scenario 000: Confessions of the Creator', shortLabel: '000 Endgame', scope: 'Acts I–V · World B · Southern Lufenia · Finale', highlight: 'SOUTHERN LUFENIA ONE-SHOT!' },
   { id: 'reports', order: 4, label: 'All 20 Reports & Secret Unlocks', shortLabel: '20 Reports', scope: 'Report 08 (Prishe/Gilgamesh) · Reports 1–20', highlight: 'PRISHE & GILGAMESH UNLOCKS' },
@@ -38,7 +38,7 @@ export const EDITION_META: Record<
     shortLabel: 'Fresh PSP Save',
     platforms: 'PSP UMD/PSN (ULUS10566 / ULES01505 / NPJH50377) · PS Vita BC',
     saveImportNote:
-      'Recommended for RetroAchievements #3515! Fresh save keeps all 195 achievements active; install 814/815 MB Data Install for faster loading and the FFVI Magitek intro.',
+      'No save import is needed for the main route. Optional Data Install sizes vary by option and release; the North American PSP manual lists 492, 574 and 815 MB.',
     raAndDlcNote:
       'All 31 playable warriors, 20 Reports, 59 Summonstones, and 100 Accomplishments obtainable on a fresh save (JP-only Super Rocket set obtainable in West via Friend Card ghost drops).',
   },
@@ -47,7 +47,7 @@ export const EDITION_META: Record<
     shortLabel: 'Import / Prologus',
     platforms: 'Dissidia Duodecim Prologus Transfer · Dissidia 2008 Save Transfer',
     saveImportNote:
-      'Prologus import is SAFE for RA #3515 and unlocks Assist-only Aerith + Midgar Flower (for Lightning’s Odin Blade) & Chocobo Cologne! Warning: importing a 2008 Dissidia save DISABLES almost all RA #3515 achievements (#300143).',
+      'Prologus unlocks Aerith Assist and transfers earned rewards, including Midgar Flower. A 2008 Dissidia import carries over selected progress; see the separate RetroAchievements warning before importing if using that set.',
     raAndDlcNote:
       '2008 Dissidia import grants an Elixir Pack and optional level/AP/PP catalog carry-over (equipment/summons/secret voices do not transfer).',
   },
@@ -69,7 +69,7 @@ export const NAV_TABS: {
 ];
 
 export const CYCLE_GATES: { id: string; label: string; requiredIds: string[] }[] = [
-  { id: 'gate-ra-tutorial', label: 'RA #299945 Tutorial Survive 30s (Missable!)', requiredIds: ['acc-ra-01'] },
+  { id: 'gate-ra-tutorial', label: 'RetroAchievements only: #299945 tutorial survival (missable)', requiredIds: ['acc-ra-01'] },
   { id: 'gate-012', label: 'Scenario 012 Cleared (Labyrinth Unlocked)', requiredIds: ['wt-08-012-epilogue'] },
   { id: 'gate-rep08', label: 'Report 08 Cleared (Prishe & Gilgamesh Unlocked)', requiredIds: ['rep-08'] },
   { id: 'gate-013', label: 'Scenario 013 Cleared (000 Free Unlock)', requiredIds: ['wt-11-013-epilogue'] },

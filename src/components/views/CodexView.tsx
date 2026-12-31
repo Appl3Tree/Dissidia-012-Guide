@@ -63,7 +63,7 @@ export function CodexView({ spoilerSafe }: CodexViewProps) {
             Cycle Bosses & Endgame Superboss Tactics
           </h2>
           <p className="text-xs text-[var(--ink-secondary)]">
-            Verified stats, Asura summon-deletion strategy, and the 99.9× Lv. 1 Iai Strike + Sniper Eye Wall Rush build.
+            Standard boss tactics, Asura’s conditional summon destruction, and an optional Iai Strike Wall Rush build.
           </p>
         </div>
 

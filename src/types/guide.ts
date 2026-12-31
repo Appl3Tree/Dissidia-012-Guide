@@ -64,6 +64,11 @@ export interface BossGuide {
   strategy: string[];
 }
 
+interface WalkthroughRouteSection {
+  title: string;
+  steps: string[];
+}
+
 export interface WalkthroughStop {
   id: string;
   order: number;
@@ -73,9 +78,11 @@ export interface WalkthroughStop {
   title: string;
   spoilerTitle?: string;
   cutoffWarning?: string;
+  retroAchievementsWarning?: string;
   editionDelta?: { pspGlobal: string; prologusImport: string };
   summary: string;
   steps: string[];
+  route: WalkthroughRouteSection[];
   pickups: StopPickup[];
   boss?: BossGuide;
   inlineEnemies: string[];

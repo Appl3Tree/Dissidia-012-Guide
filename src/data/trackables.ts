@@ -58,7 +58,7 @@ const STATIC_SET_IDS: TrackableItem[] = [
 ];
 
 const STATIC_SUMMON_IDS: TrackableItem[] = [
-  { id: 'sum-01-asura', label: 'Summon: Asura (Manual — Deletes Boss Summon)', category: 'summon', tab: 'labyrinth-summons' },
+  { id: 'sum-01-asura', label: 'Summon: Asura (Manual — 1-in-3 Destruction Roll)', category: 'summon', tab: 'labyrinth-summons' },
   { id: 'sum-02-magic-pot', label: 'Summon: Magic Pot (Auto & Manual)', category: 'summon', tab: 'labyrinth-summons' },
   { id: 'sum-03-demon-wall', label: 'Summon: Demon Wall (Auto & Manual)', category: 'summon', tab: 'labyrinth-summons' },
   { id: 'sum-04-scarmiglione', label: 'Summon: Scarmiglione (Counter C)', category: 'summon', tab: 'labyrinth-summons' },

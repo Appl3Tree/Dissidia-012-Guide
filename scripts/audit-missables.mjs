@@ -27,6 +27,7 @@ const dataFiles = [
   'src/data/achievementsData.ts',
   'src/data/encyclopediaData.ts',
   'src/data/trackables.ts',
+  'src/App.tsx',
 ];
 const secrets = ['Feral Chaos', 'Edge of Discord', 'Shinryu Verus'];
 for (const file of dataFiles) {
