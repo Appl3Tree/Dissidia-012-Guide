@@ -45,8 +45,8 @@ export const ACCOMPLISHMENTS_DATA: AccomplishmentHighlightEntry[] = [
     code: '#096',
     name: 'Praemonitus (Labyrinth Equipment)',
     category: 'In-Game Accomplishment',
-    requirement: 'Collect Labyrinth equipment across runs until Praemonitus unlocks.',
-    tipOrCaveat: 'Use Exit (Tent) and Goal (Cottage) carefully so a Game Over never wipes your stored gear.',
+    requirement: 'Have at least 500 items stored simultaneously in the Labyrinth Tent and/or Cottage.',
+    tipOrCaveat: 'Build up your Labyrinth storage across runs using Exit (Tent) and Goal (Cottage) carefully so a Game Over never wipes your stored gear.',
   },
   {
     id: 'acc-05-magnus',
