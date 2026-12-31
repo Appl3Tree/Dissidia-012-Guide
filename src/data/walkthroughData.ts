@@ -1,0 +1,436 @@
+import type { ReportEntry, WalkthroughStop } from '../types/guide';
+
+export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
+  {
+    id: 'wt-01-012-prologue',
+    order: 1,
+    cycleId: 'arc-012',
+    cycleLabel: 'Scenario 012 · Prologue',
+    leadCharacter: 'Lightning',
+    title: 'New Game Setup & Prologue — Path to Sanctuary',
+    cutoffWarning:
+      'MISSABLE RA #299945 ("The Confident One"): At New Game, claim to be a Dissidia expert and survive 30 seconds against the tutorial [[SPOILER:Crimson God|Feral Chaos]]! Also DO NOT import a 2008 Dissidia save if hunting RA #3515 (#300143 disables most achievements); Prologus import IS safe.',
+    editionDelta: {
+      pspGlobal: 'Fresh PSP save keeps all 195 RetroAchievements #3515 active. Install 814/815 MB Data Install for fast loading & FFVI Magitek intro.',
+      prologusImport: 'Import Dissidia Duodecim Prologus save (safe for RA #3515!) to unlock Assist-only Aerith + Midgar Flower & Chocobo Cologne.',
+    },
+    summary:
+      'Set your PSP Calendar Bonus Day (grants +3 AP, +30 PP, 2× EXP, 2× Gil & Shop discounts), clear the tutorial gauntlet, and begin Scenario 012: Treachery of the Gods (Prologue + Chapters 1–7 + Epilogue).',
+    steps: [
+      'Choose a memorable Bonus Day (e.g., Sunday) so you can toggle PSP clock dates later for EXP/AP/KP/Gil farming.',
+      'If chasing RA #3515, select the "veteran/expert" tutorial prompt and survive 30 seconds against the tutorial [[SPOILER:Crimson God|Feral Chaos]] for the set’s single missable (#299945).',
+      'Learn the new Assist Gauge (L + ○ BRV / L + □ HP) and Assist Change defensive escape mechanic, plus Red (mandatory) vs. Blue (optional) Gateways.',
+      'Clear Path to Sanctuary as Lightning to open World B exploration and Chapter 1.',
+    ],
+    pickups: [
+      { id: 'pk-01-data-install', name: '814/815 MB Data Install & Bonus Day Configured', location: 'Main Menu / Options', optional: true, category: 'unlock' },
+      { id: 'pk-01-prologue-clear', name: 'Prologue: Path to Sanctuary Cleared', location: 'Scenario 012 Prologue', category: 'unlock' },
+    ],
+    inlineEnemies: ['Tutorial [[SPOILER:Crimson God|Feral Chaos]] (30s survival for RA #299945)', 'Low-level Manikins'],
+    storyModeEssential: true,
+  },
+  {
+    id: 'wt-02-012-ch1',
+    order: 2,
+    cycleId: 'arc-012',
+    cycleLabel: 'Scenario 012 · Chapter 1',
+    leadCharacter: 'Lightning',
+    title: 'Chapter 1 — A New Threat (Lightning)',
+    summary:
+      'Lightning investigates the mysterious Manikins across Cornelia and learns Paradigm Shift (L + R between Commando, Ravager, and Medic) while unlocking Report 01.',
+    steps: [
+      'Master Lightning’s Paradigm Shift: open with Ravager ranged pressure (Thunder/Watera) to build BRV, shift to Commando for Flourish of Steel / Smite HP finishers.',
+      'Clear Blue optional gateways before finishing the Red mandatory gateway to bank early KP and Treasure chests.',
+      'Use Light Orb chain skills (Round / Jump / Straight / Cross / Multichain) to chain multi-enemy encounters for multiplied KP.',
+      'Clear Chapter 1 to automatically unlock Report 01 (Kuja playable battle vs. Bartz/Squall/Zidane).',
+    ],
+    pickups: [
+      { id: 'pk-02-ch1-clear', name: 'Scenario 012 Ch. 1 Cleared (Unlocks Report 01)', location: '012 Ch. 1 Red Gateway', category: 'report' },
+      { id: 'pk-02-ifrit-auto', name: 'Early Story Auto-Summons (Check Blue & Red Gateway Chests)', location: '012 Early Gateways', category: 'summon' },
+    ],
+    inlineEnemies: ['Imaginary Soldier', 'Imitation Despot', 'Garland (Story encounter)'],
+    storyModeEssential: true,
+  },
+  {
+    id: 'wt-03-012-ch2',
+    order: 3,
+    cycleId: 'arc-012',
+    cycleLabel: 'Scenario 012 · Chapter 2',
+    leadCharacter: 'Vaan',
+    title: 'Chapter 2 — Stern Eyes (Vaan)',
+    summary:
+      'Vaan joins the 12th cycle with Weapon Switch chains (Sword/Axe/Bow/Greatsword/Staff/Crossbow) and unlocks Report 02 on clear.',
+    steps: [
+      'Exploit Vaan’s Weapon Switch bonuses: alternating different weapon attacks triggers bonus effects and faster follow-ups.',
+      'Check World B Moogle Shops for early Auto/Manual Summons and KP skills.',
+      'Finish the Chapter 2 Red Gateway to unlock Report 02 (Terra playable battle: To a New Path).',
+    ],
+    pickups: [
+      { id: 'pk-03-ch2-clear', name: 'Scenario 012 Ch. 2 Cleared (Unlocks Report 02)', location: '012 Ch. 2 Red Gateway', category: 'report' },
+    ],
+    inlineEnemies: ['Kefka / Chaos Manikins', 'Transient Witch', 'Phantasmal Harlequin'],
+    storyModeEssential: true,
+  },
+  {
+    id: 'wt-04-012-ch3',
+    order: 4,
+    cycleId: 'arc-012',
+    cycleLabel: 'Scenario 012 · Chapter 3',
+    leadCharacter: 'Laguna Loire',
+    title: 'Chapter 3 — Clues (Laguna Loire)',
+    summary:
+      'Laguna’s ranged arsenal (Machine Gun, Shotgun, Grenade, Ragnarok Cannon) shines at mid-range control while investigating the Manikin origin.',
+    steps: [
+      'Hold attack buttons with Laguna to charge alternate firing modes (e.g., Homing Bazooka, Sticky Grenade traps).',
+      'Watch Bonus Lines on gateways: entering below the Bonus Line grants bonus starting KP equal to the level gap.',
+      'Clear all Blue optional gateways before locking in the Chapter 3 Red Gateway.',
+    ],
+    pickups: [
+      { id: 'pk-04-ch3-clear', name: 'Scenario 012 Ch. 3 Cleared (Laguna Story Complete)', location: '012 Ch. 3 Red Gateway', category: 'unlock' },
+    ],
+    inlineEnemies: ['Cloud of Darkness', 'Ultimecia Manikins', 'Mid-tier Manikin chains'],
+    storyModeEssential: true,
+  },
+  {
+    id: 'wt-05-012-ch4',
+    order: 5,
+    cycleId: 'arc-012',
+    cycleLabel: 'Scenario 012 · Chapter 4',
+    leadCharacter: 'Yuna',
+    title: 'Chapter 4 — Where Memories Wait (Yuna)',
+    summary:
+      'Yuna commands Aeons (Valefor, Ifrit, Ixion, Shiva, Bahamut) for huge zoning hitboxes and unlocks Report 03 on clear.',
+    steps: [
+      'Pair Shiva’s Heavenly Strike (fast close-range HP punish) with Mega Flare / Energy Ray for long-range stage control.',
+      'Avoid using KP Gambler unless you are confident in clearing the gateway’s KP condition (failing wipes the chain’s KP!).',
+      'Clear Chapter 4 to unlock Report 03 (scene: No More Savin’ Your Skin).',
+    ],
+    pickups: [
+      { id: 'pk-05-ch4-clear', name: 'Scenario 012 Ch. 4 Cleared (Unlocks Report 03)', location: '012 Ch. 4 Red Gateway', category: 'report' },
+    ],
+    inlineEnemies: ['The Emperor', 'Jecht (Story clash)', 'Manikin patrols'],
+    storyModeEssential: true,
+  },
+  {
+    id: 'wt-06-012-ch5-ch6',
+    order: 6,
+    cycleId: 'arc-012',
+    cycleLabel: 'Scenario 012 · Chapters 5 & 6',
+    leadCharacter: 'Lightning & Kain',
+    title: 'Chapters 5 & 6 — Decision & Indiscernible Truth',
+    summary:
+      'Lightning confronts the true fate of the 12th cycle (Ch. 5) before Kain Highwind takes point with high-altitude Jump traps (Ch. 6), unlocking Report 04.',
+    steps: [
+      'Chapter 5 (Lightning): Push through the northern gateways; build Assist gauge aggressively so Assist attacks extend BRV combos into HP finishes.',
+      'Chapter 6 (Kain): Use Jump (chargeable) and Lancet/Rising Drive to punish ground-bound Chaos warriors.',
+      'Clear Chapter 6 to unlock Report 04 (Knowledge & Victory Not Left to Chance scenes).',
+    ],
+    pickups: [
+      { id: 'pk-06-ch5-ch6-clear', name: '012 Ch. 5 & Ch. 6 Cleared (Unlocks Report 04)', location: '012 Ch. 6 Red Gateway', category: 'report' },
+    ],
+    inlineEnemies: ['Golbez / Exdeath / Sephiroth encounters', 'Delusory Dragoon'],
+    storyModeEssential: true,
+  },
+  {
+    id: 'wt-07-012-ch7',
+    order: 7,
+    cycleId: 'arc-012',
+    cycleLabel: 'Scenario 012 · Chapter 7',
+    leadCharacter: 'Tifa Lockhart',
+    title: 'Chapter 7 — Ally (Tifa Lockhart) & Magic Pot (Auto)',
+    summary:
+      'Tifa’s Feint teleport cancels shred defensive AI; grab the crucial Magic Pot (Auto) summonstone inside Gateway of Melting Snows and unlock Report 05.',
+    steps: [
+      'Hold attack inputs with Tifa to Feint-teleport behind blocking opponents for free BRV breaks and Rolling Blaze / Meteor Crusher punishes.',
+      'In Gateway of Melting Snows, claim the Magic Pot (Auto) summonstone (auto-copies opponent’s BRV when foe reaches 3× base BRV).',
+      'Clear Chapter 7 to unlock Report 05 (two playable battles: Sephiroth vs. Tifa Lv.6 & Cloud vs. Sephiroth Lv.8).',
+    ],
+    pickups: [
+      { id: 'pk-07-magic-pot-auto', name: 'Magic Pot (Auto) Summonstone', location: '012 Ch. 7 — Gateway of Melting Snows', category: 'summon' },
+      { id: 'pk-07-ch7-clear', name: 'Scenario 012 Ch. 7 Cleared (Unlocks Report 05)', location: '012 Ch. 7 Red Gateway', category: 'report' },
+    ],
+    inlineEnemies: ['Sephiroth', 'Ultimecia', 'Gateway of Melting Snows Manikins'],
+    storyModeEssential: true,
+  },
+  {
+    id: 'wt-08-012-epilogue',
+    order: 8,
+    cycleId: 'arc-012',
+    cycleLabel: 'Scenario 012 · Epilogue',
+    leadCharacter: '6-Warrior 012 Party',
+    title: '012 Epilogue — An Undocumented Battle (Unlocks Labyrinth)',
+    cutoffWarning:
+      'Note: Scenario 012 has NO Chapter 8 — its finale is this Epilogue! Clearing it permanently unlocks Labyrinth Mode, Scenario 013: Light to All, and the 2,000 PP Scenario 000 shortcut (wait for 013 clear to get 000 free!).',
+    summary:
+      'Lead your full 6-warrior 012 party (Lightning, Vaan, Laguna, Yuna, Tifa, Kain) into the Land of Discord, unlock Reports 06 & 07, and buy Lich/Marilith/Kraken/Tiamat Manual summons.',
+    steps: [
+      'Reorder your 6-warrior party before each multi-round Manikin gauntlet to protect your healthiest lead.',
+      'Mid-Epilogue unlocks Report 06 (Kain 5-round battle ending vs. Lv.22 Exdeath).',
+      'Visit the Land of Discord Moogle Shop (100 KP each) for the 4 FF I Fiend Manual Summons: Lich, Marilith, Kraken, and Tiamat.',
+      'Clear An Undocumented Battle to unlock Report 07 (Cloud vs. Chaos Lv.1 — story treats as loss even if won), Scenario 013, and Labyrinth Mode!',
+    ],
+    pickups: [
+      { id: 'pk-08-rep06-07', name: 'Reports 06 & 07 Unlocked', location: '012 Epilogue Mid & Clear', category: 'report' },
+      { id: 'pk-08-fiend-summons', name: 'Lich / Marilith / Kraken / Tiamat (Manual, 100 KP ea.)', location: 'Land of Discord Moogle Shop', category: 'summon' },
+      { id: 'pk-08-labyrinth-unlock', name: 'Labyrinth Mode & Scenario 013 Unlocked', location: '012 Epilogue Clear', category: 'unlock' },
+    ],
+    boss: {
+      name: '[[SPOILER:The Crimson Tide of Manikins|Manikin Rift Gauntlet]]',
+      levelAndHp: 'Multi-round Party Gauntlet (Lv. 20–30 range)',
+      summonAndAssist: 'Enemy Manikin Assists',
+      threats: 'Long chained rounds drain HP if your lead takes sloppy HP hits.',
+      strategy: [
+        'Use Yuna or Laguna to zone early rounds safely, saving Lightning and Tifa for faster enemy archetypes.',
+        'Build Assist bar and use Assist Change defensively if caught in a Wall Rush string.',
+      ],
+    },
+    inlineEnemies: ['Land of Discord Manikins', 'Report 06 Exdeath Lv.22', 'Report 07 Chaos Lv.1'],
+    storyModeEssential: true,
+  },
+  {
+    id: 'wt-09-013-prologue-ch5',
+    order: 9,
+    cycleId: 'arc-013',
+    cycleLabel: 'Scenario 013 · Prologue & Ch. 1–5',
+    leadCharacter: 'WoL · Cloud · OK · Terra · Cecil · Tidus',
+    title: '013 Prologue (Report 08!) & Chapters 1–5',
+    cutoffWarning:
+      'IMMEDIATE SECRET UNLOCK: Clearing 013 Prologue ("A Final Hope") unlocks Report 08 (3 aqua segments across 6 pages)! Clear Page 2 (Shantotto vs. Gabranth → Prishe 300 PP), watch Page 3 ("The Roving Swordsman" cutscene — REQUIRED to reveal Page 6!), then clear Page 6 (Bartz vs. Gilgamesh Lv.15 → Gilgamesh 300 PP)!',
+    summary:
+      'The remade 13th cycle opens with Warrior of Light (Prologue), then runs Cloud (Ch.1), Onion Knight (Ch.2 — Demon Wall Auto + Report 09), Terra (Ch.3), Cecil (Ch.4), and Tidus (Ch.5 — Report 10).',
+    steps: [
+      'Finish 013 Prologue (A Final Hope) as Warrior of Light → open Reports → Report 08 → press □ on Page 2 (Maiden Bringer of Light -1- → Prishe, 300 PP), then watch Page 3 (The Roving Swordsman scene) to reveal Page 6 (Duel of Dreams vs. Gilgamesh Lv.15 → Gilgamesh, 300 PP).',
+      'Ch. 1 (Cloud — Beyond Doubt): Use Braver/Cross-Slash and Omnislash Ver. 5 wall-rush strings.',
+      'Ch. 2 (Onion Knight — Wisdom or Courage?): Grab Demon Wall (Auto) inside Gateway to Decay (shields BRV for 10s when <=50% base) and unlock Report 09.',
+      'Clear Ch. 3 (Terra — The Chosen Path), Ch. 4 (Cecil — Guidance of the Moon), and Ch. 5 (Tidus — Entrusted Power → Report 10).',
+    ],
+    pickups: [
+      { id: 'pk-09-rep08-secrets', name: 'Report 08 Cleared → Prishe (300 PP) & Gilgamesh (300 PP) Unlocked', location: '013 Prologue → Report 08', category: 'unlock' },
+      { id: 'pk-09-demon-wall-auto', name: 'Demon Wall (Auto) Summonstone', location: '013 Ch. 2 — Gateway to Decay', category: 'summon' },
+      { id: 'pk-09-rep09-10', name: 'Reports 09 & 10 Unlocked', location: '013 Ch. 2 & Ch. 5 Clear', category: 'report' },
+    ],
+    inlineEnemies: ['Garland / Sephiroth / Cloud of Darkness / Kefka / Golbez / Jecht'],
+    storyModeEssential: true,
+  },
+  {
+    id: 'wt-10-013-ch6-ch10',
+    order: 10,
+    cycleId: 'arc-013',
+    cycleLabel: 'Scenario 013 · Chapters 6–10',
+    leadCharacter: 'Firion · Squall · Zidane · Bartz · WoL',
+    title: '013 Chapters 6–10 & FF IV Archfiend Counter-Summons',
+    summary:
+      'Complete the remaining five 013 heroes (Firion, Squall, Zidane, Bartz, Warrior of Light), buy all 4 FF IV Archfiend Counter-Summons (100 KP each), and unlock Reports 11 & 12.',
+    steps: [
+      'Ch. 6 (Firion — Seeds of Hope): Unlock Report 11.',
+      'Ch. 7 (Squall — Resolve for Seclusion), Ch. 8 (Zidane — Trust), & Ch. 10 (WoL — Champions of Her Will): Visit the Lufenia Moogle Shop to buy all 4 FF IV Archfiend Counter-Summons (Scarmiglione, Cagnazzo, Barbariccia, Rubicante — 100 KP each!).',
+      'Ch. 9 (Bartz — A Treasure Hunt): Unlock Report 12 (Bartz/Tidus battle vs. Witch/Despot/Stalwart).',
+      'Finish Ch. 10 to open the 013 Epilogue (incorporating original Dissidia’s Shade Impulse climax).',
+    ],
+    pickups: [
+      { id: 'pk-10-archfiends', name: '4 Counter-Summons: Scarmiglione / Cagnazzo / Barbariccia / Rubicante', location: 'Lufenia Moogle Shop (013 Ch.7/8/10, 100 KP ea.)', category: 'summon' },
+      { id: 'pk-10-rep11-12', name: 'Reports 11 & 12 Unlocked', location: '013 Ch. 6 & Ch. 9 Clear', category: 'report' },
+    ],
+    inlineEnemies: ['The Emperor / Ultimecia / Kuja / Exdeath / Garland'],
+    storyModeEssential: true,
+  },
+  {
+    id: 'wt-11-013-epilogue',
+    order: 11,
+    cycleId: 'arc-013',
+    cycleLabel: 'Scenario 013 · Epilogue',
+    leadCharacter: '5-Hero 013 Custom Party',
+    title: '013 Epilogue — Conclusion of the Cycle & Chaos',
+    summary:
+      'Assemble a 5-hero party from the 10 original Cosmos warriors, clear the 5 Epilogue gateways (unlocking Reports 13–17), and defeat Chaos to unlock Scenario 000 FREE (saving 2,000 PP)!',
+    steps: [
+      'Clear the 5 named Epilogue gateways in order: To a Foreign World (Report 13), Gateway of Artificial Life (Report 14), Inherited Memories (Report 15), Confinement and Flight (Report 16), and Gateway of Infernos (Report 17).',
+      'Defeat the multi-round Chaos battle at the end of Conclusion of the Cycle.',
+      'Clearing Scenario 013 unlocks Scenario 000: Confessions of the Creator for FREE, unlocks Museum Summon #40 (Shinryu — boss-only), and adds CPU-only Chaos (300 PP) to the PP Catalog.',
+    ],
+    pickups: [
+      { id: 'pk-11-rep13-17', name: 'Reports 13–17 Unlocked (Incl. 3 Multi-Round Battles)', location: '013 Epilogue Gateways', category: 'report' },
+      { id: 'pk-11-000-free', name: 'Scenario 000 Unlocked Free + Shinryu Museum Entry #40', location: '013 Epilogue Clear', category: 'unlock' },
+    ],
+    boss: {
+      name: 'Chaos (013 Cycle Finale)',
+      levelAndHp: '3-Round Climax Battle',
+      summonAndAssist: 'Shinryu (Unobtainable Boss Summon)',
+      threats: 'Teleporting Soul of Chaos / Scarlet Rain / Utter Chaos HP chains and high-priority Guard-breaking swipes.',
+      strategy: [
+        'Stay airborne or dodge sideways through Scarlet Rain pillars; punish the recovery frames after his teleport slams.',
+        'Equip Demon Wall or Magic Pot to neutralize Shinryu’s BRV spikes.',
+      ],
+    },
+    inlineEnemies: ['Chaos (3 rounds)', 'Reports 15–17 Manikin gauntlets (Lv. 24–40)'],
+    storyModeEssential: true,
+  },
+  {
+    id: 'wt-12-000-act1',
+    order: 12,
+    cycleId: 'arc-000',
+    cycleLabel: 'Scenario 000 · Act I',
+    leadCharacter: 'Any 5 Warriors (Free Alignment)',
+    title: '000 Act I — Chasm in the Rotting Land & Moogle Rescue',
+    summary:
+      'Scenario 000: Confessions of the Creator replaces original Dissidia’s Inward Chaos. Build a free-alignment 5-warrior party (Lv. 50–100 recommended), rescue the mured moogle, and unlock Report 18.',
+    steps: [
+      'Before pushing deep into 000, use Bonus Day + Lv. 100 Gabranth power-leveling in Quick Battle to raise your core 5 warriors to Lv. 100 (takes 1 fight per character!).',
+      'Explore southern World B and clear Chasm in the Rotting Land to rescue the mured moogle (unlocks Report 18: Prishe vs. Garland Lv. 50).',
+      'Optional Distant Glory tributes live here as 000 gateways: Curses and Hopes of Yore (Shantotto) and Land of the Stolen Crown (Gabranth).',
+    ],
+    pickups: [
+      { id: 'pk-12-rep18', name: 'Report 18 Unlocked (Prishe vs. Garland Lv. 50)', location: '000 Act I — Chasm in the Rotting Land', category: 'report' },
+      { id: 'pk-12-pravoka-shop', name: 'Pravoka 000 Moogle Shop (Manual Summons Stocked)', location: '000 Southern World B', category: 'summon' },
+    ],
+    inlineEnemies: ['Lv. 50–75 World B Manikins', 'Report 18 Garland Lv. 50'],
+    storyModeEssential: true,
+  },
+  {
+    id: 'wt-13-000-southern-lufenia',
+    order: 13,
+    cycleId: 'arc-000',
+    cycleLabel: 'Scenario 000 · Act II',
+    leadCharacter: 'Lv. 100 Lead + Asura',
+    title: '000 Act II — Southern Lufenia Gateway (ONE-SHOT!)',
+    spoilerTitle: '000 Act II — Southern Lufenia Gateway (Lv. 95 [[SPOILER:Jade Dissonance|Feral Chaos]] ONE-SHOT!)',
+    cutoffWarning:
+      'PERMANENT ONE-SHOT GATEWAY: Southern Lufenia Gateway CANNOT be re-entered after you defeat its Lv. 95 boss (and Scenario 000 cannot be restarted on the same save)! Note: Rules & Skills are disabled inside, and after 60s Wakening Darkness activates at 90× (+450% ATK/DEF).',
+    summary:
+      'Defeat the Lv. 95 Jade Dissonance guardian (59,996 HP) at Edge of Madness to open northern World B and unlock Report 19 (Gilgamesh vs. Bartz Lv. 50).',
+    steps: [
+      'Equip Manual Asura (to permanently delete enemy [[SPOILER:Boss Summon|Shinryu Verus]] at fight start — restart immediately if Asura whiffs!).',
+      'Burst hard in the first 60 seconds before Wakening Darkness (90× → +450% ATK/DEF) activates; after 60s rely on high-BRV criticals, Assist chains, or Iai Strike.',
+      'Defeating it opens the northern continent and unlocks Report 19 (Gilgamesh vs. Bartz Lv. 50).',
+    ],
+    pickups: [
+      { id: 'pk-13-rep19', name: 'Report 19 Unlocked (Gilgamesh vs. Bartz Lv. 50)', location: '000 Act II — Southern Lufenia Clear', missable: true, category: 'report' },
+    ],
+    boss: {
+      name: '[[SPOILER:Jade Dissonance Shade|Feral Chaos ("Jade Dissonance")]]',
+      levelAndHp: 'Lv. 95 · 59,996 HP · ATK 171 / DEF 170 · Init BRV 966',
+      summonAndAssist: '[[SPOILER:Boss Summon|Shinryu Verus]] · No Assist · Rules & Skills Disabled',
+      threats: 'After 60s, Wakening Darkness (90×) grants +450% ATK/DEF, reducing normal BRV hits to chip damage.',
+      strategy: [
+        'Invoke Asura at second 0 to permanently destroy [[SPOILER:Boss Summon|Shinryu Verus]].',
+        'Bring a Lv. 1 99.9× Iai Strike + Sniper Eye Wall Rush build OR aggressive Lv. 100 Assist-chaining lead to kill under 60 seconds.',
+      ],
+    },
+    inlineEnemies: ['Lv. 95 [[SPOILER:Jade Dissonance|Feral Chaos]] (59,996 HP, Edge of Madness)'],
+    storyModeEssential: true,
+  },
+  {
+    id: 'wt-14-000-act3-act4',
+    order: 14,
+    cycleId: 'arc-000',
+    cycleLabel: 'Scenario 000 · Acts III & IV',
+    leadCharacter: 'Endgame 5-Warrior Party',
+    title: '000 Acts III–IV — Lufenian Gear, Secret Moogle & KP/AP Farms',
+    summary:
+      'Clear Conquered Trials (Act III) and Confinement and Flight (Act IV) to unlock Bahamut Isles, Dragon King’s Gateway, Dreams of a Flying Castle, The Forsaken Lands, and the Land of Discord Secret Moogle Shop.',
+    steps: [
+      'Act III: Clear Conquered Trials to open Mirage Sandsea & Citadel teleports.',
+      'Act IV: Clear Confinement and Flight in Land of Discord to open Bahamut Isles and The Dragon King’s Gateway (farm Character Rare Trade Accessories from red chests for Lv. 100 Exclusive Weapons!).',
+      'Farm Lufenian gear (Seal of Lufenia & Judgment of Lufenia) inside Dreams of a Flying Castle.',
+      'Farm 10× AP in Gateway of Good and Evil (C5 Breakable Accessories Protected emblem) and 43,000–52,000+ KP in The Forsaken Lands (2 Silver + 1 Gold Moogle statues + Lv. 1 Iai Strike + 5× KP Bonus).',
+      'Visit the Land of Discord Secret Moogle Shop for Ultima Weapon (1,500 KP), Omega (1,500 KP), Snowpetal (300 KP ea.), Samurai Spirit (250 KP), and Adamantite (250 KP).',
+    ],
+    pickups: [
+      { id: 'pk-14-lufenian-sets', name: 'Seal of Lufenia & Judgment of Lufenia Gear Farmed', location: '000 — Dreams of a Flying Castle', category: 'gear' },
+      { id: 'pk-14-ultima-omega', name: 'Ultima Weapon & Omega Summons (1,500 KP ea.)', location: '000 Land of Discord Secret Moogle Shop', category: 'summon' },
+      { id: 'pk-14-dragon-king', name: 'Rare Trade Accessories for Lv. 100 Exclusive Weapons', location: '000 — The Dragon King’s Gateway Red Chests', category: 'gear' },
+    ],
+    inlineEnemies: ['Lv. 80–115 Endgame Manikins', 'The Forsaken Lands Bonus Line Lv. 100 enemies'],
+    storyModeEssential: false,
+  },
+  {
+    id: 'wt-15-000-edge-of-discord',
+    order: 15,
+    cycleId: 'arc-000',
+    cycleLabel: 'Scenario 000 · Act V Finale',
+    leadCharacter: 'Lv. 1 Iai Strike Cheese OR Lv. 100 Main',
+    title: '000 Act V — Final 5-Floor Gateway & True Superboss',
+    spoilerTitle: '000 Act V — [[SPOILER:Final 5-Floor Gateway|Edge of Discord]] & Lv. 130 [[SPOILER:True Chaos|Feral Chaos]]',
+    summary:
+      'Conquer the 5-floor endgame dungeon and defeat the Lv. 130 true final boss (125,698 HP) to earn Miracle Worker, Report 20, playable [[SPOILER:True Chaos|Feral Chaos]] (350 PP), and the 4 Rise of Discord base pieces.',
+    steps: [
+      'Pack Manual Asura on your lead to permanently delete [[SPOILER:Boss Summon|Shinryu Verus]] on turn 1.',
+      'Fastest kill (sub-60s): Lv. 1 character with Smiting Soul (Iai Strike), Sniper Eye, Exp to BRV, Level Gap >=90, and 99.9× constant boosters → instant 9,999 BRV break → Wall Rush HP attack exceeding displayed cap!',
+      'Conventional Lv. 100 kill: Remember Eternal Discord empties your EX & Assist gauges whenever his HP attack hits — burn EX Revenge or Assist Change to escape before contact!',
+      'First clear unlocks Miracle Worker accomplishment, Report 20, [[SPOILER:True Chaos|Feral Chaos]] (350 PP), Museum #49 ([[SPOILER:Boss Summon|Shinryu Verus]]), and spawns the 4 base Rise of Discord exclusive chests on Floor 5.',
+    ],
+    pickups: [
+      { id: 'pk-15-rep20', name: 'Report 20 & Miracle Worker Accomplishment', location: '000 Act V — [[SPOILER:Final Gateway|Edge of Discord]] Clear', category: 'report' },
+      { id: 'pk-15-feral-unlock', name: '[[SPOILER:Final Secret Warrior|Feral Chaos]] (350 PP) + 4 Rise of Discord Base Pieces', location: 'PP Catalog & Floor 5 Chests (Post-Clear)', category: 'unlock' },
+    ],
+    boss: {
+      name: '[[SPOILER:True Chaos|Feral Chaos]] (Lv. 130)',
+      levelAndHp: 'Lv. 130 · 125,698 HP · ATK 183 / DEF 167 · Init BRV 1,070',
+      summonAndAssist: '[[SPOILER:Boss Summon|Shinryu Verus]] · Assist: Garland',
+      threats: 'Eternal Discord drains your EX & Assist gauges on HP hit; Quo Vadis / Deus Iratus / Via Dolorosa / Ventus Ire / Lux Magnus / Flagro Maximus.',
+      strategy: [
+        'Use Asura at second 0 to erase [[SPOILER:Boss Summon|Shinryu Verus]] permanently (restart if it fails).',
+        '99.9× Iai Strike + Sniper Eye Wall Rush (Lv. 1 lead) deletes 125,698 HP in seconds.',
+        'Conventional: dodge/block predictable Destroy strings and spend EX Revenge / Assist Change proactively.',
+      ],
+    },
+    inlineEnemies: ['Lv. 100–120 Floor 1–4 Manikins', 'Lv. 130 [[SPOILER:True Chaos|Feral Chaos]] (125,698 HP)'],
+    storyModeEssential: true,
+  },
+  {
+    id: 'wt-16-labyrinth-99f',
+    order: 16,
+    cycleId: 'labyrinth',
+    cycleLabel: 'Labyrinth Mode · 1F → 99F',
+    leadCharacter: 'Main Lv. 100 + Recruited Party',
+    title: 'Labyrinth Mastery — Cloister of Demise (98F) → Heroes (99F)',
+    summary:
+      'Conquer Dissidia 012’s replacement for Duel Colosseum: manage 27 Job Cards, 1 Tent + 1 Cottage, extract all 4 exclusive Lv. 100 sets (Ancient Weapon, King of Tragedy, Succubus’s Soul, Final Strike), and clear DEM 98F → HER 99F.',
+    steps: [
+      'Early runs: grab the 3 Lv. 1 Final Strike armor pieces at Cloister of Beginnings (BEG 5F — pick 2 per run) and always lock in Chemist (blocks negative Status Cards) + Geomancer (keeps cave-icon gear via Exit card).',
+      'Remember Tent vs. Cottage: only 1 Tent (Exit card) and 1 Cottage (Goal card) can exist simultaneously; Goal card makes cave-icon gear usable outside immediately.',
+      'Reach Cloister of Rivals 3 (74F) and Cloister of Demise (DEM) to claim Ancient Weapon, King of Tragedy, and Succubus’s Soul pieces (free 2/6 at RV3 or 100 medals ea. at DEM).',
+      'Defeat "Lawless" [[SPOILER:True Chaos|Feral Chaos]] at DEM 98F to unlock Floor 99F: Cloister of Heroes (HER 99F) and claim the Lv. 100 Death Blade (completing the Final Strike set)!',
+    ],
+    pickups: [
+      { id: 'pk-16-beg-armor', name: 'Final Strike 3 Armors (Reaper’s Shield / Helmet of the Dead / Death Armor)', location: 'Labyrinth BEG 5F (2 per run)', category: 'gear' },
+      { id: 'pk-16-rv3-sets', name: 'Ancient Weapon / King of Tragedy / Succubus’s Soul Sets', location: 'Labyrinth RV3 74F & DEM (100 medals ea.)', category: 'gear' },
+      { id: 'pk-16-her-99f', name: 'DEM 98F Cleared → HER 99F Death Blade (Final Strike Complete)', location: 'Cloister of Demise 98F → Cloister of Heroes 99F', category: 'boss' },
+    ],
+    boss: {
+      name: '"Lawless" [[SPOILER:True Chaos|Feral Chaos]] (DEM 98F)',
+      levelAndHp: 'Fixed Boss Stats: Lv. 100 · 44,967 HP (Cloister of Demise 98F)',
+      summonAndAssist: '[[SPOILER:Boss Summon|Shinryu Verus]] · Assist: Garland (Endless Oblivion / Aegis of Strife / Phantasmal Abyss / Cycle’s End)',
+      threats: 'Entered with Labyrinth-forged gear only; losing drops unstored items if not backed up via Tent/Cottage.',
+      strategy: [
+        'Enter DEM 98F with extracted cave-icon Lv. 100 Labyrinth set pieces (e.g., Ancient Weapon or Succubus’s Soul + recruited party assists).',
+        'Back up your save to a second PSP save slot if worried about Labyrinth autosave overwrite.',
+      ],
+    },
+    inlineEnemies: ['Cloister of Rivals 1–3 bosses', '"Lawless" [[SPOILER:True Chaos|Feral Chaos]] (DEM 98F)'],
+    storyModeEssential: false,
+  },
+];
+
+export const REPORTS_DATA: ReportEntry[] = [
+  { id: 'rep-01', number: 1, unlockCondition: 'Complete 012 Ch. 1', sideContentAndBattle: 'Battle — Singer of the End -2-: Kuja vs. Bartz Lv.1, Squall Lv.2, Zidane Lv.4 (+ Unshared Memories & Singer -1- scenes).' },
+  { id: 'rep-02', number: 2, unlockCondition: 'Complete 012 Ch. 2', sideContentAndBattle: 'Battle — To a New Path: Terra vs. Imaginary Soldier Lv.1, Imitation Despot Lv.1, Transient Witch Lv.2, Phantasmal Harlequin Lv.4.' },
+  { id: 'rep-03', number: 3, unlockCondition: 'Complete 012 Ch. 4', sideContentAndBattle: 'Scene — No More Savin’ Your Skin (no battle).' },
+  { id: 'rep-04', number: 4, unlockCondition: 'Complete 012 Ch. 6', sideContentAndBattle: 'Scenes — Knowledge & Victory Not Left to Chance (no battle).' },
+  { id: 'rep-05', number: 5, unlockCondition: 'Complete 012 Ch. 7', sideContentAndBattle: '2 Battles — Unexpected Fulfillment -1- (Sephiroth vs. Tifa Lv.6) & -2- (Cloud vs. Sephiroth Lv.8).' },
+  { id: 'rep-06', number: 6, unlockCondition: 'Midpoint of 012 Epilogue', sideContentAndBattle: 'Battle — My Road: Kain vs. Bartz/Firion/Zidane/Lightning Manikins (Lv.12–18) & Exdeath Lv.22.' },
+  { id: 'rep-07', number: 7, unlockCondition: 'Complete 012 Epilogue', sideContentAndBattle: 'Battle — Unexpected Fulfillment -3-: Cloud vs. Chaos Lv.1 (story treats as loss even if won) + Divine Memory Lost scene.' },
+  { id: 'rep-08', number: 8, unlockCondition: 'Complete 013 Prologue', sideContentAndBattle: '3 Aqua Segments (6 pages) — Page 2 Battle: Maiden Bringer of Light -1- (Shantotto vs. Gabranth Lv.10); Page 3 Scene: The Roving Swordsman (MUST view to unlock Page 6!); Page 6 Battle: Duel of Dreams (Bartz vs. Gilgamesh Lv.15).', secretUnlock: 'UNLOCKS PRISHE (300 PP) & GILGAMESH (300 PP)!' },
+  { id: 'rep-09', number: 9, unlockCondition: 'Complete 013 Ch. 2', sideContentAndBattle: 'Battle — The Girl Awakens: Onion Knight vs. Counterfeit Wraith Lv.12 & Phantasmal Harlequin Lv.15.' },
+  { id: 'rep-10', number: 10, unlockCondition: 'Complete 013 Ch. 5', sideContentAndBattle: 'Scene — How Touching (no battle).' },
+  { id: 'rep-11', number: 11, unlockCondition: 'Complete 013 Ch. 6', sideContentAndBattle: 'Scenes — Enjoy the Now -1-, Enjoy the Now -2-, & The Key for Us Both (no battle).' },
+  { id: 'rep-12', number: 12, unlockCondition: 'Complete 013 Ch. 9', sideContentAndBattle: 'Battle — A Convenient Loss of Memory: Bartz/Tidus vs. Transient Witch Lv.28, Imitation Despot Lv.33, False Stalwart Lv.36.' },
+  { id: 'rep-13', number: 13, unlockCondition: '013 Epilogue: To a Foreign World', sideContentAndBattle: 'Scene — The Witch’s Scheme (no battle).' },
+  { id: 'rep-14', number: 14, unlockCondition: '013 Epilogue: Gateway of Artificial Life', sideContentAndBattle: 'Scene — Hope Beyond (no battle).' },
+  { id: 'rep-15', number: 15, unlockCondition: '013 Epilogue: Inherited Memories', sideContentAndBattle: 'Battle — If We’re Like Them: Zidane/Onion Knight vs. Capricious Thief Lv.24, Phantasmal Girl Lv.28, Counterfeit Youth Lv.32.' },
+  { id: 'rep-16', number: 16, unlockCondition: '013 Epilogue: Confinement and Flight', sideContentAndBattle: '2 Battles — To Protect -1- (WoL vs. Lv.30–38) & -2- (OK/Cecil vs. Lv.32–40 Manikins).' },
+  { id: 'rep-17', number: 17, unlockCondition: '013 Epilogue: Gateway of Infernos', sideContentAndBattle: 'Battle — Memories of Existence: WoL/Bartz vs. False Stalwart Lv.34, Lady of Antiquity Lv.36, Horror of Antiquity Lv.38.' },
+  { id: 'rep-18', number: 18, unlockCondition: '000 Act I: Chasm in the Rotting Land', sideContentAndBattle: 'Battle — Maiden Bringer of Light -2-: Prishe vs. Garland Lv.50.' },
+  { id: 'rep-19', number: 19, unlockCondition: '000 Act II: Southern Lufenia (ONE-SHOT)', sideContentAndBattle: 'Battle — The Duel of Dreams!: Gilgamesh vs. Bartz Lv.50.' },
+  { id: 'rep-20', number: 20, unlockCondition: '000 Act V: [[SPOILER:Final Gateway|Edge of Discord]]', sideContentAndBattle: 'Final Confessions of the Creator / "Dissidia" epilogue scene (no battle).' },
+];

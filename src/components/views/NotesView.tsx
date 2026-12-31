@@ -1,0 +1,262 @@
+import { useEffect, useRef, useState } from 'react';
+import type { GuideStateV2 } from '../../types/guide';
+import {
+  exportStateJson,
+  MAX_IMPORT_BYTES,
+  MAX_NOTES_UTF8_BYTES,
+  parseImportJson,
+  utf8ByteLength,
+} from '../../lib/storage';
+
+interface TelemetryState {
+  bonusDay: string;
+  mainParty: string;
+  currentKp: string;
+  labyrinthFloor: string;
+}
+
+const DEFAULT_TELEMETRY: TelemetryState = {
+  bonusDay: 'Sunday',
+  mainParty: 'Lightning / Kain / Tifa / Yuna / Cloud',
+  currentKp: '0',
+  labyrinthFloor: 'Not Entered',
+};
+
+function telemetryKey(uid?: string | null): string {
+  return uid ? `dissidia012Guide.telemetry.v1:uid:${uid}` : 'dissidia012Guide.telemetry.v1';
+}
+
+function sanitizeTelemetry(raw: unknown): TelemetryState {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { ...DEFAULT_TELEMETRY };
+  const o = raw as Record<string, unknown>;
+  const clamp = (v: unknown, fallback: string) =>
+    typeof v === 'string' ? v.slice(0, 120) : fallback;
+  return {
+    bonusDay: clamp(o.bonusDay, DEFAULT_TELEMETRY.bonusDay),
+    mainParty: clamp(o.mainParty, DEFAULT_TELEMETRY.mainParty),
+    currentKp: clamp(o.currentKp, DEFAULT_TELEMETRY.currentKp),
+    labyrinthFloor: clamp(o.labyrinthFloor, DEFAULT_TELEMETRY.labyrinthFloor),
+  };
+}
+
+interface NotesViewProps {
+  state: GuideStateV2;
+  ownerUid?: string | null;
+  onSetNotes: (notes: string) => void;
+  onImportState: (next: GuideStateV2) => void;
+  onResetProgress: () => void;
+  onOpenAuth: () => void;
+}
+
+export function NotesView({
+  state,
+  ownerUid,
+  onSetNotes,
+  onImportState,
+  onResetProgress,
+  onOpenAuth,
+}: NotesViewProps) {
+  const [telemetry, setTelemetry] = useState<TelemetryState>(() => {
+    try {
+      const raw = window.localStorage.getItem(telemetryKey(ownerUid));
+      return raw ? sanitizeTelemetry(JSON.parse(raw)) : { ...DEFAULT_TELEMETRY };
+    } catch {
+      return { ...DEFAULT_TELEMETRY };
+    }
+  });
+  const [feedback, setFeedback] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(telemetryKey(ownerUid));
+      setTelemetry(raw ? sanitizeTelemetry(JSON.parse(raw)) : { ...DEFAULT_TELEMETRY });
+    } catch {
+      setTelemetry({ ...DEFAULT_TELEMETRY });
+    }
+  }, [ownerUid]);
+
+  const updateTelemetry = <K extends keyof TelemetryState>(key: K, val: string) => {
+    setTelemetry((prev) => {
+      const next = sanitizeTelemetry({ ...prev, [key]: val });
+      try {
+        window.localStorage.setItem(telemetryKey(ownerUid), JSON.stringify(next));
+      } catch {
+        // Ignore storage error
+      }
+      return next;
+    });
+  };
+
+  const handleExport = () => {
+    const json = exportStateJson(state, { telemetry });
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `dissidia-012-guide-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    setFeedback({ kind: 'ok', text: 'Backup JSON exported (includes progress, notes & Cycle telemetry).' });
+  };
+
+  const handleImportFile = async (file: File) => {
+    if (file.size > MAX_IMPORT_BYTES) {
+      setFeedback({ kind: 'err', text: 'Backup file exceeds the 512 KiB safety limit.' });
+      return;
+    }
+    try {
+      const text = await file.text();
+      const res = parseImportJson(text);
+      if (!res.ok || !res.state) {
+        setFeedback({ kind: 'err', text: res.error ?? 'Failed to import JSON backup.' });
+        return;
+      }
+      onImportState(res.state);
+      if (res.extra && 'telemetry' in res.extra) {
+        const cleanTel = sanitizeTelemetry(res.extra.telemetry);
+        setTelemetry(cleanTel);
+        try {
+          window.localStorage.setItem(telemetryKey(ownerUid), JSON.stringify(cleanTel));
+        } catch {
+          // Ignore storage error
+        }
+      }
+      setFeedback({ kind: 'ok', text: 'Backup imported and verified cleanly!' });
+    } catch {
+      setFeedback({ kind: 'err', text: 'Unable to read or parse the selected backup file.' });
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <section className="rounded-2xl d012-card p-5 space-y-4">
+        <div>
+          <h2 className="font-display text-xl font-bold text-[var(--ink-primary)]">
+            Cycle Telemetry (Bonus Day, 000 Party, KP & Labyrinth Floor)
+          </h2>
+          <p className="text-xs text-[var(--ink-secondary)]">
+            Stored per account locally and included in JSON Backup Export/Import.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          {(
+            [
+              ['bonusDay', 'PSP Bonus Day', 'e.g. Sunday'],
+              ['mainParty', 'Scenario 000 5-Warrior Party', 'e.g. Lightning / Kain / Tifa'],
+              ['currentKp', 'Banked KP', 'e.g. 52,000 KP'],
+              ['labyrinthFloor', 'Labyrinth Best Floor / Tent', 'e.g. RV3 74F / DEM 98F'],
+            ] as const
+          ).map(([field, label, placeholder]) => (
+            <label key={field} className="block space-y-1">
+              <span className="font-mono text-[11px] text-[var(--ink-muted)]">{label}</span>
+              <input
+                type="text"
+                value={telemetry[field]}
+                onChange={(e) => updateTelemetry(field, e.target.value)}
+                placeholder={placeholder}
+                className="w-full rounded-lg px-3 py-2 text-xs d012-input"
+              />
+            </label>
+          ))}
+        </div>
+      </section>
+
+      <section className="rounded-2xl d012-card p-5 space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
+            Synced Cycle Notes & Build Scratchpad
+          </h2>
+          <span className="text-[11px] font-mono text-[var(--ink-muted)]">
+            {utf8ByteLength(state.notes).toLocaleString()} / {MAX_NOTES_UTF8_BYTES.toLocaleString()} bytes
+          </span>
+        </div>
+        <textarea
+          rows={7}
+          value={state.notes}
+          onChange={(e) => onSetNotes(e.target.value)}
+          placeholder="Track your 99.9× Iai Strike booster stack, missing Battlegen Hopes, Labyrinth Tent/Cottage floor, or Friend Card drops…"
+          aria-label="Personal Dissidia 012 notes"
+          className="w-full rounded-xl p-3.5 text-sm d012-input resize-y"
+        />
+      </section>
+
+      <section className="rounded-2xl d012-card p-5 space-y-4">
+        <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
+          JSON Backup Portability & Cloud Sync
+        </h2>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={handleExport} className="btn-primary rounded-lg px-4 py-2 text-xs font-semibold">
+            Export JSON Backup
+          </button>
+          <button
+            type="button"
+            onClick={() => fileRef.current?.click()}
+            className="btn-secondary rounded-lg px-4 py-2 text-xs font-semibold"
+          >
+            Import JSON Backup
+          </button>
+          <input
+            ref={fileRef}
+            type="file"
+            accept="application/json,.json"
+            className="hidden"
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (file) void handleImportFile(file);
+              e.target.value = '';
+            }}
+          />
+          <button type="button" onClick={onOpenAuth} className="btn-secondary rounded-lg px-4 py-2 text-xs font-semibold">
+            Open Cloud Sync
+          </button>
+
+          {!confirmReset ? (
+            <button
+              type="button"
+              onClick={() => setConfirmReset(true)}
+              className="d012-btn-danger-soft rounded-lg px-4 py-2 text-xs font-semibold ml-auto"
+            >
+              Reset Progress
+            </button>
+          ) : (
+            <div className="flex flex-wrap items-center gap-2 ml-auto">
+              <span className="text-xs text-[var(--accent-chaos)] font-semibold">Confirm wipe?</span>
+              <button
+                type="button"
+                onClick={() => {
+                  onResetProgress();
+                  setConfirmReset(false);
+                  setFeedback({ kind: 'ok', text: 'All Dissidia 012 checklist progress has been reset.' });
+                }}
+                className="d012-btn-danger-solid rounded-lg px-3 py-1.5 text-xs font-semibold"
+              >
+                Yes, Reset
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirmReset(false)}
+                className="btn-secondary rounded-lg px-3 py-1.5 text-xs font-semibold"
+              >
+                Cancel
+              </button>
+            </div>
+          )}
+        </div>
+
+        {feedback && (
+          <p
+            role="status"
+            className={`text-xs font-medium ${
+              feedback.kind === 'ok' ? 'text-[var(--accent-lab)]' : 'text-[var(--accent-chaos)]'
+            }`}
+          >
+            {feedback.text}
+          </p>
+        )}
+      </section>
+    </div>
+  );
+}

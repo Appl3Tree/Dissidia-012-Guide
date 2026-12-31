@@ -1,0 +1,99 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function validCheckedMap(checked) {
+      return checked is map
+        && checked.size() <= 103
+        && checked.values().hasOnly([true])
+        && checked.keys().hasOnly([
+          'wt-01-012-prologue', 'wt-02-012-ch1', 'wt-03-012-ch2', 'wt-04-012-ch3',
+          'wt-05-012-ch4', 'wt-06-012-ch5-ch6', 'wt-07-012-ch7', 'wt-08-012-epilogue',
+          'wt-09-013-prologue-ch5', 'wt-10-013-ch6-ch10', 'wt-11-013-epilogue',
+          'wt-12-000-act1', 'wt-13-000-southern-lufenia', 'wt-14-000-act3-act4',
+          'wt-15-000-edge-of-discord', 'wt-16-labyrinth-99f',
+          'rep-01', 'rep-02', 'rep-03', 'rep-04', 'rep-05', 'rep-06', 'rep-07', 'rep-08',
+          'rep-09', 'rep-10', 'rep-11', 'rep-12', 'rep-13', 'rep-14', 'rep-15', 'rep-16',
+          'rep-17', 'rep-18', 'rep-19', 'rep-20',
+          'wpn-01-wol', 'wpn-02-garland', 'wpn-03-firion', 'wpn-04-emperor', 'wpn-05-ok',
+          'wpn-06-cod', 'wpn-07-cecil', 'wpn-08-golbez', 'wpn-09-kain', 'wpn-10-bartz',
+          'wpn-11-exdeath', 'wpn-12-gilgamesh', 'wpn-13-terra', 'wpn-14-kefka', 'wpn-15-cloud',
+          'wpn-16-sephiroth', 'wpn-17-tifa', 'wpn-18-squall', 'wpn-19-ultimecia', 'wpn-20-laguna',
+          'wpn-21-zidane', 'wpn-22-kuja', 'wpn-23-tidus', 'wpn-24-jecht', 'wpn-25-yuna',
+          'wpn-26-shantotto', 'wpn-27-prishe', 'wpn-28-gabranth', 'wpn-29-vaan', 'wpn-30-lightning',
+          'wpn-31-feral',
+          'set-01-seal-lufenia', 'set-02-judgment-lufenia', 'set-03-yamato', 'set-04-adamant',
+          'set-05-snowpetal', 'set-06-discord', 'set-07-ancient', 'set-08-tragedy',
+          'set-09-succubus', 'set-10-final-strike', 'set-11-super-rocket',
+          'sum-01-asura', 'sum-02-magic-pot', 'sum-03-demon-wall', 'sum-04-scarmiglione',
+          'sum-05-cagnazzo', 'sum-06-barbariccia', 'sum-07-rubicante', 'sum-08-lich',
+          'sum-09-marilith', 'sum-10-kraken', 'sum-11-tiamat', 'sum-12-ultima-weapon',
+          'sum-13-omega', 'sum-14-dual-core', 'sum-15-boss-only',
+          'acc-ra-01', 'acc-ra-02', 'acc-01-battle-em-all', 'acc-02-miracle-worker',
+          'acc-03-junkyard', 'acc-04-praemonitus', 'acc-05-magnus', 'acc-06-odyssey',
+          'acc-07-fc-conquest', 'acc-08-ra-mastery'
+        ]);
+    }
+
+    function validPreferences(prefs) {
+      return prefs is map
+        && prefs.keys().hasAll(['theme', 'editionMode', 'guideMode', 'spoilerSafe'])
+        && prefs.keys().hasOnly(['theme', 'editionMode', 'guideMode', 'spoilerSafe'])
+        && prefs.theme in ['dark', 'light']
+        && prefs.editionMode in ['psp-global', 'prologus-import']
+        && prefs.guideMode in ['completionist', 'story']
+        && prefs.spoilerSafe is bool;
+    }
+
+    function validD012Doc(data) {
+      return data is map
+        && data.keys().hasAll([
+          'schemaVersion',
+          'guideSlug',
+          'checked',
+          'preferences',
+          'notes',
+          'lastVisitedStopId',
+          'clientUpdatedAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'schemaVersion',
+          'guideSlug',
+          'checked',
+          'preferences',
+          'notes',
+          'lastVisitedStopId',
+          'clientUpdatedAt',
+          'updatedAt'
+        ])
+        && data.schemaVersion is int
+        && data.schemaVersion == 2
+        && data.guideSlug == 'dissidia-012'
+        && validCheckedMap(data.checked)
+        && validPreferences(data.preferences)
+        && data.notes is string
+        && data.notes.toUtf8().size() <= 16384
+        && data.lastVisitedStopId is string
+        && data.lastVisitedStopId.size() <= 64
+        && data.lastVisitedStopId.matches('^$|^[a-z0-9][a-z0-9_-]{0,63}$')
+        && data.clientUpdatedAt is int
+        && data.clientUpdatedAt >= 0
+        && data.clientUpdatedAt <= 8640000000000000
+        && data.updatedAt == request.time;
+    }
+
+    match /users/{userId}/guides/dissidia-012 {
+      allow get, delete: if owns(userId);
+      allow create, update: if owns(userId) && validD012Doc(request.resource.data);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,311 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   DISSIDIA 012 [DUODECIM] FINAL FANTASY — COSMOS SILVER & CHAOS CRIMSON THEME
+   Dark: Discord Obsidian, Cosmos Ice Silver & Chaos Ember Rose
+   Light: Sanctuary Marble, Cosmos Steel Blue & Chaos Ruby
+   ============================================================================ */
+
+:root {
+  color-scheme: light;
+  --surface-canvas: #f7f7f9;
+  --surface-card: #ffffff;
+  --surface-elevated: #eceef4;
+  --surface-topbar: #f7f7f9;
+  --surface-hero: radial-gradient(circle at 12% 20%, rgba(30, 64, 175, 0.1), transparent 52%),
+    radial-gradient(circle at 88% 82%, rgba(159, 18, 57, 0.11), transparent 52%),
+    #ffffff;
+
+  --ink-primary: #11131c;
+  --ink-secondary: #2c3147;
+  --ink-muted: #4b526d;
+
+  --border-subtle: #c5cbe0;
+  --border-strong: #64748b;
+
+  --accent-cosmos: #1e40af;
+  --accent-cosmos-soft: rgba(30, 64, 175, 0.09);
+  --accent-cosmos-border: rgba(30, 64, 175, 0.42);
+
+  --accent-chaos: #9f1239;
+  --accent-chaos-soft: rgba(159, 18, 57, 0.1);
+  --accent-chaos-border: rgba(159, 18, 57, 0.42);
+
+  --accent-gold: #78350f;
+  --accent-gold-soft: rgba(120, 53, 15, 0.1);
+  --accent-gold-border: rgba(120, 53, 15, 0.44);
+
+  --accent-lab: #115e59;
+  --accent-lab-soft: rgba(17, 94, 89, 0.1);
+  --accent-lab-border: rgba(17, 94, 89, 0.36);
+
+  --btn-primary-bg: linear-gradient(135deg, #9f1239, #881337);
+  --btn-primary-text: #ffffff;
+  --tab-active-bg: linear-gradient(135deg, #9f1239, #881337);
+  --tab-active-text: #ffffff;
+
+  --svg-node-bg: #f1f3f8;
+  --svg-node-stroke: #a1a9c2;
+  --svg-title: #9f1239;
+  --svg-label: #11131c;
+  --svg-sub: #333a52;
+}
+
+.dark {
+  color-scheme: dark;
+  --surface-canvas: #0d0e14;
+  --surface-card: #151722;
+  --surface-elevated: #1f2233;
+  --surface-topbar: #0d0e14;
+  --surface-hero: radial-gradient(circle at 14% 20%, rgba(125, 211, 252, 0.13), transparent 52%),
+    radial-gradient(circle at 86% 80%, rgba(225, 29, 72, 0.15), transparent 52%),
+    #151722;
+
+  --ink-primary: #f1f5f9;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #94a3b8;
+
+  --border-subtle: #323856;
+  --border-strong: #64748b;
+
+  --accent-cosmos: #7dd3fc;
+  --accent-cosmos-soft: rgba(125, 211, 252, 0.13);
+  --accent-cosmos-border: rgba(125, 211, 252, 0.42);
+
+  --accent-chaos: #fda4af;
+  --accent-chaos-soft: rgba(253, 164, 175, 0.14);
+  --accent-chaos-border: rgba(253, 164, 175, 0.44);
+
+  --accent-gold: #fbbf24;
+  --accent-gold-soft: rgba(251, 191, 36, 0.13);
+  --accent-gold-border: rgba(251, 191, 36, 0.42);
+
+  --accent-lab: #2dd4bf;
+  --accent-lab-soft: rgba(45, 212, 191, 0.13);
+  --accent-lab-border: rgba(45, 212, 191, 0.42);
+
+  --btn-primary-bg: linear-gradient(135deg, #be123c, #9f1239);
+  --btn-primary-text: #ffffff;
+  --tab-active-bg: linear-gradient(135deg, #be123c, #9f1239);
+  --tab-active-text: #ffffff;
+
+  --svg-node-bg: #11131d;
+  --svg-node-stroke: #41496b;
+  --svg-title: #fbbf24;
+  --svg-label: #f1f5f9;
+  --svg-sub: #cbd5e1;
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Cinzel', Georgia, serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  .d012-topbar {
+    background-color: var(--surface-topbar);
+  }
+
+  .d012-card {
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .d012-hero {
+    background: var(--surface-hero);
+    border: 1px solid var(--border-strong);
+  }
+
+  .d012-skip-link {
+    background: #9f1239;
+    color: #ffffff;
+  }
+
+  .d012-input {
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--ink-primary);
+  }
+  .d012-input::placeholder {
+    color: var(--ink-muted);
+  }
+
+  .btn-primary {
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    border: 1px solid var(--accent-chaos-border);
+  }
+  .btn-primary:hover {
+    border-color: var(--accent-gold);
+  }
+
+  .btn-secondary {
+    background-color: var(--surface-elevated);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-strong);
+  }
+  .btn-secondary:hover {
+    border-color: var(--accent-gold);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink-secondary);
+    border: 1px solid transparent;
+  }
+  .btn-ghost:hover {
+    background-color: var(--surface-elevated);
+    color: var(--ink-primary);
+  }
+
+  .tab-pill-active {
+    background: var(--tab-active-bg);
+    color: var(--tab-active-text);
+    border: 1px solid var(--accent-chaos-border);
+  }
+
+  .d012-badge-cosmos {
+    background-color: var(--accent-cosmos-soft);
+    border: 1px solid var(--accent-cosmos-border);
+    color: var(--accent-cosmos);
+  }
+
+  .d012-badge-chaos {
+    background-color: var(--accent-chaos-soft);
+    border: 1px solid var(--accent-chaos-border);
+    color: var(--accent-chaos);
+  }
+
+  .d012-badge-gold {
+    background-color: var(--accent-gold-soft);
+    border: 1px solid var(--accent-gold-border);
+    color: var(--accent-gold);
+  }
+
+  .d012-badge-lab {
+    background-color: var(--accent-lab-soft);
+    border: 1px solid var(--accent-lab-border);
+    color: var(--accent-lab);
+  }
+
+  .d012-callout-cosmos {
+    background-color: var(--accent-cosmos-soft);
+    border: 1px solid var(--accent-cosmos-border);
+  }
+
+  .d012-callout-chaos {
+    background-color: var(--accent-chaos-soft);
+    border: 1px solid var(--accent-chaos-border);
+  }
+
+  .d012-callout-gold {
+    background-color: var(--accent-gold-soft);
+    border: 1px solid var(--accent-gold-border);
+  }
+
+  .d012-callout-lab {
+    background-color: var(--accent-lab-soft);
+    border: 1px solid var(--accent-lab-border);
+  }
+
+  .d012-btn-danger-soft {
+    background-color: var(--accent-chaos-soft);
+    border: 1px solid var(--accent-chaos-border);
+    color: var(--accent-chaos);
+  }
+  .d012-btn-danger-soft:hover {
+    border-color: var(--accent-chaos);
+  }
+
+  .d012-btn-danger-solid {
+    background-color: #9f1239;
+    color: #ffffff;
+    border: 1px solid #be123c;
+  }
+  .d012-btn-danger-solid:hover {
+    background-color: #be123c;
+  }
+
+  .modal-backdrop {
+    background-color: rgba(6, 7, 12, 0.8);
+    backdrop-filter: blur(4px);
+  }
+
+  .d012-progress {
+    appearance: none;
+    border-radius: 9999px;
+    overflow: hidden;
+    background-color: var(--surface-elevated);
+  }
+  .d012-progress::-webkit-progress-bar {
+    background-color: var(--surface-elevated);
+    border-radius: 9999px;
+  }
+  .d012-progress::-webkit-progress-value {
+    background: linear-gradient(90deg, var(--accent-cosmos), var(--accent-chaos));
+    border-radius: 9999px;
+  }
+  .d012-progress::-moz-progress-bar {
+    background: linear-gradient(90deg, var(--accent-cosmos), var(--accent-chaos));
+    border-radius: 9999px;
+  }
+
+  .svg-node-bg {
+    fill: var(--svg-node-bg);
+    stroke: var(--border-strong);
+  }
+  .svg-title {
+    fill: var(--svg-title);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .svg-label {
+    fill: var(--svg-label);
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  .svg-sub {
+    fill: var(--svg-sub);
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  .svg-cosmos-stroke {
+    stroke: var(--accent-cosmos);
+  }
+  .svg-chaos-stroke {
+    stroke: var(--accent-chaos);
+  }
+  .svg-interactive-node:hover .svg-node-bg,
+  .svg-interactive-node:focus-visible .svg-node-bg {
+    stroke: var(--accent-gold);
+    stroke-width: 2.5;
+  }
+  .svg-interactive-node:focus-visible {
+    outline: none;
+  }
+}
