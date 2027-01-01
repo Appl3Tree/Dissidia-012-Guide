@@ -31,6 +31,15 @@ const probes = [
   'the forsaken lands',
   'the confident one',
   'prologus',
+  'hero’s hopes',
+  'blackcrystal sliver',
+  'fal’cie husk',
+  'mallet',
+  'seal evil',
+  'double trouble',
+  'gateway to departure',
+  'gateway of good and evil',
+  'beyond the continent',
 ];
 
 const missing = probes.filter((p) => !corpus.includes(p));

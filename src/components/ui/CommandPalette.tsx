@@ -29,19 +29,80 @@ export function CommandPalette({
 }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
+  const [extendedDocs, setExtendedDocs] = useState<SearchDoc[]>([]);
+  const loadedExtRef = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const navigatedRef = useRef(false);
 
+  useEffect(() => {
+    if (!open || loadedExtRef.current) return;
+    loadedExtRef.current = true;
+    void import('../../data/rosterGearData')
+      .then((mod) => {
+        const extra: SearchDoc[] = [];
+        for (const w of mod.WARRIOR_WEAPONS_DATA) {
+          extra.push({
+            id: `search-${w.id}`,
+            title: `${w.character} (${w.originGame}) — ${w.lv100Weapon}`,
+            subtitle: `${w.playstyle}`,
+            category: 'WARRIOR & MOVES',
+            tab: 'roster-gear',
+            stopId: w.id,
+            keywords: `${w.unlockAndPp} ${w.baseStats} ${w.uniquePassive} ${w.tradeRecipe} ${w.bonusExclusiveNote ?? ''} ${w.coreBrvAttacks} ${w.coreHpAttacks} ${w.linksAndCombos} ${w.exModeAndBurst} ${w.assistAndBuild} ${w.weaponChain} ${w.battlegenDesire} ${w.battlegenDream} ${w.battlegenHopes} ${w.rareTradeAccessory}`,
+          });
+          extra.push({
+            id: `search-bg-${w.id}`,
+            title: `${w.battlegenHopes} / ${w.battlegenDream} / ${w.battlegenDesire}`,
+            subtitle: `${w.character} Battlegen & Rare Trade Material`,
+            category: 'BATTLEGEN',
+            tab: 'roster-gear',
+            stopId: `bg-${w.id}`,
+            keywords: `${w.character} ${w.originGame} ${w.lv100Weapon} ${w.battlegenTitle} ${w.battlegenDesire} ${w.battlegenDream} ${w.battlegenHopes} ${w.rareTradeAccessory}`,
+          });
+        }
+        extra.push({
+          id: `search-${mod.AERITH_ASSIST_DATA.id}`,
+          title: `${mod.AERITH_ASSIST_DATA.character} (Assist-Only · Prologus)`,
+          subtitle: mod.AERITH_ASSIST_DATA.summary,
+          category: 'ASSIST',
+          tab: 'roster-gear',
+          stopId: mod.AERITH_ASSIST_DATA.id,
+          keywords: `${mod.AERITH_ASSIST_DATA.unlockNote} ${mod.AERITH_ASSIST_DATA.groundBrv} ${mod.AERITH_ASSIST_DATA.aerialBrv} ${mod.AERITH_ASSIST_DATA.groundHp} ${mod.AERITH_ASSIST_DATA.aerialHp}`,
+        });
+        for (const st of mod.STAGE_BATTLEGEN_DATA) {
+          extra.push({
+            id: `search-${st.id}`,
+            title: `${st.materialName} — ${st.stageName}`,
+            subtitle: `Stage Battlegen (${st.originGame}) · ${st.craftingUses}`,
+            category: 'STAGE BATTLEGEN',
+            tab: 'roster-gear',
+            stopId: st.id,
+            keywords: `${st.stageName} ${st.originGame} ${st.unlockNote} ${st.materialName} ${st.craftingUses} stage battlegen`,
+          });
+        }
+        setExtendedDocs(extra);
+      })
+      .catch(() => {
+        loadedExtRef.current = false;
+      });
+  }, [open]);
+
+  const mergedDocs = useMemo(() => {
+    if (extendedDocs.length === 0) return docs;
+    const extIds = new Set(extendedDocs.map((d) => d.id));
+    return [...docs.filter((d) => !extIds.has(d.id)), ...extendedDocs];
+  }, [docs, extendedDocs]);
+
   const visibleDocs = useMemo(() => {
     if (!open) return [];
-    return docs.map((d) => ({
+    return mergedDocs.map((d) => ({
       ...d,
       displayTitle: formatSpoilerText(d.title, spoilerSafe),
       displaySubtitle: formatSpoilerText(d.subtitle, spoilerSafe),
       searchable: formatSpoilerText(`${d.title} ${d.subtitle} ${d.category} ${d.keywords}`, spoilerSafe).toLowerCase(),
     }));
-  }, [docs, open, spoilerSafe]);
+  }, [mergedDocs, open, spoilerSafe]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -55,6 +116,10 @@ export function CommandPalette({
   useEffect(() => {
     setActiveIndex(0);
   }, [query, open]);
+
+  useEffect(() => {
+    setActiveIndex((prev) => Math.min(prev, Math.max(0, results.length - 1)));
+  }, [results.length]);
 
   useEffect(() => {
     if (!open || !results[activeIndex]) return;

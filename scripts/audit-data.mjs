@@ -21,6 +21,25 @@ const assertCount = (text, regex, expected, label) => {
 const stopIds = assertCount(wt, /id:\s*'(wt-\d+-[a-z0-9-]+)'/g, 16, 'Walkthrough stops');
 const repIds = assertCount(wt, /id:\s*'(rep-\d+)'/g, 20, 'Reports');
 const wpnIds = assertCount(rg, /id:\s*'(wpn-\d+-[a-z0-9-]+)'/g, 31, 'Warriors / Lv.100 weapons');
+const stageBgIds = assertCount(rg, /id:\s*'(stage-bg-\d+)'/g, 19, 'Stage Battlegen materials');
+const hopesCount = [...rg.matchAll(/battlegenHopes:\s*'[^']+’s Hopes'/g)].length;
+if (hopesCount !== 31) {
+  errors.push(`Character Battlegen Hopes entries: expected 31, found ${hopesCount}`);
+}
+const wt000 = wt.slice(wt.indexOf("id: 'wt-12-000-act1'"));
+for (const gateName of [
+  'Gateway to Departure',
+  'Gateway of Good and Evil',
+  'Beyond the Continent',
+  'Encounters and Treason',
+  'Frozen Continent',
+  'Gateway of Melting Snows',
+  'The Forsaken Lands',
+]) {
+  if (!wt000.includes(gateName)) {
+    errors.push(`Scenario 000 gateway missing from 000 slice of walkthroughData.ts: ${gateName}`);
+  }
+}
 const setIds = assertCount(rg, /id:\s*'(set-\d+-[a-z0-9-]+)'/g, 11, 'Lv.100 sets');
 const sumIds = assertCount(ls, /id:\s*'(sum-\d+-[a-z0-9-]+)'/g, 15, 'Summon milestones');
 const accIds = assertCount(ac, /id:\s*'(acc-[a-z0-9-]+)'/g, 10, 'Achievement milestones');
@@ -51,5 +70,5 @@ if (errors.length > 0) {
   process.exit(1);
 }
 console.log(
-  `[audit:data] PASS — ${stopIds.length} Stops, ${repIds.length} Reports, ${wpnIds.length} Warriors (34 Lv.100 Exclusives), ${setIds.length} Sets, ${sumIds.length} Summon groups (59 stones), ${accIds.length} Acc/RA milestones (${uniqueIds.size} unique trackables).`,
+  `[audit:data] PASS — ${stopIds.length} Stops, ${repIds.length} Reports, ${wpnIds.length} Warriors (34 Lv.100 Exclusives, 31 move/Battlegen dossiers), ${stageBgIds.length} Stage Battlegen materials, ${setIds.length} Sets, ${sumIds.length} Summon groups (59 stones), ${accIds.length} Acc/RA milestones (${uniqueIds.size} unique trackables).`,
 );

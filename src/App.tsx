@@ -70,11 +70,12 @@ const STATIC_SEARCH_DOCS: SearchDoc[] = [
     keywords: 'exp ap kp gil farming gabranth good and evil forsaken lands friendship incense bonus day chocobo diamond cloister of heroes her 99f tent cottage job cards chemist geomancer',
   },
   {
-    id: 'search-aerith-prologus',
+    id: 'search-aerith-assist',
     title: 'Aerith Gainsborough (Assist) & Prologus / 2008 Import Rules',
     subtitle: 'Prologus: Aerith Assist and earned rewards. Original Dissidia import carries over selected progress (see Achievements for RetroAchievements rules).',
     category: 'ROSTER & GEAR',
     tab: 'roster-gear',
+    stopId: 'aerith-assist',
     keywords: 'aerith prologus midgar flower odin blade cimmerian edge highway star battlegen ex burst removed',
   },
   {
@@ -193,7 +194,8 @@ export default function App() {
         subtitle: `Open in ${tabLabels[t.tab]}`,
         category: t.category.toUpperCase(),
         tab: t.tab,
-        keywords: `${t.id} ${t.category}`,
+        stopId: t.tab === 'roster-gear' ? t.id : undefined,
+        keywords: `${t.category}`,
       });
     }
     return docs;
@@ -380,6 +382,7 @@ export default function App() {
           <RosterGearView
             checked={state.checked}
             spoilerSafe={state.preferences.spoilerSafe}
+            focusTarget={focusTarget}
             onToggleItem={toggleItem}
           />
         )}

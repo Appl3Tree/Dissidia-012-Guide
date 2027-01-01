@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { CycleId, EditionMode, GuideMode } from '../../types/guide';
+import type { CycleId, EditionMode, GuideMode, WarriorWeaponEntry } from '../../types/guide';
 import { CYCLE_META } from '../../data/guideMeta';
 import { REPORTS_DATA, WALKTHROUGH_STOPS } from '../../data/walkthroughData';
 import { formatSpoilerText } from '../../lib/spoilerText';
@@ -20,6 +20,50 @@ interface WalkthroughViewProps {
   onVisitStop: (stopId: string) => void;
 }
 
+const STOP_LEAD_WARRIOR_IDS: Record<string, string[]> = {
+  'wt-01-012-prologue': ['wpn-30-lightning'],
+  'wt-02-012-ch1': ['wpn-30-lightning'],
+  'wt-03-012-ch2': ['wpn-29-vaan'],
+  'wt-04-012-ch3': ['wpn-20-laguna'],
+  'wt-05-012-ch4': ['wpn-25-yuna'],
+  'wt-06-012-ch5-ch6': ['wpn-30-lightning', 'wpn-09-kain'],
+  'wt-07-012-ch7': ['wpn-17-tifa'],
+  'wt-08-012-epilogue': ['wpn-30-lightning', 'wpn-29-vaan', 'wpn-20-laguna', 'wpn-25-yuna', 'wpn-09-kain', 'wpn-17-tifa'],
+  'wt-09-013-prologue-ch5': ['wpn-01-wol', 'wpn-15-cloud', 'wpn-05-ok', 'wpn-13-terra', 'wpn-07-cecil', 'wpn-23-tidus'],
+  'wt-10-013-ch6-ch10': ['wpn-03-firion', 'wpn-18-squall', 'wpn-21-zidane', 'wpn-10-bartz', 'wpn-01-wol'],
+  'wt-11-013-epilogue': [
+    'wpn-01-wol',
+    'wpn-03-firion',
+    'wpn-05-ok',
+    'wpn-07-cecil',
+    'wpn-10-bartz',
+    'wpn-13-terra',
+    'wpn-15-cloud',
+    'wpn-18-squall',
+    'wpn-21-zidane',
+    'wpn-23-tidus',
+  ],
+};
+
+const STOP_LEAD_LABELS: Record<string, string> = {
+  'wpn-01-wol': 'Warrior of Light',
+  'wpn-03-firion': 'Firion',
+  'wpn-05-ok': 'Onion Knight',
+  'wpn-07-cecil': 'Cecil',
+  'wpn-09-kain': 'Kain',
+  'wpn-10-bartz': 'Bartz',
+  'wpn-13-terra': 'Terra',
+  'wpn-15-cloud': 'Cloud',
+  'wpn-17-tifa': 'Tifa',
+  'wpn-18-squall': 'Squall',
+  'wpn-20-laguna': 'Laguna',
+  'wpn-21-zidane': 'Zidane',
+  'wpn-23-tidus': 'Tidus',
+  'wpn-25-yuna': 'Yuna',
+  'wpn-29-vaan': 'Vaan',
+  'wpn-30-lightning': 'Lightning',
+};
+
 export function WalkthroughView({
   checked,
   editionMode,
@@ -35,6 +79,26 @@ export function WalkthroughView({
   onVisitStop,
 }: WalkthroughViewProps) {
   const [showReports, setShowReports] = useState(false);
+  const [expandedLeads, setExpandedLeads] = useState<Record<string, boolean>>({});
+  const [warriorMap, setWarriorMap] = useState<Record<string, WarriorWeaponEntry> | null>(null);
+  const [loadingWarriors, setLoadingWarriors] = useState(false);
+  const [warriorsErr, setWarriorsErr] = useState(false);
+
+  const ensureWarriorsLoaded = async () => {
+    if (warriorMap || loadingWarriors) return;
+    setLoadingWarriors(true);
+    setWarriorsErr(false);
+    try {
+      const mod = await import('../../data/rosterGearData');
+      const map: Record<string, WarriorWeaponEntry> = {};
+      for (const w of mod.WARRIOR_WEAPONS_DATA) map[w.id] = w;
+      setWarriorMap(map);
+    } catch {
+      setWarriorsErr(true);
+    } finally {
+      setLoadingWarriors(false);
+    }
+  };
 
   useEffect(() => {
     if (cycleFilter === 'reports') {
@@ -278,6 +342,108 @@ export function WalkthroughView({
                         </li>
                       ))}
                     </ul>
+                  </div>
+                )}
+
+                {(STOP_LEAD_WARRIOR_IDS[stop.id]?.length ?? 0) > 0 && (
+                  <div className="space-y-2">
+                    <p className="text-[11px] font-mono font-semibold uppercase text-[var(--accent-cosmos)]">
+                      Inline Lead Warrior Moves, Links &amp; Build (Open Without Leaving Your Step)
+                    </p>
+                    <div
+                      className="flex flex-wrap gap-1.5"
+                      role="group"
+                      aria-label={`Lead warrior moves for Stop ${stop.order}`}
+                    >
+                      {(STOP_LEAD_WARRIOR_IDS[stop.id] ?? []).map((wpnId) => {
+                        const key = `${stop.id}::${wpnId}`;
+                        const isOpen = Boolean(expandedLeads[key]);
+                        return (
+                          <button
+                            key={key}
+                            type="button"
+                            aria-expanded={isOpen}
+                            aria-controls={`lead-card-${stop.id}-${wpnId}`}
+                            onClick={() => {
+                              void ensureWarriorsLoaded();
+                              setExpandedLeads((prev) => ({ ...prev, [key]: !prev[key] }));
+                            }}
+                            className={`min-h-8 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                              isOpen ? 'd012-badge-cosmos' : 'btn-secondary'
+                            }`}
+                          >
+                            {STOP_LEAD_LABELS[wpnId] ?? wpnId} {isOpen ? '▲' : '▼'}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {(STOP_LEAD_WARRIOR_IDS[stop.id] ?? [])
+                      .filter((wpnId) => expandedLeads[`${stop.id}::${wpnId}`])
+                      .map((wpnId) => {
+                        const w = warriorMap?.[wpnId];
+                        return (
+                          <div
+                            key={`lead-card-${stop.id}-${wpnId}`}
+                            id={`lead-card-${stop.id}-${wpnId}`}
+                            className="rounded-xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] p-3.5 text-xs space-y-1.5"
+                          >
+                            {!w ? (
+                              warriorsErr ? (
+                                <button
+                                  type="button"
+                                  onClick={() => void ensureWarriorsLoaded()}
+                                  className="text-left font-semibold text-[var(--accent-chaos)] underline"
+                                >
+                                  Could not load warrior moves. Click to retry.
+                                </button>
+                              ) : (
+                                <p className="text-[var(--ink-muted)]">
+                                  {loadingWarriors ? 'Loading warrior moves and build notes…' : 'Loading…'}
+                                </p>
+                              )
+                            ) : (
+                              <>
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                  <p className="font-semibold text-sm text-[var(--ink-primary)]">
+                                    <SpoilerText text={w.character} spoilerSafe={spoilerSafe} /> ({w.originGame})
+                                  </p>
+                                  <span className="font-mono text-[11px] text-[var(--accent-gold)]">
+                                    Lv. 100: {w.lv100Weapon}
+                                  </span>
+                                </div>
+                                <p className="text-[var(--ink-secondary)]">
+                                  <SpoilerText text={w.playstyle} spoilerSafe={spoilerSafe} />
+                                </p>
+                                <p className="text-[var(--ink-secondary)]">
+                                  <strong className="text-[var(--ink-primary)]">Core Bravery:</strong>{' '}
+                                  <SpoilerText text={w.coreBrvAttacks} spoilerSafe={spoilerSafe} />
+                                </p>
+                                <p className="text-[var(--ink-secondary)]">
+                                  <strong className="text-[var(--ink-primary)]">Core HP:</strong>{' '}
+                                  <SpoilerText text={w.coreHpAttacks} spoilerSafe={spoilerSafe} />
+                                </p>
+                                <p className="text-[var(--ink-primary)]">
+                                  <strong className="text-[var(--accent-cosmos)]">Links &amp; Combos:</strong>{' '}
+                                  <SpoilerText text={w.linksAndCombos} spoilerSafe={spoilerSafe} />
+                                </p>
+                                <p className="text-[var(--ink-secondary)]">
+                                  <strong className="text-[var(--ink-primary)]">EX Mode &amp; Burst:</strong>{' '}
+                                  <SpoilerText text={w.exModeAndBurst} spoilerSafe={spoilerSafe} />
+                                </p>
+                                <p className="text-[var(--ink-secondary)]">
+                                  <strong className="text-[var(--ink-primary)]">Assist &amp; Build:</strong>{' '}
+                                  <SpoilerText text={w.assistAndBuild} spoilerSafe={spoilerSafe} />
+                                </p>
+                                <p className="text-[11px] font-mono text-[var(--ink-muted)]">
+                                  Weapon Chain: <SpoilerText text={w.weaponChain} spoilerSafe={spoilerSafe} /> · Battlegen:{' '}
+                                  {w.battlegenDesire} / {w.battlegenDream} / {w.battlegenHopes}
+                                </p>
+                              </>
+                            )}
+                          </div>
+                        );
+                      })}
                   </div>
                 )}
 

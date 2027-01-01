@@ -157,20 +157,20 @@ export function HubView({
       <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {(
           [
-            ['walkthrough', 'Walkthrough', 'walkthrough'],
-            ['report', '20 Reports', 'walkthrough'],
-            ['warrior', '31 Warriors', 'roster-gear'],
-            ['set', '11 Sets', 'roster-gear'],
-            ['summon', '59 Summons', 'labyrinth-summons'],
-            ['achievement', 'Achievements', 'achievements'],
+            ['walkthrough', 'Walkthrough', 'walkthrough', undefined],
+            ['report', '20 Reports', 'walkthrough', 'rep-01'],
+            ['warrior', '31 Warriors', 'roster-gear', undefined],
+            ['set', '11 Sets', 'roster-gear', 'sets'],
+            ['summon', '59 Summons', 'labyrinth-summons', undefined],
+            ['achievement', 'Achievements', 'achievements', undefined],
           ] as const
-        ).map(([cat, label, tab]) => {
+        ).map(([cat, label, tab, targetId]) => {
           const stat = progress.byCategory[cat];
           return (
             <button
               key={cat}
               type="button"
-              onClick={() => onNavigateTab(tab)}
+              onClick={() => onNavigateTab(tab, targetId)}
               className="rounded-xl d012-card p-3.5 text-left hover:border-[var(--accent-gold)] transition-all space-y-1"
             >
               <p className="text-[11px] font-mono uppercase text-[var(--ink-muted)]">{label}</p>

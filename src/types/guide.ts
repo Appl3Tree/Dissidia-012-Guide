@@ -109,6 +109,40 @@ export interface WarriorWeaponEntry {
   uniquePassive: string;
   tradeRecipe: string;
   bonusExclusiveNote?: string;
+  playstyle: string;
+  coreBrvAttacks: string;
+  coreHpAttacks: string;
+  linksAndCombos: string;
+  exModeAndBurst: string;
+  assistAndBuild: string;
+  weaponChain: string;
+  battlegenTitle: string;
+  battlegenDesire: string;
+  battlegenDream: string;
+  battlegenHopes: string;
+  rareTradeAccessory: string;
+}
+
+export interface StageBattlegenEntry {
+  id: string;
+  number: number;
+  stageName: string;
+  originGame: string;
+  unlockNote: string;
+  materialName: string;
+  craftingUses: string;
+}
+
+export interface AssistOnlyEntry {
+  id: string;
+  character: string;
+  originGame: string;
+  unlockNote: string;
+  groundBrv: string;
+  aerialBrv: string;
+  groundHp: string;
+  aerialHp: string;
+  summary: string;
 }
 
 export interface EndgameSetEntry {
